@@ -1461,7 +1461,7 @@ const s = String(val || '').split('/')[0];
 const idx = s.indexOf('(');
 return (idx !== -1 ? s.slice(0, idx) : s).trim().toLowerCase();
 }
-const API_URL = "https://script.google.com/macros/s/AKfycbz7tNxdlBOFHff-WGe9d3NCRS9O8Uc6jvNWnPUQZs14m023X8m8z1OKe/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbz7tNxdLb0FHff-WGe9d3NCRS9O8Uc6jvNwnPUQZsI4m023X8m8zIOKbrAXRL4pC6zDyw/exec";
 const IS_GAS = (typeof google !== 'undefined' && google.script && google.script.run);
 const IS_LIVE = Boolean(IS_GAS || API_URL);
 let liveWebAppUrl = '';
@@ -2125,7 +2125,7 @@ img.onerror = () => resolve(null);
 img.src = src;
 });
 }
-const APP_VERSION = 'v49';
+const APP_VERSION = 'v50';
 function isBoyId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('B') || s.startsWith('DB'); }
 function isGirlId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('G') || s.startsWith('DG'); }
 let currentAdminQueue = [];
