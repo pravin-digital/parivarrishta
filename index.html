@@ -2125,7 +2125,7 @@ img.onerror = () => resolve(null);
 img.src = src;
 });
 }
-const APP_VERSION = 'v50';
+const APP_VERSION = 'v51';
 function isBoyId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('B') || s.startsWith('DB'); }
 function isGirlId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('G') || s.startsWith('DG'); }
 let currentAdminQueue = [];
@@ -2953,6 +2953,28 @@ else el.textContent = hasHi ? parts[parts.length - 1].trim() : parts[0].trim();
 }
 }
 }
+function openAdminContactAgwaModal(btn) {
+if (!btn || !btn.dataset) return;
+const agPhone = String(btn.dataset.agwaPhone || '').trim();
+const agName = String(btn.dataset.agwaName || '').trim() || 'Agwa';
+const agId = String(btn.dataset.agwaId || '').trim();
+const candName = String(btn.dataset.candName || '').trim();
+const candId = String(btn.dataset.candId || '').trim();
+const wa10 = normalizeWaPhone10(agPhone);
+if (!wa10) {
+showToast('❌ Agwa का सही WhatsApp नंबर उपलब्ध नहीं है।');
+return;
+}
+const msg = '🙏 नमस्ते ' + agName + ' जी,' + NL + NL +
+'Parivar Rishta : परिवार रिश्ता पर आपके द्वारा भेजे गए प्रोफ़ाइल ' + candName + ' (' + candId + ') के सत्यापन/जानकारी के संबंध में संपर्क कर रहे हैं। कृपया समय निकालकर बात करें।';
+const waUrl = 'https://wa.me/91' + wa10 + '?text=' + encodeURIComponent(msg);
+openWaActionModal(
+'🤝 Contact Agwa / अगुआ से संपर्क करें',
+agName + ' (' + agId + ') • ' + agPhone,
+waUrl,
+'📲 Open WhatsApp for Agwa'
+);
+}
 function updateAdminProfileListOnly(profilesArg) {
 const listEl = document.getElementById('adminProfileListContainer');
 if (!listEl) { renderAdminProfiles(profilesArg || currentAdminProfiles || []); return; }
@@ -2962,7 +2984,7 @@ const filteredProfiles = (profiles || []).filter(function(u) {
 if (adminProfileFilter === 'PENDING' && u.status === 'Verified') return false;
 if (adminProfileFilter === 'VERIFIED' && u.status !== 'Verified') return false;
 if (adminProfileSearch) {
-const hay = (String(u.profileId || '') + ' ' + String(u.fullName || '') + ' ' + String(u.district || '') + ' ' + String(u.phone || '')).toLowerCase();
+const hay = (String(u.profileId || '') + ' ' + String(u.fullName || '') + ' ' + String(u.district || '') + ' ' + String(u.phone || '') + ' ' + String(u.refAgwaId || '') + ' ' + String(u.refAgwaName || '')).toLowerCase();
 if (hay.indexOf(adminProfileSearch) === -1) return false;
 }
 return true;
@@ -2978,7 +3000,15 @@ return;
 }
 listEl.innerHTML = filteredProfiles.map(u => ('' + NL + '      <div class="card">' + NL + '        <div class="card-title">' + NL + '          <span>' + (u.profileId) + ' • ' + (u.fullName) + '</span>' + NL + '          <span style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;">' +
 (u.isStale ? '<span class="badge" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;">⏰ Pending ' + (u.daysOld || 3) + '+ days</span>' : '') +
-'<span class="badge ' + (u.status === 'Verified' ? 'badge-green' : 'badge-amber') + '">' + (u.status) + '</span></span>' + NL + '        </div>' + NL + '        <p style="font-size:12.5px; color:#374151; line-height:1.5;">' + NL + '          Father: ' + (u.fatherName || '-') + ' | Siblings: ' + (u.brothers || 0) + 'B, ' + (u.sisters || 0) + 'S<br/>' + NL + '          Age: ' + (u.age) + ' | Ht: ' + (u.height) + ' | ' + (u.caste) + ' <br/>' + NL + '          Edu: ' + (u.education) + ' | Job: ' + (u.occupation) + '<br/>' + NL + '          Village: ' + (u.village) + ' | PO: ' + (u.postOffice || '-') + ' | Block: ' + (u.block || '-') + ' | Dist: ' + (u.district) + ' | State: ' + (u.state || '-') + '<br/>' + NL + '          Contact: ' + (u.contactName || u.fullName) + ' (' + (u.filledBy || 'Family') + ') • Ph: ' + (u.phone) + '' + NL + '        </p>' + NL + '        <div class="' + (canDelete ? 'btn-row' : '') + '">' + NL + '          ' + (u.status !== 'Verified'
+'<span class="badge ' + (u.status === 'Verified' ? 'badge-green' : 'badge-amber') + '">' + (u.status) + '</span></span>' + NL + '        </div>' + NL + '        <p style="font-size:12.5px; color:#374151; line-height:1.5;">' + NL + '          Father: ' + (u.fatherName || '-') + ' | Siblings: ' + (u.brothers || 0) + 'B, ' + (u.sisters || 0) + 'S<br/>' + NL + '          Age: ' + (u.age) + ' | Ht: ' + (u.height) + ' | ' + (u.caste) + ' <br/>' + NL + '          Edu: ' + (u.education) + ' | Job: ' + (u.occupation) + '<br/>' + NL + '          Village: ' + (u.village) + ' | PO: ' + (u.postOffice || '-') + ' | Block: ' + (u.block || '-') + ' | Dist: ' + (u.district) + ' | State: ' + (u.state || '-') + '<br/>' + NL + '          Contact: ' + (u.contactName || u.fullName) + ' (' + (u.filledBy || 'Family') + ') • Ph: ' + (u.phone) + '' + NL + '        </p>' +
+(u.refAgwaId
+? ('<div style="margin:6px 0 8px;padding:6px 9px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">' +
+'<span style="font-size:12px;color:#78350f;font-weight:700;">🤝 Agwa: ' + escapeAttr(u.refAgwaName || u.refAgwaId) + ' (' + escapeAttr(u.refAgwaId) + ')' + (u.refAgwaPhone ? (' • ' + escapeAttr(u.refAgwaPhone)) : '') + '</span>' +
+(u.refAgwaPhone
+? ('<button type="button" class="btn btn-whatsapp btn-sm" style="width:auto;margin:0;padding:4px 9px;font-size:11px;" data-agwa-phone="' + escapeAttr(u.refAgwaPhone) + '" data-agwa-name="' + escapeAttr(u.refAgwaName || u.refAgwaId) + '" data-agwa-id="' + escapeAttr(u.refAgwaId) + '" data-cand-name="' + escapeAttr(u.fullName || '') + '" data-cand-id="' + escapeAttr(u.profileId || '') + '" onclick="openAdminContactAgwaModal(this)">📲 WhatsApp Agwa</button>')
+: '') +
+'</div>')
+: '<div style="font-size:11px;color:#6b7280;margin:2px 0 7px;">👤 Source: Direct Registration</div>') + NL + '        <div class="' + (canDelete ? 'btn-row' : '') + '">' + NL + '          ' + (u.status !== 'Verified'
 ? ('<button class="btn btn-outline btn-sm" onclick="openAdminPhotoViewer(' + SQ + (u.profileId) + SQ + ')">📷 View Photo (' + (u.photoCount || 0) + ')</button>' + '<button class="btn btn-success btn-sm" onclick="openStaffVerifyModal(' + SQ + (u.profileId) + SQ + ')">✅ Verify</button>' +
 '<button class="btn btn-outline btn-sm" style="color:#92400e;border-color:#f59e0b;" onclick="adminFlagInfoAction(' + SQ + (u.profileId) + SQ + ')">⚠️ Needs Info</button>')
 : ('<button class="btn btn-outline btn-sm" onclick="openAdminPhotoViewer(' + SQ + (u.profileId) + SQ + ')">📷 View Photo (' + (u.photoCount || 0) + ')</button><button class="btn btn-outline btn-sm" disabled>Verified ✅</button>' + (u.verifiedBy ? ('<span style="font-size:10.5px;color:#15803d;font-weight:700;">✓ ' + escapeAttr(u.verifiedBy) + '</span>') : ''))) + '' + NL + '          ' + (canDelete
@@ -3014,7 +3044,7 @@ const pendingLabel = pendingCnt > 0 ? ('Pending (' + pendingCnt + '<span class="
 if (!document.getElementById('adminProfileFilterBar')) {
 box.innerHTML = '<div id="adminProfileRemovalBox"></div>' +
 '<div id="adminProfileFilterBar" class="card" style="padding:10px;margin-bottom:10px;">' +
-'<input id="adminProfileSearchInput" type="text" placeholder="🔍 नाम, ID, जिला या फोन खोजें / Search Name, ID, District..." value="' + adminProfileSearchRaw.split('"').join('') + '" oninput="setAdminProfileSearch(this.value)" style="margin-bottom:8px;" />' +
+'<input id="adminProfileSearchInput" type="text" placeholder="🔍 नाम, ID, जिला, फोन या Agwa खोजें / Search Name, ID, District, Agwa..." value="' + adminProfileSearchRaw.split('"').join('') + '" oninput="setAdminProfileSearch(this.value)" style="margin-bottom:8px;" />' +
 '<div id="adminProfileFilterBtns" style="display:flex;gap:6px;flex-wrap:wrap;"></div>' +
 '</div>' +
 '<div id="adminProfileListContainer"></div>';
