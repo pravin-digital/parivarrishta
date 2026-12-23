@@ -352,6 +352,45 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
   .tab-btn { font-size: 11.5px; padding: 7px 6px; }
   .card-royal { background: #fffdf7 !important; }
 }
+
+/* === v53 Realistic Garland Choreography + Legal Modal + Sandbox Banner === */
+.groom-leg-l { transform-box: fill-box; transform-origin: 50% 4%; animation: groomStepL 0.62s ease-in-out 7; }
+.groom-leg-r { transform-box: fill-box; transform-origin: 50% 4%; animation: groomStepR 0.62s ease-in-out 7; }
+.bride-skirt-sway { transform-box: fill-box; transform-origin: 50% 4%; animation: brideLehengaSway 0.62s ease-in-out 7; }
+.bride-foot-l { transform-box: fill-box; transform-origin: 50% 0%; animation: brideFootL 0.62s ease-in-out 7; }
+.bride-foot-r { transform-box: fill-box; transform-origin: 50% 0%; animation: brideFootR 0.62s ease-in-out 7; }
+.groom-arms-grp { transform-box: fill-box; transform-origin: 92% 16%; animation: groomArmLift 9.2s ease-in-out forwards; }
+.bride-arms-grp { transform-box: fill-box; transform-origin: 8% 16%; animation: brideArmLift 9.2s ease-in-out forwards; }
+.groom-hand-garland { animation: groomHandGarlandRelease 9.2s ease-in-out forwards; }
+.bride-hand-garland { animation: brideHandGarlandRelease 9.2s ease-in-out forwards; }
+.bride-neck-varmala { opacity: 0; transform-box: fill-box; transform-origin: 50% 0%; animation: brideNeckVarmalaLand 9.2s ease-out forwards; }
+.groom-neck-varmala { opacity: 0; transform-box: fill-box; transform-origin: 50% 0%; animation: groomNeckVarmalaLand 9.2s ease-out forwards; }
+@keyframes groomStepL { 0%, 100% { transform: rotate(0deg) translateY(0px); } 25% { transform: rotate(10deg) translateY(-2px); } 75% { transform: rotate(-9deg) translateY(0px); } }
+@keyframes groomStepR { 0%, 100% { transform: rotate(0deg) translateY(0px); } 25% { transform: rotate(-9deg) translateY(0px); } 75% { transform: rotate(10deg) translateY(-2px); } }
+@keyframes brideLehengaSway { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
+@keyframes brideFootL { 0%, 100% { transform: translateX(0px); } 25% { transform: translateX(5px) translateY(-2px); } 75% { transform: translateX(-3px); } }
+@keyframes brideFootR { 0%, 100% { transform: translateX(0px); } 25% { transform: translateX(-3px); } 75% { transform: translateX(5px) translateY(-2px); } }
+@keyframes groomArmLift { 0%, 47% { transform: rotate(0deg); } 54% { transform: rotate(24deg) translateY(-8px); } 63% { transform: rotate(28deg) translateY(-10px); } 69%, 100% { transform: rotate(0deg); } }
+@keyframes brideArmLift { 0%, 66% { transform: rotate(0deg); } 73% { transform: rotate(-24deg) translateY(-8px); } 82% { transform: rotate(-28deg) translateY(-10px); } 89%, 100% { transform: rotate(0deg); } }
+@keyframes groomHandGarlandRelease { 0%, 58% { opacity: 1; } 63%, 100% { opacity: 0; } }
+@keyframes brideHandGarlandRelease { 0%, 77% { opacity: 1; } 82%, 100% { opacity: 0; } }
+@keyframes brideNeckVarmalaLand { 0%, 60% { opacity: 0; transform: translateY(-24px) scale(0.86); } 65% { opacity: 1; transform: translateY(2px) scale(1.03); } 68%, 100% { opacity: 1; transform: translateY(0px) scale(1); } }
+@keyframes groomNeckVarmalaLand { 0%, 79% { opacity: 0; transform: translateY(-24px) scale(0.86); } 84% { opacity: 1; transform: translateY(2px) scale(1.03); } 87%, 100% { opacity: 1; transform: translateY(0px) scale(1); } }
+.sandbox-banner { background: linear-gradient(90deg, #b45309, #d97706); color: #fffbeb; padding: 7px 12px; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 2px solid #fde047; }
+.sandbox-banner button { background: #fffbeb; color: #78350f; border: 1px solid #fde047; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
+.legal-inline-link { color: #991b1b; font-weight: 800; text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; }
+.legal-tab-bar { display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.legal-tab-btn { flex: 1; min-width: 90px; padding: 7px 8px; border-radius: 9px; border: 1.5px solid #e2e8f0; background: #f8fafc; color: #334155; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+.legal-tab-btn.active { background: #7f1d1d; color: #fef3c7; border-color: #7f1d1d; }
+.legal-ref-link { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; background: #fffdf7; border: 1px solid #fde68a; border-radius: 9px; margin-bottom: 6px; text-decoration: none; color: #7f1d1d; font-size: 12px; font-weight: 700; }
+.legal-ref-link:hover { background: #fef3c7; }
+.footer-action-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 8px 0 6px; }
+.footer-pill-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+.footer-pill-wa { background: #16a34a; color: #fff; border-color: #15803d; }
+.footer-pill-mail { background: #fff7ed; color: #7f1d1d; border-color: #fdba74; }
+.footer-legal-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; font-size: 11px; color: #64748b; }
+.footer-legal-row button { background: none; border: none; padding: 2px 4px; color: #7f1d1d; font-weight: 700; text-decoration: underline; cursor: pointer; font-size: 11px; font-family: inherit; }
+.consent-trust-badge { display: inline-block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; border-radius: 999px; padding: 2px 8px; font-size: 10.5px; font-weight: 700; margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -362,8 +401,13 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
       <button id="btnLangToggle" onclick="cycleLangMode()" title="Language">🌐 Bilingual</button>
 <button id="btnModeUser" class="active" onclick="switchRole('user')">User / परिवार</button>
       <button id="btnModeAdmin" onclick="switchRole('admin')">🔐 Admin / एडमिन</button>
+      <button id="btnSandboxToggle" onclick="toggleSandboxMode()" style="background:#fef3c7; color:#78350f; border:1px solid #f59e0b; font-weight:800;" title="Zero-Leakage Training Sandbox">🧪 Test Mode</button>
       <button id="btnQuickLogout" class="hidden" style="background:#991b1b; border-color:#fca5a5; color:#fff; font-weight:700;" onclick="quickSessionLogout()">🚪 लॉगआउट / Logout</button>
     </div>
+  </div>
+  <div id="sandboxTopBanner" class="sandbox-banner hidden">
+    <span>🧪 TRAINING / SANDBOX MODE — लाइव Google Sheet 100% सुरक्षित है (Demo: ADM01/admin123 • COORD01/coord111 • DB001/1111 • AGW01/9000000099)</span>
+    <button type="button" onclick="toggleSandboxMode()">✖ Exit Sandbox</button>
   </div>
   <header>
     <div class="header-emblems-box" aria-label="Platform Emblems and Title">
@@ -511,6 +555,10 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
             </div>
             <div class="form-group" style="margin-bottom:9px;">
               <label>रिश्ता किसके लिए है? / Looking For *</label>
+              <div id="sandboxAutoFillBar" class="hidden" style="background:#fffbeb;border:1.5px dashed #d97706;border-radius:10px;padding:8px 10px;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <span style="font-size:11.5px;font-weight:800;color:#92400e;">🧪 Sandbox Helper: हर बार नया यूनिक डेमो फॉर्म भरें (N times)</span>
+                <button type="button" class="btn btn-gold btn-sm" style="width:auto;margin:0;padding:5px 11px;font-size:11.5px;" onclick="sandboxAutoFillUniqueForm()">🎲 Auto-Fill Unique Demo</button>
+              </div>
               <select id="regGender" onchange="updateCandidateLabels()" required>
                 <option value="Boy">Groom / वर (लड़का)</option>
                 <option value="Girl">Bride / वधू (लड़की)</option>
@@ -783,8 +831,8 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
           </div>
           <div class="consent-box" style="background:#fffdf9; border-color:#d97706; color:#1f2937;">
             <input type="checkbox" id="regConsent" required />
-            <label for="regConsent" style="font-weight:500; margin:0; cursor:pointer; font-size:11.5px; line-height:1.5;">
-              <strong>घोषणा एवं सहमति (Declaration & Consent):</strong> मैं/हम यह घोषणा करते हैं कि ऊपर दी गई सभी जानकारी सत्य एवं सटीक है तथा यह पंजीकरण वर/वधू एवं उनके परिवार की पूर्ण सहमति से किया जा रहा है। मैं/हम समझते हैं कि <strong>Parivar Rishta</strong> एक पारिवारिक परिचय माध्यम है, जो गोपनीयता व सत्यापन के आधार पर सुझाव देता है, तथा अंतिम निर्णय व पारिवारिक जाँच की जिम्मेदारी संबंधित परिवारों की होगी। मैं/हम अपनी जानकारी के गोपनीय प्रसंस्करण एवं किसी भी समय हटाने के अनुरोध हेतु सहमत हैं।
+            <label for="regConsent" style="font-weight:500; margin:0; cursor:pointer; font-size:11.5px; line-height:1.55;">
+              <strong>कानूनी घोषणा एवं सहमति (Legal Declaration &amp; Consent — TC-PP-v1.0):</strong> मैं/हम पुष्टि करते हैं कि दी गई जानकारी व फोटो सत्य एवं परिवार की पूर्ण सहमति से हैं, वर (21+) / वधू (18+) की कानूनी आयु पूर्ण है, तथा मैं/हम <button type="button" class="legal-inline-link" onclick="openLegalModal('terms')">नियम व शर्तें (Terms &amp; Conditions)</button>, <button type="button" class="legal-inline-link" onclick="openLegalModal('privacy')">गोपनीयता नीति (Privacy Policy)</button> और <button type="button" class="legal-inline-link" onclick="openLegalModal('laws')">कानूनी अस्वीकरण एवं भारतीय कानून संदर्भ (Legal Disclaimer &amp; Govt Laws)</button> को पढ़कर सहमत हूँ। मैं/हम समझते हैं कि स्वतंत्र पारिवारिक सत्यापन व समय-समय पर संशोधित प्रचलित केंद्रीय/राज्य कानूनों का पालन करना पंजीकरणकर्ता परिवार का स्वयं का दायित्व है।
             </label>
           </div>
           <div id="regReviewStrip" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:10px 0;font-size:12px;color:#334155;line-height:1.5;"><strong>📋 एक बार जाँच लें / Quick Check:</strong> कृपया जमा करने से पहले अपनी सभी जानकारी एक बार जाँच लें।</div>
@@ -1061,11 +1109,19 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
     </div>
   </main>
   <div class="footer-privacy" id="userFooterBox">
-    <div style="margin-bottom:5px;">
-      🔒 <strong>Parivar Rishta : परिवार रिश्ता</strong> • Private Family Matchmaking • Consent-Based Introductions.
+    <div style="margin-bottom:4px;">
+      🔒 <strong>Parivar Rishta : परिवार रिश्ता</strong> • Private Family Matchmaking • Consent-Based Introductions
     </div>
-    <div>
-      <strong>Contact Admin (WhatsApp):</strong> <a href="https://wa.me/919661783517" target="_blank" style="color:#7f1d1d; font-weight:700; text-decoration:none;">+91 9661783517</a> | <a href="https://wa.me/919661783517" target="_blank" style="color:#7f1d1d; font-weight:700; text-decoration:none;">+91 9661783517</a>
+    <div class="footer-action-row">
+      <a href="https://wa.me/919661783517?text=%F0%9F%99%8F%20%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9C%E0%A5%80%2C%0AParivar%20Rishta%20%3A%20%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%20%E0%A4%B0%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%A4%E0%A4%BE%20%E0%A4%B8%E0%A5%87%20%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4" target="_blank" rel="noopener noreferrer" class="footer-pill-btn footer-pill-wa">📲 WhatsApp Support / सहायता</a>
+      <a id="footerSupportEmailBtn" href="mailto:parivar.rishta.support@gmail.com?subject=Parivar%20Rishta%20Support%20%2F%20Grievance" class="footer-pill-btn footer-pill-mail">✉️ Email Support / शिकायत</a>
+    </div>
+    <div class="footer-legal-row">
+      <button type="button" onclick="openLegalModal('terms')">📜 Terms &amp; Conditions</button>
+      <span>•</span>
+      <button type="button" onclick="openLegalModal('privacy')">🔒 Privacy Policy</button>
+      <span>•</span>
+      <button type="button" onclick="openLegalModal('laws')">⚖️ Legal Disclaimer &amp; Indian Laws</button>
     </div>
   </div>
 </div>
@@ -1124,31 +1180,46 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
         <path d="M66 110C74 106 98 106 105 112L111 172H62L66 110Z" fill="#9f1239" stroke="#fbbf24" stroke-width="1.8"/>
         <ellipse cx="88" cy="414" rx="52" ry="7" fill="#450a0a" opacity="0.28"/>
         <circle cx="94" cy="84" r="3" fill="#fbbf24" stroke="#991b1b" stroke-width="0.9"/>
-        <path d="M100 114L142 132L160 123L163 129L140 142L96 124Z" fill="#d7956a" stroke="#9a5b38" stroke-width="1.1"/>
-        <rect x="142" y="125" width="8" height="9" rx="2" transform="rotate(-24 142 125)" fill="#b91c1c" stroke="#fde047" stroke-width="1.1"/>
-        <path d="M158 124C162 120 168 119 171 121C173 123 171 128 166 130L159 130Z" fill="#d7956a" stroke="#9a5b38" stroke-width="0.9"/>
-        <path d="M162 127C164 156 172 156 174 135" stroke="#15803d" stroke-width="3.6" stroke-linecap="round"/>
-        <circle cx="163" cy="138" r="3.4" fill="#f43f5e"/>
-        <circle cx="166" cy="147" r="3.8" fill="#fde047"/>
-        <circle cx="171" cy="148" r="3.8" fill="#fb923c"/>
-        <circle cx="173" cy="140" r="3.4" fill="#f43f5e"/>
-        <path d="M96 119L138 144L156 135L159 142L136 155L91 132Z" fill="url(#brideSkinGrad)" stroke="#9a5b38" stroke-width="1.2"/>
-        <g stroke="#9a5b38" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" fill="url(#brideSkinGrad)">
-          <path d="M153 136C156 133 161 131 164 131.5C167 132 167 137 164 141C162 143 158 144 155 142.5Z"/>
-          <path d="M158 132.5C161 127.5 164 124 166 124.5C167.5 125 166.5 128 163 132.5"/>
-          <path d="M161.5 133C167.5 128.5 172.5 126.5 174 128C175 129 172.5 132 165.5 135"/>
-          <path d="M163.5 135.5C170 132.5 175.5 131.5 176.5 133.2C177.2 134.5 174 136.8 165.5 138"/>
-          <path d="M163.5 138.5C169 137 173.8 137 174.3 138.6C174.8 140 171.5 141.4 164 141.2"/>
-          <path d="M161.5 141C166 141.2 169.5 142 169.5 143.3C169.5 144.6 165.8 144.8 160.5 143.3"/>
+        <g class="bride-neck-varmala">
+          <path d="M73 108C76 144 102 144 104 108" stroke="#15803d" stroke-width="4.8" stroke-linecap="round"/>
+          <circle cx="75" cy="121" r="4" fill="#fbbf24"/>
+          <circle cx="81" cy="133" r="4.4" fill="#f97316"/>
+          <circle cx="89" cy="137" r="4.8" fill="#e11d48"/>
+          <circle cx="97" cy="133" r="4.4" fill="#f97316"/>
+          <circle cx="102" cy="121" r="4" fill="#fbbf24"/>
         </g>
-        <rect x="139" y="137" width="9" height="10" rx="2" transform="rotate(-24 139 137)" fill="#dc2626" stroke="#fde047" stroke-width="1.2"/>
-        <path d="M62 172H111L142 402H34L62 172Z" fill="url(#brideLehengaGrad)" stroke="#fbbf24" stroke-width="2.2"/>
-        <line x1="78" y1="174" x2="64" y2="398" stroke="#fbbf24" stroke-width="0.9" opacity="0.45"/>
-        <line x1="94" y1="174" x2="108" y2="398" stroke="#fbbf24" stroke-width="0.9" opacity="0.45"/>
-        <path d="M36 380H140" stroke="#fde047" stroke-width="6.5"/>
-        <path d="M40 360H136" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6 5"/>
-        <path d="M48 292H128" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="8 6"/>
-        <path d="M98 402H118C120 407 118 410 113 410H96V402Z" fill="url(#brideSkinGrad)" stroke="#9a5b38" stroke-width="1.1"/>
+        <g class="bride-arms-grp">
+          <path d="M100 114L142 132L160 123L163 129L140 142L96 124Z" fill="#d7956a" stroke="#9a5b38" stroke-width="1.1"/>
+          <rect x="142" y="125" width="8" height="9" rx="2" transform="rotate(-24 142 125)" fill="#b91c1c" stroke="#fde047" stroke-width="1.1"/>
+          <path d="M158 124C162 120 168 119 171 121C173 123 171 128 166 130L159 130Z" fill="#d7956a" stroke="#9a5b38" stroke-width="0.9"/>
+          <g class="bride-hand-garland">
+            <path d="M162 127C164 156 172 156 174 135" stroke="#15803d" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="163" cy="138" r="3.4" fill="#f43f5e"/>
+            <circle cx="166" cy="147" r="3.8" fill="#fde047"/>
+            <circle cx="171" cy="148" r="3.8" fill="#fb923c"/>
+            <circle cx="173" cy="140" r="3.4" fill="#f43f5e"/>
+          </g>
+          <path d="M96 119L138 144L156 135L159 142L136 155L91 132Z" fill="url(#brideSkinGrad)" stroke="#9a5b38" stroke-width="1.2"/>
+          <g stroke="#9a5b38" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round" fill="url(#brideSkinGrad)">
+            <path d="M153 136C156 133 161 131 164 131.5C167 132 167 137 164 141C162 143 158 144 155 142.5Z"/>
+            <path d="M158 132.5C161 127.5 164 124 166 124.5C167.5 125 166.5 128 163 132.5"/>
+            <path d="M161.5 133C167.5 128.5 172.5 126.5 174 128C175 129 172.5 132 165.5 135"/>
+            <path d="M163.5 135.5C170 132.5 175.5 131.5 176.5 133.2C177.2 134.5 174 136.8 165.5 138"/>
+            <path d="M163.5 138.5C169 137 173.8 137 174.3 138.6C174.8 140 171.5 141.4 164 141.2"/>
+            <path d="M161.5 141C166 141.2 169.5 142 169.5 143.3C169.5 144.6 165.8 144.8 160.5 143.3"/>
+          </g>
+          <rect x="139" y="137" width="9" height="10" rx="2" transform="rotate(-24 139 137)" fill="#dc2626" stroke="#fde047" stroke-width="1.2"/>
+        </g>
+        <g class="bride-foot-l"><path d="M68 402H88C90 407 88 410 83 410H66V402Z" fill="#d7956a" stroke="#9a5b38" stroke-width="1.1"/></g>
+        <g class="bride-foot-r"><path d="M98 402H118C120 407 118 410 113 410H96V402Z" fill="url(#brideSkinGrad)" stroke="#9a5b38" stroke-width="1.1"/></g>
+        <g class="bride-skirt-sway">
+          <path d="M62 172H111L142 402H34L62 172Z" fill="url(#brideLehengaGrad)" stroke="#fbbf24" stroke-width="2.2"/>
+          <line x1="78" y1="174" x2="64" y2="398" stroke="#fbbf24" stroke-width="0.9" opacity="0.45"/>
+          <line x1="94" y1="174" x2="108" y2="398" stroke="#fbbf24" stroke-width="0.9" opacity="0.45"/>
+          <path d="M36 380H140" stroke="#fde047" stroke-width="6.5"/>
+          <path d="M40 360H136" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="6 5"/>
+          <path d="M48 292H128" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="8 6"/>
+        </g>
       </svg>
       <span style="font-size:11.5px; font-weight:800; color:#fde68a; background:rgba(69,10,10,0.88); border:1px solid #fbbf24; padding:3px 12px; border-radius:999px; margin-top:4px; margin-bottom:2px; flex-shrink:0;">वधू / Bride</span>
     </div>
@@ -1207,28 +1278,44 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
         <circle cx="96" cy="144" r="2.2" fill="#d97706"/>
         <circle cx="96" cy="164" r="2.2" fill="#d97706"/>
         <circle cx="96" cy="184" r="2.2" fill="#d97706"/>
-        <path d="M88 117L45 136L28 127L25 133L47 146L92 128Z" fill="#cc885c" stroke="#8c4f2b" stroke-width="1.1"/>
-        <rect x="43" y="129" width="8" height="9" rx="2" transform="rotate(24 43 129)" fill="#fde68a" stroke="#d97706" stroke-width="1.1"/>
-        <path d="M30 128C26 124 20 123 17 125C15 127 17 132 22 134L29 134Z" fill="#cc885c" stroke="#8c4f2b" stroke-width="0.9"/>
-        <path d="M26 131C24 160 16 160 14 139" stroke="#15803d" stroke-width="3.6" stroke-linecap="round"/>
-        <circle cx="25" cy="142" r="3.4" fill="#fbbf24"/>
-        <circle cx="22" cy="151" r="3.8" fill="#f97316"/>
-        <circle cx="17" cy="152" r="3.8" fill="#e11d48"/>
-        <circle cx="15" cy="144" r="3.4" fill="#fbbf24"/>
-        <path d="M92 123L48 149L30 139L27 146L50 160L97 136Z" fill="url(#groomSkinGrad)" stroke="#8c4f2b" stroke-width="1.2"/>
-        <rect x="46" y="141" width="9" height="10" rx="2" transform="rotate(24 46 141)" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
-        <g stroke="#8c4f2b" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" fill="url(#groomSkinGrad)">
-          <path d="M33 140C30 137 25 135 22 135.5C19 136 19 141 22 145C24 147 28 148 31 146.5Z"/>
-          <path d="M28 136.5C25 131.5 22 128 20 128.5C18.5 129 19.5 132 23 136.5"/>
-          <path d="M24.5 137C18.5 132.5 13.5 130.5 12 132C11 133 13.5 136 20.5 139"/>
-          <path d="M22.5 139.5C16 136.5 10.5 135.5 9.5 137.2C8.8 138.5 12 140.8 20.5 142"/>
-          <path d="M22.5 142.5C17 141 12.2 141 11.7 142.6C11.2 144 14.5 145.4 22 145.2"/>
-          <path d="M24.5 145C20 145.2 16.5 146 16.5 147.3C16.5 148.6 20.2 148.8 25.5 147.3"/>
+        <g class="groom-neck-varmala">
+          <path d="M88 112C90 150 118 150 120 112" stroke="#166534" stroke-width="4.8" stroke-linecap="round"/>
+          <circle cx="90" cy="126" r="4" fill="#f43f5e"/>
+          <circle cx="96" cy="138" r="4.4" fill="#fde047"/>
+          <circle cx="104" cy="142" r="4.8" fill="#fb923c"/>
+          <circle cx="112" cy="138" r="4.4" fill="#fde047"/>
+          <circle cx="118" cy="126" r="4" fill="#f43f5e"/>
         </g>
-        <rect x="84" y="296" width="20" height="106" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-        <rect x="106" y="296" width="20" height="106" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-        <path d="M74 408C74 402 80 400 88 400H106V414H70C70 411 72 408 74 408Z" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.4"/>
-        <path d="M96 408C96 402 102 400 110 400H128V414H92C92 411 94 408 96 408Z" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.4"/>
+        <g class="groom-arms-grp">
+          <path d="M88 117L45 136L28 127L25 133L47 146L92 128Z" fill="#cc885c" stroke="#8c4f2b" stroke-width="1.1"/>
+          <rect x="43" y="129" width="8" height="9" rx="2" transform="rotate(24 43 129)" fill="#fde68a" stroke="#d97706" stroke-width="1.1"/>
+          <path d="M30 128C26 124 20 123 17 125C15 127 17 132 22 134L29 134Z" fill="#cc885c" stroke="#8c4f2b" stroke-width="0.9"/>
+          <g class="groom-hand-garland">
+            <path d="M26 131C24 160 16 160 14 139" stroke="#15803d" stroke-width="3.6" stroke-linecap="round"/>
+            <circle cx="25" cy="142" r="3.4" fill="#fbbf24"/>
+            <circle cx="22" cy="151" r="3.8" fill="#f97316"/>
+            <circle cx="17" cy="152" r="3.8" fill="#e11d48"/>
+            <circle cx="15" cy="144" r="3.4" fill="#fbbf24"/>
+          </g>
+          <path d="M92 123L48 149L30 139L27 146L50 160L97 136Z" fill="url(#groomSkinGrad)" stroke="#8c4f2b" stroke-width="1.2"/>
+          <rect x="46" y="141" width="9" height="10" rx="2" transform="rotate(24 46 141)" fill="#fffbeb" stroke="#d97706" stroke-width="1.2"/>
+          <g stroke="#8c4f2b" stroke-width="0.95" stroke-linecap="round" stroke-linejoin="round" fill="url(#groomSkinGrad)">
+            <path d="M33 140C30 137 25 135 22 135.5C19 136 19 141 22 145C24 147 28 148 31 146.5Z"/>
+            <path d="M28 136.5C25 131.5 22 128 20 128.5C18.5 129 19.5 132 23 136.5"/>
+            <path d="M24.5 137C18.5 132.5 13.5 130.5 12 132C11 133 13.5 136 20.5 139"/>
+            <path d="M22.5 139.5C16 136.5 10.5 135.5 9.5 137.2C8.8 138.5 12 140.8 20.5 142"/>
+            <path d="M22.5 142.5C17 141 12.2 141 11.7 142.6C11.2 144 14.5 145.4 22 145.2"/>
+            <path d="M24.5 145C20 145.2 16.5 146 16.5 147.3C16.5 148.6 20.2 148.8 25.5 147.3"/>
+          </g>
+        </g>
+        <g class="groom-leg-l">
+          <rect x="84" y="296" width="20" height="106" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <path d="M74 408C74 402 80 400 88 400H106V414H70C70 411 72 408 74 408Z" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.4"/>
+        </g>
+        <g class="groom-leg-r">
+          <rect x="106" y="296" width="20" height="106" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+          <path d="M96 408C96 402 102 400 110 400H128V414H92C92 411 94 408 96 408Z" fill="#7f1d1d" stroke="#fbbf24" stroke-width="1.4"/>
+        </g>
       </svg>
       <span style="font-size:11.5px; font-weight:800; color:#fde68a; background:rgba(69,10,10,0.88); border:1px solid #fbbf24; padding:3px 12px; border-radius:999px; margin-top:4px; margin-bottom:2px; flex-shrink:0;">वर / Groom</span>
     </div>
@@ -1450,11 +1537,16 @@ function calculateAgeFromDob(dobStr) {
   if (mDiff < 0 || (mDiff === 0 && today.getDate() < d)) age--;
   return age;
 }
+function getMinLegalAgeForGender() {
+  const gEl = document.getElementById('regGender');
+  return (gEl && gEl.value === 'Boy') ? 21 : 18;
+}
 function configureDobLimits() {
   const inp = document.getElementById('regDob');
   if (!inp) return;
   const today = new Date();
-  const maxY = today.getFullYear() - 18;
+  const minAge = getMinLegalAgeForGender();
+  const maxY = today.getFullYear() - minAge;
   const maxM = String(today.getMonth() + 1).padStart(2, '0');
   const maxD = String(today.getDate()).padStart(2, '0');
   inp.max = maxY + '-' + maxM + '-' + maxD;
@@ -1466,15 +1558,18 @@ function updateDobAgePreview() {
   if (!inp || !out) return;
   if (!inp.value) { out.textContent = ''; return; }
   const age = calculateAgeFromDob(inp.value);
+  const minAge = getMinLegalAgeForGender();
   if (age < 0) {
     out.style.color = '#b91c1c';
     out.textContent = '❌ भविष्य की तारीख मान्य नहीं है / Future date not allowed';
-  } else if (age < 18) {
+  } else if (age < minAge) {
     out.style.color = '#b91c1c';
-    out.textContent = '❌ न्यूनतम आयु 18 वर्ष होनी चाहिए / Must be 18+ years';
+    out.textContent = (minAge === 21)
+      ? '❌ वर (Boy) के लिए न्यूनतम कानूनी आयु 21 वर्ष है (PCMA 2006) / Minimum age for Boy is 21+ years'
+      : '❌ वधू (Girl) के लिए न्यूनतम कानूनी आयु 18 वर्ष है (PCMA 2006) / Minimum age for Girl is 18+ years';
   } else {
     out.style.color = '#15803d';
-    out.textContent = '✅ आयु / Age: ' + age + ' वर्ष (Years)';
+    out.textContent = '✅ आयु / Age: ' + age + ' वर्ष (Years — Legal ' + minAge + '+ OK)';
   }
 }
   function setStatusDot(isOk) {
@@ -1701,7 +1796,9 @@ function stripParens(val) {
       .split(SQ).join('&#39;');
   }
   async function callBackend(payload) {
-
+    if (IS_SANDBOX_MODE) {
+      return await sandboxCallBackend(payload);
+    }
     if (!API_URL) {
       setStatusDot(false);
       return { ok: false, error: 'Live backend connection required. Please open the deployed Web App URL.' };
@@ -2031,9 +2128,15 @@ function stripParens(val) {
         showToast('❌ कृपया सही जन्म तिथि चुनें (भविष्य की तारीख मान्य नहीं है)।');
         throw new Error('Invalid DOB');
       }
-      if (dobAge < 18) {
-        showToast('❌ पंजीकरण के लिए न्यूनतम आयु 18 वर्ष अनिवार्य है।');
+      const minLegalAge = getMinLegalAgeForGender();
+      if (dobAge < minLegalAge) {
+        showToast(minLegalAge === 21 ? '❌ वर (Boy) के लिए न्यूनतम कानूनी आयु 21 वर्ष अनिवार्य है (PCMA 2006)।' : '❌ वधू (Girl) के लिए न्यूनतम कानूनी आयु 18 वर्ष अनिवार्य है (PCMA 2006)।');
         throw new Error('Underage');
+      }
+      const consentEl = document.getElementById('regConsent');
+      if (!consentEl || !consentEl.checked) {
+        showToast('❌ कृपया पहले नियम व शर्तें और गोपनीयता नीति के चेकबॉक्स पर टिक करें।');
+        throw new Error('Consent required');
       }
       if (pinVal.length !== 4) {
         showToast('❌ कृपया ठीक 4 अंकों का PIN बनाएं।');
@@ -2050,6 +2153,8 @@ function stripParens(val) {
         fullName: document.getElementById('regName').value.trim(),
         dob: dobVal,
         age: dobAge,
+        consentAccepted: true,
+        consentVersion: LEGAL_CONSENT_VERSION,
         maritalStatus: document.getElementById('regMarital').value,
         annualIncome: document.getElementById('regIncome').value,
         preferredLocation: document.getElementById('regPrefLoc').value,
@@ -2244,7 +2349,7 @@ function stripParens(val) {
       img.src = src;
     });
   }
-  const APP_VERSION = 'v52';
+  const APP_VERSION = 'v53';
   function isBoyId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('B') || s.startsWith('DB'); }
   function isGirlId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('G') || s.startsWith('DG'); }
   let currentAdminQueue = [];
@@ -2773,6 +2878,14 @@ function stripParens(val) {
   }
   async function respondToMatch(pairId, decision) {
     if (!currentUserSession) return;
+    const isYes = String(decision || '') === 'Interested';
+    const ok = await showAppConfirm(
+      isYes ? '💚 रिश्ते की पुष्टि / Confirm Interest' : '❌ अस्वीकार पुष्टि / Confirm Decline',
+      isYes
+        ? 'क्या आप सच में इस रिश्ते में रुचि (Interested) दर्ज करना चाहते हैं? दोनों पक्षों की सहमति के बाद एडमिन संपर्क साझा करेंगे।'
+        : 'क्या आप सच में इस रिश्ते को अस्वीकार (Not Interested) करना चाहते हैं? यह सुझाव आपकी सूची से हट जाएगा।'
+    );
+    if (!ok) return;
     const res = await callBackend({
       action: 'userRespondMatch',
       profileId: currentUserSession.profileId,
@@ -2809,7 +2922,11 @@ function stripParens(val) {
     showToast('📩 प्रोफ़ाइल हटाने का अनुरोध एडमिन को भेजा गया।');
       }, true);
   }
-  function logoutUser() {
+  async function logoutUser(skipConfirm) {
+    if (!skipConfirm && currentUserSession) {
+      const ok = await showAppConfirm('🚪 लॉगआउट पुष्टि / Confirm Logout', 'क्या आप अपने परिवार खाते से लॉगआउट करना चाहते हैं?');
+      if (!ok) return;
+    }
     stopFlowerShower();
     currentUserSession = null;
     currentUserProfile = null;
@@ -2839,39 +2956,79 @@ function stripParens(val) {
       showToast('❌ ' + (res.error || 'Invalid password'));
       return;
     }
+    performHardAgwaWipe(true);
     currentAdminPass = res.sessionToken || pass;
-    updateQuickLogoutVisibility();
     currentAdminInfo = res.admin;
-    adminProfileFilter = res.admin.isMaster ? 'ALL' : 'PENDING';
+    const isMasterNow = Boolean(res.admin && res.admin.isMaster);
+    adminProfileFilter = isMasterNow ? 'ALL' : 'PENDING';
+    adminProfileGenderFilter = 'ALL';
     document.getElementById('loginAdminPass').value = '';
-    document.getElementById('loggedRoleLabel').textContent = (res.admin.isMaster ? '👑 ' : '🧑‍💼 ') + res.admin.name;
+    document.getElementById('loggedRoleLabel').textContent = (isMasterNow ? '👑 ' : '🧑‍💼 ') + res.admin.name;
     document.getElementById('loggedRoleSub').textContent = res.admin.role;
+    const tabAcc = document.getElementById('aTabAccess');
+    if (tabAcc) tabAcc.classList.toggle('hidden', !isMasterNow);
+    const secAcc = document.getElementById('adminAccess');
+    if (secAcc && !isMasterNow) secAcc.classList.add('hidden');
+    const statMar = document.getElementById('statBoxMarried');
+    if (statMar) statMar.style.cursor = isMasterNow ? 'pointer' : 'default';
+    showAdminTab(isMasterNow ? 'queue' : 'verify');
     document.getElementById('adminLoginGate').classList.add('hidden');
     document.getElementById('adminSection').classList.remove('hidden');
+    updateQuickLogoutVisibility();
     await refreshAdminDashboard();
   }
-  function logoutAdmin() {
+  function performHardAdminWipe(silent) {
     const oldTok = currentAdminPass;
-    if (oldTok && String(oldTok).indexOf('PRST_') === 0) {
+    if (oldTok && String(oldTok).indexOf('PRST_') === 0 && !IS_SANDBOX_MODE) {
       callBackend({ action: 'adminLogout', adminPassword: oldTok }).catch(function() {});
     }
     currentAdminPass = null;
-    updateQuickLogoutVisibility();
     currentAdminInfo = null;
     currentAdminProfiles = [];
     currentAdminPairsCache = [];
+    currentAdminQueue = [];
     currentAdminStaffCache = [];
     currentAdminAgwasCache = [];
+    currentAdminRemovalRequests = [];
+    currentAdminMarriedArchive = [];
+    adminProfileGenderFilter = 'ALL';
+    adminProfileFilter = 'ALL';
+    activeAdminTab = 'verify';
     adminTabDirty = { queue: true, verify: true, access: true, sheet: true };
-    document.getElementById('adminSection').classList.add('hidden');
-    document.getElementById('adminLoginGate').classList.remove('hidden');
-    showToast('Logged out');
+    ['adminVerify', 'adminQueue', 'staffListContainer', 'agwaListContainer', 'adminAuditBox', 'marriedArchiveBody'].forEach(function(cid) {
+      const el = document.getElementById(cid);
+      if (el) el.innerHTML = '';
+    });
+    ['marriedArchiveModal', 'agwaReportModal', 'agwaEditModal', 'agwaQrModal', 'adminPhotoModal', 'markMarriedModal', 'staffVerifyModal', 'waActionModal', 'adminResetOtpModal'].forEach(function(mid) {
+      const mel = document.getElementById(mid);
+      if (mel) mel.classList.add('hidden');
+    });
+    const aAcc = document.getElementById('adminAccess');
+    if (aAcc) aAcc.classList.add('hidden');
+    const aTabAcc = document.getElementById('aTabAccess');
+    if (aTabAcc) aTabAcc.classList.add('hidden');
+    const aSec = document.getElementById('adminSection');
+    if (aSec) aSec.classList.add('hidden');
+    const aGate = document.getElementById('adminLoginGate');
+    if (aGate) aGate.classList.remove('hidden');
+    const passEl = document.getElementById('loginAdminPass');
+    if (passEl) passEl.value = '';
+    switchLoginGateTab('admin');
+    updateQuickLogoutVisibility();
+    if (!silent) showToast('🚪 Logged out safely / सफलतापूर्वक लॉगआउट');
+  }
+  async function logoutAdmin(skipConfirm) {
+    if (!skipConfirm && currentAdminPass) {
+      const ok = await showAppConfirm('🚪 लॉगआउट पुष्टि / Confirm Logout', 'क्या आप Admin / Coordinator पैनल से लॉगआउट करना चाहते हैं?');
+      if (!ok) return;
+    }
+    performHardAdminWipe(false);
   }
   async function refreshAdminDashboard() {
     if (!currentAdminPass) return false;
     const res = await callBackend({ action: 'adminGetDashboard', adminPassword: currentAdminPass });
     if (!res || !res.ok) {
-      logoutAdmin();
+      performHardAdminWipe(true);
       showToast('❌ ' + ((res && res.error) || 'Session expired'));
       return false;
     }
@@ -3081,6 +3238,10 @@ function stripParens(val) {
     renderAdminProfiles(currentAdminProfiles);
   }
   function openMarriedArchiveModal() {
+    if (!currentAdminInfo || !currentAdminInfo.isMaster) {
+      showToast('🔒 विवाहित अभिलेख व कमीशन विवरण केवल Master Admin के लिए हैं।');
+      return;
+    }
     const m = document.getElementById('marriedArchiveModal');
     const body = document.getElementById('marriedArchiveBody');
     if (!m || !body) return;
@@ -3220,7 +3381,7 @@ function stripParens(val) {
                 ? ('<button type="button" class="btn btn-whatsapp btn-sm" style="width:auto;margin:0;padding:4px 9px;font-size:11px;" data-agwa-phone="' + escapeAttr(u.refAgwaPhone) + '" data-agwa-name="' + escapeAttr(u.refAgwaName || u.refAgwaId) + '" data-agwa-id="' + escapeAttr(u.refAgwaId) + '" data-cand-name="' + escapeAttr(u.fullName || '') + '" data-cand-id="' + escapeAttr(u.profileId || '') + '" onclick="openAdminContactAgwaModal(this)">📲 WhatsApp Agwa</button>')
                 : '') +
             '</div>')
-          : '<div style="font-size:11px;color:#6b7280;margin:2px 0 7px;">👤 Source: Direct Registration</div>') + NL + '        <div class="' + (canDelete ? 'btn-row' : '') + '">' + NL + '          ' + (u.status !== 'Verified'
+          : '<div style="font-size:11px;color:#6b7280;margin:2px 0 7px;">👤 Source: Direct Registration</div>') + (u.consentStatus === 'ACCEPTED' ? ('<div class="consent-trust-badge">⚖️ Legal Consent: ' + escapeAttr(u.consentVersion || 'TC-PP-v1.0') + (u.consentTimestampIst ? (' • ' + escapeAttr(u.consentTimestampIst)) : '') + '</div>') : '') + NL + '        <div class="' + (canDelete ? 'btn-row' : '') + '">' + NL + '          ' + (u.status !== 'Verified'
             ? ('<button class="btn btn-outline btn-sm" onclick="openAdminPhotoViewer(' + SQ + (u.profileId) + SQ + ')">📷 View Photo (' + (u.photoCount || 0) + ')</button>' + '<button class="btn btn-success btn-sm" onclick="openStaffVerifyModal(' + SQ + (u.profileId) + SQ + ')">✅ Verify</button>' +
                '<button class="btn btn-outline btn-sm" style="color:#92400e;border-color:#f59e0b;" onclick="adminFlagInfoAction(' + SQ + (u.profileId) + SQ + ')">⚠️ Needs Info</button>')
             : ('<button class="btn btn-outline btn-sm" onclick="openAdminPhotoViewer(' + SQ + (u.profileId) + SQ + ')">📷 View Photo (' + (u.photoCount || 0) + ')</button><button class="btn btn-outline btn-sm" disabled>Verified ✅</button>' + (u.verifiedBy ? ('<span style="font-size:10.5px;color:#15803d;font-weight:700;">✓ ' + escapeAttr(u.verifiedBy) + '</span>') : ''))) + '' + NL + '          ' + (canDelete
@@ -3310,6 +3471,9 @@ function stripParens(val) {
     if (!bSel || !gSel) return;
     const boyId = bSel.value;
     const girlId = gSel.value;
+    if (!boyId || !girlId) { showToast('❌ कृपया वर और वधू दोनों चुनें।'); return; }
+    const ok = await showAppConfirm('🤝 Manual Pair / जोड़ी बनाएं', 'क्या आप ' + boyId + ' और ' + girlId + ' की नई जोड़ी बनाना चाहते हैं?');
+    if (!ok) return;
     const res = await callBackend({ action: 'adminManualMatch', adminPassword: currentAdminPass, boyId: boyId, girlId: girlId });
     if (res.ok) {
       showToast('✅ Manual Pair बन गई: ' + (res.pairId || (boyId + ' + ' + girlId)));
@@ -3527,6 +3691,11 @@ function stripParens(val) {
   }
   async function adminPushAction(pairId, target) {
     const prObj = (currentAdminQueue || []).find(function(x) { return String(x.pairId) === String(pairId); });
+    const ok = await showAppConfirm(
+      '🚀 रिश्ता भेजें / Confirm Push Match',
+      'क्या आप जोड़ी ' + pairId + ' का प्रस्ताव ' + target + ' पक्ष को भेजना चाहते हैं?'
+    );
+    if (!ok) return;
     const res = await callBackend({ action: 'adminPushPair', adminPassword: currentAdminPass, pairId, target });
     if (res && res.ok) {
       const tUp = String(target || '').toUpperCase();
@@ -4061,6 +4230,8 @@ function stripParens(val) {
     }
   }
   async function adminToggleAgwaAction(agwaId) {
+    const ok = await showAppConfirm('🤝 Agwa Status / अगुआ स्थिति', 'क्या आप अगुआ ' + agwaId + ' को Active/Inactive करना चाहते हैं?');
+    if (!ok) return;
     const res = await callBackend({ action: 'adminToggleAgwa', adminPassword: currentAdminPass, agwaId: agwaId });
     if (res.ok) {
       showToast('✅ अगुआ स्थिति अपडेट हो गई');
@@ -4083,6 +4254,8 @@ function stripParens(val) {
       }, true);
   }
   async function adminToggleStaffAction(targetAdminId) {
+    const ok = await showAppConfirm('🔐 Coordinator Status / पासवर्ड स्थिति', 'क्या आप ' + targetAdminId + ' का लॉगिन एक्सेस चालू/बंद करना चाहते हैं?');
+    if (!ok) return;
     const res = await callBackend({ action: 'adminToggleStaff', adminPassword: currentAdminPass, targetAdminId });
     if (res.ok) {
       showToast('✅ स्टाफ पासवर्ड स्थिति अपडेट हो गई');
@@ -4125,6 +4298,8 @@ function stripParens(val) {
       fLbl.textContent = "वधू (लड़की) के पिता का नाम / Bride's Father's Name *";
       fInp.placeholder = "वधू के पिता जी का पूरा नाम लिखें (अनिवार्य)";
     }
+    configureDobLimits();
+    updateDobAgePreview();
   }
   function toggleContactPersonField() {
     const fb = document.getElementById('regFilledBy').value;
@@ -4260,6 +4435,8 @@ function stripParens(val) {
     return out;
   }
   async function toggleSingleAgwaCommission(agwaId) {
+    const ok = await showAppConfirm('💰 Agwa Commission / कमीशन स्थिति', 'क्या आप अगुआ ' + agwaId + ' के लिए कमीशन ON/OFF बदलना चाहते हैं?');
+    if (!ok) return;
     showToast('⏳ अपडेट हो रहा है...');
     const res = await callBackend({ action: 'adminToggleAgwaCommission', adminPassword: currentAdminPass, agwaId: agwaId });
     if (res.ok) { showToast('💰 ' + agwaId + ' Commission: ' + (res.commissionEnabled ? 'ON' : 'OFF')); await refreshAdminDashboard(); }
@@ -4396,7 +4573,7 @@ function stripParens(val) {
   }
   let activeAgwaSelfData = null;
   let activeAgwaSelfFilter = 'all';
-  function logoutAgwaSelf() {
+  function performHardAgwaWipe(silent) {
     activeAgwaCreds = null;
     activeAgwaSelfData = null;
     activeAgwaSelfFilter = 'all';
@@ -4416,7 +4593,14 @@ function stripParens(val) {
     const phEl = document.getElementById('agwaSelfPhone');
     if (idEl) idEl.value = '';
     if (phEl) phEl.value = '';
-    showToast('Logged out');
+    if (!silent) showToast('🚪 Agwa Logged out');
+  }
+  async function logoutAgwaSelf(skipConfirm) {
+    if (!skipConfirm && activeAgwaCreds) {
+      const ok = await showAppConfirm('🚪 अगुआ लॉगआउट / Confirm Logout', 'क्या आप Agwa पोर्टल से लॉगआउट करना चाहते हैं?');
+      if (!ok) return;
+    }
+    performHardAgwaWipe(false);
   }
   function filterAgwaSelfTable(filterKey) {
     activeAgwaSelfFilter = filterKey || 'all';
@@ -4484,6 +4668,8 @@ function stripParens(val) {
     out.classList.remove('hidden');
     if (!res || !res.ok) { out.innerHTML = '<div class="helper-note" style="color:#b91c1c;">❌ ' + escapeAttr((res && res.error) || 'Login failed') + '</div>'; return; }
     try { localStorage.setItem('pr_last_agwa', res.agwa.agwaId); } catch (err) {}
+    if (currentAdminPass) { performHardAdminWipe(true); }
+    switchLoginGateTab('agwa');
     activeAgwaSelfData = res;
     activeAgwaCreds = { agwaId: res.agwa.agwaId, phone: gv('agwaSelfPhone') };
     activeAgwaSelfFilter = 'all';
@@ -4684,6 +4870,367 @@ function stripParens(val) {
     closeAdminResetOtpModal();
     showToast('📋 Password copied & filled! Tap Login.');
   }
+
+  // =========================================================================
+  // v53: SUPPORT EMAIL CONFIG + LEGAL MODAL (3 TABS) + ZERO-LEAKAGE SANDBOX
+  // =========================================================================
+  const SUPPORT_EMAIL = 'parivar.rishta.support@gmail.com';
+  const LEGAL_CONSENT_VERSION = 'TC-PP-v1.0';
+  let IS_SANDBOX_MODE = false;
+  let SANDBOX_DB = null;
+  let SANDBOX_DEMO_SEQ = 0;
+
+  function openLegalModal(tab) {
+    const m = document.getElementById('legalInfoModal');
+    if (!m) return;
+    const mailSpan = document.getElementById('legalSupportEmailSpan');
+    if (mailSpan) mailSpan.textContent = SUPPORT_EMAIL;
+    const mailHref = document.getElementById('legalSupportEmailLink');
+    if (mailHref) mailHref.href = 'mailto:' + SUPPORT_EMAIL + '?subject=Parivar%20Rishta%20Grievance%20%2F%20Data%20Deletion';
+    switchLegalTab(tab || 'terms');
+    m.classList.remove('hidden');
+  }
+  function closeLegalModal() {
+    const m = document.getElementById('legalInfoModal');
+    if (m) m.classList.add('hidden');
+  }
+  function switchLegalTab(tab) {
+    const tabs = ['terms', 'privacy', 'laws'];
+    tabs.forEach(function(t) {
+      const pane = document.getElementById('legalPane_' + t);
+      const btn = document.getElementById('legalTabBtn_' + t);
+      if (pane) pane.classList.toggle('hidden', t !== tab);
+      if (btn) btn.classList.toggle('active', t === tab);
+    });
+  }
+
+  function makeSandboxSamplePhotoDataUrl(labelText, bgHex) {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 240;
+      c.height = 300;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = bgHex || '#fef3c7';
+      ctx.fillRect(0, 0, 240, 300);
+      ctx.strokeStyle = '#7f1d1d';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(8, 8, 224, 284);
+      ctx.fillStyle = '#991b1b';
+      ctx.beginPath();
+      ctx.arc(120, 108, 42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = 'bold 28px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('DEMO', 120, 118);
+      ctx.fillStyle = '#450a0a';
+      ctx.font = 'bold 16px sans-serif';
+      ctx.fillText(String(labelText || 'Sample Profile').slice(0, 20), 120, 205);
+      ctx.font = '12px sans-serif';
+      ctx.fillText('Sandbox Training Photo', 120, 232);
+      return c.toDataURL('image/jpeg', 0.7);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function initSandboxDb() {
+    const nowIso = new Date().toISOString();
+    const nowIst = new Date().toLocaleString('en-IN') + ' IST';
+    const boys = [
+      { profileId: 'DB001', filledBy: 'Self', contactName: 'Ramesh Prasad', fatherName: 'Ramesh Prasad', brothers: '1', sisters: '1', fullName: 'Rohit Kumar', age: '26', height: '5 ft 8 in', caste: 'Yadav', village: 'Shahkund', postOffice: 'Shahkund', block: 'Shahkund', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'B.Tech', occupation: 'Software Engineer', phone: '9000000001', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Rohit Kumar', '#fef3c7')], token: 'sb_tok_db001', status: 'Verified', createdAt: nowIso, religion: 'Hindu', dob: '1999-04-12', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '8-10 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: 'AGW01', refAgwaName: 'Rajesh Agwa', refAgwaPhone: '9000000099', staffNote: '', extraQualifications: 'MBA', verifiedBy: 'ADM01', verifiedAt: nowIso, consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst },
+      { profileId: 'DB002', filledBy: 'Parents', contactName: 'Suresh Singh', fatherName: 'Suresh Singh', brothers: '2', sisters: '0', fullName: 'Ankit Singh', age: '27', height: '5 ft 10 in', caste: 'Rajput', village: 'Sultanganj', postOffice: 'Sultanganj', block: 'Sultanganj', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'B.Com', occupation: 'Bank Officer', phone: '9000000002', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Ankit Singh', '#ffedd5')], token: 'sb_tok_db002', status: 'Pending Verification', createdAt: nowIso, religion: 'Hindu', dob: '1998-09-20', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '6-8 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: 'AGW01', refAgwaName: 'Rajesh Agwa', refAgwaPhone: '9000000099', staffNote: '', extraQualifications: 'Tally', verifiedBy: '', verifiedAt: '', consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst }
+    ];
+    const girls = [
+      { profileId: 'DG001', filledBy: 'Parents', contactName: 'Ashok Yadav', fatherName: 'Ashok Yadav', brothers: '1', sisters: '1', fullName: 'Priya Kumari', age: '23', height: '5 ft 3 in', caste: 'Yadav', village: 'Nathnagar', postOffice: 'Nathnagar', block: 'Nathnagar', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'M.A.', occupation: 'Government Teacher', phone: '9000000011', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Priya Kumari', '#fce7f3')], token: 'sb_tok_dg001', status: 'Verified', createdAt: nowIso, religion: 'Hindu', dob: '2002-05-15', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '4-6 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: 'AGW01', refAgwaName: 'Rajesh Agwa', refAgwaPhone: '9000000099', staffNote: '', extraQualifications: 'B.Ed', verifiedBy: 'ADM01', verifiedAt: nowIso, consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst },
+      { profileId: 'DG002', filledBy: 'Parents', contactName: 'Rajendra Singh', fatherName: 'Rajendra Singh', brothers: '1', sisters: '0', fullName: 'Pooja Singh', age: '24', height: '5 ft 4 in', caste: 'Rajput', village: 'Kahalgaon', postOffice: 'Kahalgaon', block: 'Kahalgaon', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'B.Sc', occupation: 'Bank Executive', phone: '9000000012', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Pooja Singh', '#ede9fe')], token: 'sb_tok_dg002', status: 'Pending Verification', createdAt: nowIso, religion: 'Hindu', dob: '2001-08-24', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '4-5 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: '', refAgwaName: '', refAgwaPhone: '', staffNote: '', extraQualifications: 'DCA', verifiedBy: '', verifiedAt: '', consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst }
+    ];
+    const pairs = [
+      { pairId: 'TRN-M1001', boyId: 'DB001', girlId: 'DG001', score: '92', ageGap: '3', regionTag: 'Same District', pushedBoy: 'YES', pushedGirl: 'YES', boyResp: 'Pending', girlResp: 'Pending', unlocked: 'NO', updatedAt: nowIso, notes: 'Sandbox Demo Pair' }
+    ];
+    SANDBOX_DB = {
+      boys: boys,
+      girls: girls,
+      pairs: pairs,
+      archive: [
+        { pairId: 'TRN-M900', boyId: 'DB099', boyName: 'Sample Groom', boyPhone: '9000000088', girlId: 'DG099', girlName: 'Sample Bride', girlPhone: '9000000089', archivedAt: nowIso, archivedBy: 'ADM01', boyRefAgwaId: 'AGW01', boyRefAgwaName: 'Rajesh Agwa', girlRefAgwaId: '', girlRefAgwaName: '', boyCommission: '1000', girlCommission: '0' }
+      ],
+      removals: [],
+      staff: [
+        { adminId: 'ADM01', name: 'Master Admin (Sandbox)', password: 'admin123', role: 'Master Owner', active: true, isMaster: true, email: SUPPORT_EMAIL },
+        { adminId: 'COORD01', name: 'Coordinator-1 (Sandbox)', password: 'coord111', role: 'Verification Coordinator', active: true, isMaster: false, email: SUPPORT_EMAIL }
+      ],
+      agwas: [
+        { agwaId: 'AGW01', name: 'Rajesh Agwa', phone: '9000000099', village: 'Shahkund', district: 'Bhagalpur', active: true, deleted: false, commissionEnabled: true, paidAmount: 0 }
+      ],
+      audit: [
+        { timestamp: nowIso, actor: 'SANDBOX', action: 'INIT', details: 'Isolated Training Sandbox started — zero writes to live Google Sheet.' }
+      ],
+      nextBoySeq: 1001,
+      nextGirlSeq: 1001,
+      nextPairSeq: 1002,
+      commissionEnabled: true
+    };
+  }
+
+  function toggleSandboxMode() {
+    IS_SANDBOX_MODE = !IS_SANDBOX_MODE;
+    const banner = document.getElementById('sandboxTopBanner');
+    const btn = document.getElementById('btnSandboxToggle');
+    const afBar = document.getElementById('sandboxAutoFillBar');
+    performHardAdminWipe(true);
+    performHardAgwaWipe(true);
+    if (currentUserSession) { logoutUser(true); }
+    if (IS_SANDBOX_MODE) {
+      initSandboxDb();
+      if (banner) banner.classList.remove('hidden');
+      if (afBar) afBar.classList.remove('hidden');
+      if (btn) { btn.textContent = '🧪 Sandbox ON'; btn.style.background = '#d97706'; btn.style.color = '#fffbeb'; }
+      setStatusDot(true);
+      showToast('🧪 Training / Sandbox Mode ON! Live Google Sheet 100% सुरक्षित है।');
+    } else {
+      SANDBOX_DB = null;
+      if (banner) banner.classList.add('hidden');
+      if (afBar) afBar.classList.add('hidden');
+      if (btn) { btn.textContent = '🧪 Test Mode'; btn.style.background = '#fef3c7'; btn.style.color = '#78350f'; }
+      showToast('✅ Returned to LIVE Mode / लाइव मोड चालू');
+    }
+  }
+
+  function sandboxAutoFillUniqueForm() {
+    if (!IS_SANDBOX_MODE) {
+      showToast('⚠️ पहले 🧪 Test Mode चालू करें।');
+      return;
+    }
+    SANDBOX_DEMO_SEQ += 1;
+    const seq = SANDBOX_DEMO_SEQ;
+    const gEl = document.getElementById('regGender');
+    const gender = (gEl && gEl.value) ? gEl.value : ((seq % 2 === 1) ? 'Boy' : 'Girl');
+    const boyFirsts = ['Aarav', 'Rishabh', 'Vikash', 'Sandeep', 'Kundan', 'Prashant', 'Gaurav', 'Pankaj', 'Nikhil', 'Sumit', 'Chandan', 'Harsh'];
+    const girlFirsts = ['Ananya', 'Sneha', 'Roshni', 'Nandini', 'Kajal', 'Shruti', 'Pallavi', 'Megha', 'Sakshi', 'Khushi', 'Divya', 'Muskan'];
+    const lasts = ['Kumar', 'Singh', 'Yadav', 'Verma', 'Sharma', 'Gupta', 'Mishra', 'Jha', 'Tiwari', 'Prasad'];
+    const fathers = ['Rajesh', 'Mahesh', 'Dinesh', 'Umesh', 'Rakesh', 'Santosh', 'Manoj', 'Ashok', 'Vinod', 'Pramod'];
+    const villages = ['Shahkund', 'Sultanganj', 'Nathnagar', 'Kahalgaon', 'Sabour', 'Pirpainti', 'Naugachia', 'Bihpur', 'Gopalpur', 'Jagdishpur'];
+    const castes = ['Yadav', 'Rajput', 'Kurmi', 'Brahmin', 'Baniya', 'Bhumihar'];
+    const edus = ['B.Tech', 'B.Sc', 'B.Com', 'M.A.', 'BCA', 'MCA', 'M.Sc', 'B.A.'];
+    const jobs = ['Software Engineer', 'Government Teacher', 'Bank Officer', 'Railway Clerk', 'Accountant', 'Private Business'];
+
+    const fn = (gender === 'Boy' ? boyFirsts[seq % boyFirsts.length] : girlFirsts[seq % girlFirsts.length]) + ' ' + lasts[seq % lasts.length] + ' #' + seq;
+    const father = fathers[seq % fathers.length] + ' ' + lasts[(seq + 2) % lasts.length];
+    const ageY = (gender === 'Boy') ? (22 + (seq % 8)) : (19 + (seq % 7));
+    const nowY = new Date().getFullYear();
+    const dobY = nowY - ageY;
+    const dobM = String(1 + (seq % 12)).padStart(2, '0');
+    const dobD = String(1 + (seq % 27)).padStart(2, '0');
+    const uniqPhone = '9' + String(100000000 + ((seq * 7919 + Date.now() % 100000) % 899999999)).slice(0, 9);
+
+    function setVal(id, v) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.tagName === 'SELECT') {
+        for (let i = 0; i < el.options.length; i++) {
+          if (el.options[i].value === v || el.options[i].text.indexOf(v) >= 0) {
+            el.selectedIndex = i;
+            return;
+          }
+        }
+        if (el.options.length > 1) el.selectedIndex = 1 + (seq % (el.options.length - 1));
+      } else {
+        el.value = v;
+      }
+    }
+    updateCandidateLabels();
+    setVal('regName', fn);
+    setVal('regFatherName', father);
+    setVal('regDob', dobY + '-' + dobM + '-' + dobD);
+    setVal('regCaste', castes[seq % castes.length]);
+    setVal('regVillage', villages[seq % villages.length] + ' Ward-' + seq);
+    setVal('regPostOffice', villages[seq % villages.length]);
+    setVal('regBlock', villages[seq % villages.length]);
+    setVal('regDistrict', 'Bhagalpur');
+    setVal('regEducation', edus[seq % edus.length]);
+    setVal('regOccupation', jobs[seq % jobs.length]);
+    setVal('regPhone', uniqPhone);
+    setVal('regPin', '1111');
+    const cChk = document.getElementById('regConsent');
+    if (cChk) cChk.checked = true;
+    const sampleUrl = makeSandboxSamplePhotoDataUrl(fn, gender === 'Boy' ? '#fef3c7' : '#fce7f3');
+    if (sampleUrl && Array.isArray(pendingCompressedPhotos)) {
+      pendingCompressedPhotos[0] = sampleUrl;
+      const pv = document.getElementById('photoPreview0');
+      if (pv) { pv.src = sampleUrl; pv.classList.remove('hidden'); }
+    }
+    updateDobAgePreview();
+    if (typeof updateRegReviewStrip === 'function') updateRegReviewStrip();
+    showToast('🎲 Unique Demo #' + seq + ' भरा गया (' + fn + ' • Ph: ' + uniqPhone + ')');
+  }
+
+  function sandboxFindStaffByPass(pass) {
+    if (!SANDBOX_DB) return null;
+    const p = String(pass || '').trim();
+    for (let i = 0; i < SANDBOX_DB.staff.length; i++) {
+      const s = SANDBOX_DB.staff[i];
+      if (s.password === p || ('PRST_SB_' + s.adminId) === p) return s;
+    }
+    return null;
+  }
+
+  async function sandboxCallBackend(payload) {
+    if (!SANDBOX_DB) initSandboxDb();
+    const act = String((payload && payload.action) || '');
+    const nowIso = new Date().toISOString();
+    const nowIst = new Date().toLocaleString('en-IN') + ' IST';
+
+    if (act === 'checkAgwaRef') {
+      const ag = SANDBOX_DB.agwas.find(function(a) { return a.agwaId === String(payload.ref || '').toUpperCase() && a.active && !a.deleted; });
+      return ag ? { ok: true, agwaId: ag.agwaId, agwaName: ag.name } : { ok: false };
+    }
+    if (act === 'registerUser') {
+      const gender = payload.gender === 'Girl' ? 'Girl' : 'Boy';
+      const minAge = gender === 'Boy' ? 21 : 18;
+      const ageNum = calculateAgeFromDob(payload.dob);
+      if (ageNum < minAge) {
+        return { ok: false, error: gender === 'Boy' ? 'वर (Boy) की न्यूनतम कानूनी आयु 21 वर्ष है।' : 'वधू (Girl) की न्यूनतम कानूनी आयु 18 वर्ष है।' };
+      }
+      if (!payload.consentAccepted) {
+        return { ok: false, error: 'कृपया पहले नियम व शर्तें स्वीकार करें।' };
+      }
+      const pid = gender === 'Boy' ? ('TRN-B' + (SANDBOX_DB.nextBoySeq++)) : ('TRN-G' + (SANDBOX_DB.nextGirlSeq++));
+      const newObj = {
+        profileId: pid, filledBy: payload.filledBy || 'Self', contactName: payload.contactName || payload.fullName,
+        fatherName: payload.fatherName || '-', brothers: payload.brothers || '0', sisters: payload.sisters || '0',
+        fullName: payload.fullName, age: String(ageNum), height: payload.height || '-', caste: payload.caste || '-',
+        village: payload.village || '-', postOffice: payload.postOffice || '-', block: payload.block || '-',
+        district: payload.district || '-', state: payload.state || 'Bihar / बिहार',
+        education: payload.education || '-', occupation: payload.occupation || '-',
+        phone: payload.phone, pin: payload.pin || '1111',
+        photoCount: Array.isArray(payload.photos) ? payload.photos.filter(Boolean).length : 0,
+        photos: Array.isArray(payload.photos) ? payload.photos.filter(Boolean) : [],
+        token: 'sb_tok_' + pid, status: 'Pending Verification', createdAt: nowIso,
+        religion: payload.religion || 'Hindu', dob: payload.dob, maritalStatus: payload.maritalStatus || 'Unmarried',
+        annualIncome: payload.annualIncome || '-', preferredLocation: payload.preferredLocation || 'Bihar',
+        refAgwaId: payload.refAgwaId || '', refAgwaName: payload.refAgwaId ? 'Rajesh Agwa' : '', refAgwaPhone: payload.refAgwaId ? '9000000099' : '',
+        staffNote: '', extraQualifications: payload.extraQualifications || '', verifiedBy: '', verifiedAt: '',
+        consentStatus: 'ACCEPTED', consentVersion: payload.consentVersion || LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst
+      };
+      if (gender === 'Boy') SANDBOX_DB.boys.push(newObj); else SANDBOX_DB.girls.push(newObj);
+      SANDBOX_DB.audit.unshift({ timestamp: nowIso, actor: pid, action: 'USER_CONSENT', details: 'Sandbox Consent ' + newObj.consentVersion + ' ACCEPTED by ' + newObj.filledBy + ' at ' + nowIst });
+      return { ok: true, profileId: pid, pin: newObj.pin, token: newObj.token };
+    }
+    if (act === 'loginUser') {
+      const pid = String(payload.profileId || '').trim().toUpperCase();
+      const cred = String(payload.credential || '').trim();
+      const all = SANDBOX_DB.boys.concat(SANDBOX_DB.girls);
+      const u = all.find(function(x) { return x.profileId === pid && (x.pin === cred || x.token === cred); });
+      if (!u) return { ok: false, error: 'Sandbox: Invalid Profile ID or PIN (try DB001 / 1111 or DG001 / 1111)' };
+      const isBoy = SANDBOX_DB.boys.some(function(b) { return b.profileId === pid; });
+      const myPairs = SANDBOX_DB.pairs.filter(function(pr) {
+        return isBoy ? (pr.boyId === pid && pr.pushedBoy === 'YES') : (pr.girlId === pid && pr.pushedGirl === 'YES');
+      }).map(function(pr) {
+        const oppId = isBoy ? pr.girlId : pr.boyId;
+        const opp = all.find(function(x) { return x.profileId === oppId; }) || {};
+        return {
+          pairId: pr.pairId, score: pr.score, ageGap: pr.ageGap, regionTag: pr.regionTag,
+          myResp: isBoy ? pr.boyResp : pr.girlResp, otherResp: isBoy ? pr.girlResp : pr.boyResp,
+          bothAccepted: pr.boyResp === 'Interested' && pr.girlResp === 'Interested',
+          unlocked: pr.unlocked === 'YES',
+          partner: { profileId: opp.profileId, fullName: opp.fullName, fatherName: opp.fatherName, age: opp.age, height: opp.height, caste: opp.caste, education: opp.education, occupation: opp.occupation, district: opp.district, village: opp.village, phone: pr.unlocked === 'YES' ? opp.phone : '', photos: opp.photos || [] }
+        };
+      });
+      return { ok: true, profile: Object.assign({}, u, { gender: isBoy ? 'Boy' : 'Girl' }), matches: myPairs, removalPending: false };
+    }
+    if (act === 'userRespondMatch') {
+      const pid = String(payload.profileId || '').toUpperCase();
+      const pr = SANDBOX_DB.pairs.find(function(x) { return x.pairId === payload.pairId; });
+      if (!pr) return { ok: false, error: 'Pair not found' };
+      if (pr.boyId === pid) pr.boyResp = payload.decision;
+      if (pr.girlId === pid) pr.girlResp = payload.decision;
+      return { ok: true };
+    }
+    if (act === 'adminLogin') {
+      const st = sandboxFindStaffByPass(payload.adminPassword);
+      if (!st || !st.active) return { ok: false, error: 'Sandbox: Invalid password (Master: admin123, Coord: coord111)' };
+      return { ok: true, sessionToken: 'PRST_SB_' + st.adminId, admin: { adminId: st.adminId, name: st.name, role: st.role, isMaster: st.isMaster } };
+    }
+    if (act === 'adminGetDashboard') {
+      const st = sandboxFindStaffByPass(payload.adminPassword);
+      if (!st || !st.active) return { ok: false, error: 'Session expired' };
+      const all = SANDBOX_DB.boys.concat(SANDBOX_DB.girls);
+      const enrichedPairs = SANDBOX_DB.pairs.map(function(pr) {
+        const b = SANDBOX_DB.boys.find(function(x) { return x.profileId === pr.boyId; }) || {};
+        const g = SANDBOX_DB.girls.find(function(x) { return x.profileId === pr.girlId; }) || {};
+        return Object.assign({}, pr, {
+          boyName: b.fullName || pr.boyId, boyAge: b.age || '-', boyEdu: b.education || '-', boyDistrict: b.district || '-', boyPhone: b.phone || '', boyToken: b.token || '',
+          girlName: g.fullName || pr.girlId, girlAge: g.age || '-', girlEdu: g.education || '-', girlDistrict: g.district || '-', girlPhone: g.phone || '', girlToken: g.token || ''
+        });
+      });
+      return {
+        ok: true,
+        admin: { adminId: st.adminId, name: st.name, role: st.role, isMaster: st.isMaster },
+        stats: { boys: SANDBOX_DB.boys.length, girls: SANDBOX_DB.girls.length, married: SANDBOX_DB.archive.length },
+        profiles: all,
+        pairs: enrichedPairs,
+        marriedArchive: st.isMaster ? SANDBOX_DB.archive : [],
+        removalRequests: SANDBOX_DB.removals,
+        staff: st.isMaster ? SANDBOX_DB.staff : [],
+        agwas: st.isMaster ? SANDBOX_DB.agwas.filter(function(a) { return !a.deleted; }) : [],
+        commissionEnabled: SANDBOX_DB.commissionEnabled
+      };
+    }
+    if (act === 'adminVerifyProfile') {
+      const st = sandboxFindStaffByPass(payload.adminPassword);
+      if (!st) return { ok: false, error: 'Unauthorized' };
+      const u = SANDBOX_DB.boys.concat(SANDBOX_DB.girls).find(function(x) { return x.profileId === payload.profileId; });
+      if (!u) return { ok: false, error: 'Not found' };
+      u.status = 'Verified'; u.verifiedBy = st.adminId; u.verifiedAt = nowIso; u.staffNote = '';
+      SANDBOX_DB.audit.unshift({ timestamp: nowIso, actor: st.adminId, action: 'VERIFY', details: 'Verified ' + u.profileId });
+      return { ok: true };
+    }
+    if (act === 'adminFlagInfoNeeded') {
+      const st = sandboxFindStaffByPass(payload.adminPassword);
+      if (!st) return { ok: false, error: 'Unauthorized' };
+      const u = SANDBOX_DB.boys.concat(SANDBOX_DB.girls).find(function(x) { return x.profileId === payload.profileId; });
+      if (!u) return { ok: false, error: 'Not found' };
+      u.status = 'Needs Info'; u.staffNote = payload.note || 'Please update details';
+      return { ok: true };
+    }
+    if (act === 'adminPushPair') {
+      const pr = SANDBOX_DB.pairs.find(function(x) { return x.pairId === payload.pairId; });
+      if (!pr) return { ok: false, error: 'Not found' };
+      const t = String(payload.target || '').toUpperCase();
+      if (t === 'BOY' || t === 'BOTH') pr.pushedBoy = 'YES';
+      if (t === 'GIRL' || t === 'BOTH') pr.pushedGirl = 'YES';
+      return { ok: true };
+    }
+    if (act === 'adminManualMatch') {
+      const pid = 'TRN-M' + (SANDBOX_DB.nextPairSeq++);
+      SANDBOX_DB.pairs.push({ pairId: pid, boyId: payload.boyId, girlId: payload.girlId, score: '88', ageGap: '3', regionTag: 'Sandbox Match', pushedBoy: 'NO', pushedGirl: 'NO', boyResp: 'Pending', girlResp: 'Pending', unlocked: 'NO', updatedAt: nowIso, notes: 'Manual Sandbox Pair' });
+      return { ok: true, pairId: pid };
+    }
+    if (act === 'adminUnlockContact') {
+      const st = sandboxFindStaffByPass(payload.adminPassword);
+      if (!st || !st.isMaster) return { ok: false, error: 'यह अधिकार केवल Master Admin के पास है।' };
+      const pr = SANDBOX_DB.pairs.find(function(x) { return x.pairId === payload.pairId; });
+      if (pr) pr.unlocked = 'YES';
+      return { ok: true };
+    }
+    if (act === 'adminGetProfilePhotos') {
+      const u = SANDBOX_DB.boys.concat(SANDBOX_DB.girls).find(function(x) { return x.profileId === payload.profileId; });
+      return u ? { ok: true, fullName: u.fullName, photos: u.photos || [] } : { ok: false, error: 'Not found' };
+    }
+    if (act === 'adminGetAuditLog') {
+      const st = sandboxFindStaffByPass(payload.adminPassword);
+      if (!st || !st.isMaster) return { ok: false, error: 'यह अधिकार केवल Master Admin के पास है।' };
+      return { ok: true, logs: SANDBOX_DB.audit };
+    }
+    if (act === 'agwaSelfReport') {
+      const ag = SANDBOX_DB.agwas.find(function(a) { return a.agwaId === String(payload.agwaId || '').toUpperCase() && a.phone === String(payload.phone || '').trim(); });
+      if (!ag) return { ok: false, error: 'Sandbox Agwa Login: AGW01 / 9000000099' };
+      const refs = SANDBOX_DB.boys.concat(SANDBOX_DB.girls).filter(function(u) { return u.refAgwaId === ag.agwaId; });
+      return { ok: true, agwa: ag, stats: { totalRefs: refs.length, verifiedRefs: refs.filter(function(x){return x.status==='Verified';}).length, marriedCount: 1, totalCommission: 1000, paidAmount: ag.paidAmount || 0 }, referrals: refs };
+    }
+    return { ok: true, message: 'Sandbox action simulated: ' + act };
+  }
 </script>
 <div id="adminPhotoModal" class="hidden" role="dialog" aria-label="Candidate Photos" style="position:fixed;inset:0;background:rgba(15,23,42,0.8);z-index:10060;display:flex;align-items:center;justify-content:center;padding:12px;"><div style="background:#fff;border-radius:16px;padding:14px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong id="apModalTitle" style="color:#7f1d1d;font-size:14px;">📷 Candidate Photos</strong><button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeAdminPhotoModal()">✕ Close</button></div><div id="apModalBody" style="display:flex;flex-direction:column;gap:10px;text-align:center;"></div></div></div>
 <div id="userEditNeedsInfoModal" class="hidden" role="dialog" aria-label="Edit Profile" style="position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;"><div style="background:#fff;border-radius:16px;padding:14px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="color:#7f1d1d;font-size:14.5px;">✏️ जानकारी सुधारें / Update Profile</strong><button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeUserEditModal()">✕</button></div><div id="ueNoteText" style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:7px 9px;font-size:12px;color:#92400e;margin-bottom:10px;"></div><div class="form-group"><label>नाम / Full Name</label><input type="text" id="ueFullName" /></div><div class="form-group"><label>पिता का नाम / Father Name</label><input type="text" id="ueFatherName" /></div><div class="form-group"><label>ऊंचाई / Height</label><input type="text" id="ueHeight" /></div><div class="form-group"><label>शिक्षा / Education</label><input type="text" id="ueEducation" /></div><div class="form-group"><label>अतिरिक्त योग्यता / Extra Qualifications (separated by |)</label><input type="text" id="ueExtraQuals" placeholder="उदा. B.Ed | ITI | Computer" /></div><div class="form-group"><label>कार्य / Occupation</label><input type="text" id="ueOccupation" /></div><div class="form-group"><label>वार्षिक आय / Annual Income</label><input type="text" id="ueIncome" /></div><div class="form-group"><label>गाँव / Village</label><input type="text" id="ueVillage" /></div><div class="form-group"><label>जिला / District</label><input type="text" id="ueDistrict" /></div><div class="form-group"><label>नया फोटो 1 अपलोड करें (वैकल्पिक) / Replace Photo 1 (Optional)</label><input type="file" id="uePhoto1" accept="image/*" /></div><div class="form-group"><label>नया फोटो 2 अपलोड करें (वैकल्पिक) / Replace Photo 2 (Optional)</label><input type="file" id="uePhoto2" accept="image/*" /></div><button type="button" id="ueSaveBtn" class="btn btn-primary" onclick="submitUserNeedsInfoUpdate()">✅ अपडेट कर पुनः जांच के लिए भेजें / Save &amp; Resubmit</button></div></div>
@@ -4712,6 +5259,71 @@ function stripParens(val) {
       <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeMarriedArchiveModal()">✖</button>
     </div>
     <div id="marriedArchiveBody" style="overflow-y:auto;flex:1 1 auto;"></div>
+  </div>
+</div>
+<div id="legalInfoModal" class="hidden" role="dialog" aria-label="Legal Terms Privacy and Indian Laws" onclick="if(event.target===this)closeLegalModal()" style="position:fixed;inset:0;background:rgba(15,23,42,0.82);z-index:10095;display:flex;align-items:center;justify-content:center;padding:12px;">
+  <div class="reg-popup-card" style="max-width:540px;width:100%;max-height:86vh;display:flex;flex-direction:column;text-align:left;border:2px solid #b45309;">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div style="font-size:15.5px;font-weight:900;color:#7f1d1d;">⚖️ Parivar Rishta : परिवार रिश्ता — Legal &amp; Privacy (TC-PP-v1.0)</div>
+      <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeLegalModal()">✖</button>
+    </div>
+    <div class="legal-tab-bar">
+      <button type="button" id="legalTabBtn_terms" class="legal-tab-btn active" onclick="switchLegalTab('terms')">📜 Terms &amp; Conditions</button>
+      <button type="button" id="legalTabBtn_privacy" class="legal-tab-btn" onclick="switchLegalTab('privacy')">🔒 Privacy Policy</button>
+      <button type="button" id="legalTabBtn_laws" class="legal-tab-btn" onclick="switchLegalTab('laws')">⚖️ Legal Disclaimer &amp; Laws</button>
+    </div>
+    <div style="overflow-y:auto;flex:1 1 auto;padding-right:4px;font-size:12px;line-height:1.6;color:#1f2937;">
+      <div id="legalPane_terms">
+        <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:9px 11px;margin-bottom:10px;">
+          <div style="font-weight:900;color:#92400e;margin-bottom:4px;">📌 5 सरल बातें / 5 Simple Family Rules</div>
+          <ul style="margin:0;padding-left:18px;">
+            <li>केवल सत्य जानकारी व परिवार की सहमति से ही फोटो अपलोड करें।</li>
+            <li>वर की आयु <strong>21+ वर्ष</strong> व वधू की आयु <strong>18+ वर्ष</strong> होना कानूनन अनिवार्य है।</li>
+            <li>यह मंच <strong>पूर्णतः दहेज-मुक्त (Zero-Dowry)</strong> है; किसी भी दहेज लेन-देन की अनुमति नहीं है।</li>
+            <li>किसी अन्य परिवार के बायोडाटा/फोटो का स्क्रीनशॉट लेकर WhatsApp या सोशल मीडिया पर फैलाना सख्त मना है।</li>
+            <li>अंतिम विवाह निर्णय से पहले दूसरे परिवार की <strong>स्वतंत्र जाँच-पड़ताल</strong> करना आपका स्वयं का कर्तव्य है।</li>
+          </ul>
+        </div>
+        <p><strong>1. Platform Role (Intermediary Facilitator):</strong> Parivar Rishta : परिवार रिश्ता केवल परिवारों के बीच सहमति-आधारित परिचय का माध्यम है। यह कोई जाँच एजेंसी, विवाह गारंटर या ब्रोकर नहीं है।</p>
+        <p><strong>2. Eligibility &amp; Legal Age:</strong> Boy must be 21+ years and Girl must be 18+ years as per the Prohibition of Child Marriage Act, 2006 and prevailing Indian law.</p>
+        <p><strong>3. Family / Agwa Representative Accountability:</strong> यदि पिता, माता, रिश्तेदार या अगुआ फॉर्म भरते हैं, तो वे पूर्ण रूप से प्रमाणित करते हैं कि उनके पास वर/वधू व परिवार की स्पष्ट सहमति है और सभी विवरण सत्य हैं।</p>
+        <p><strong>4. Zero-Dowry &amp; Anti-Misuse Policy:</strong> Fake profiles, impersonation, unauthorized photos, dowry demands, harassment, or circulating another family's data/screenshots will lead to immediate permanent removal and legal cooperation if required.</p>
+        <p><strong>5. Zero Offline Liability &amp; Jurisdiction:</strong> Platform holds no liability for offline family visits, financial exchanges, or personal disputes. All disputes are governed by Indian law under the jurisdiction of competent courts in <strong>Bihar, India</strong>.</p>
+      </div>
+      <div id="legalPane_privacy" class="hidden">
+        <div style="background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:10px;padding:9px 11px;margin-bottom:10px;">
+          <div style="font-weight:900;color:#065f46;margin-bottom:4px;">🔒 आपकी गोपनीयता की सुरक्षा (DPDP Act 2023 Aligned)</div>
+          <ul style="margin:0;padding-left:18px;">
+            <li>आपकी फोटो और बायोडाटा <strong>निजी क्लाउड स्टोरेज</strong> में सुरक्षित रहते हैं — Google Search पर सार्वजनिक नहीं होते।</li>
+            <li>आपका नंबर तभी साझा होता है जब <strong>दोनों परिवार</strong> रिश्ते के लिए सहमति (Mutual Interest) दें और एडमिन अनलॉक करे।</li>
+            <li>आप किसी भी समय अपनी प्रोफ़ाइल व फोटो <strong>हटाने (Right to Erasure)</strong> का अनुरोध कर सकते हैं।</li>
+          </ul>
+        </div>
+        <p><strong>1. Data Collected &amp; Purpose Limitation:</strong> Biodata, contact number, DOB, and photos are collected solely with your explicit consent for family matchmaking introductions under the Digital Personal Data Protection Act, 2023.</p>
+        <p><strong>2. Storage, Retention &amp; Audit Preservation:</strong> Active profiles remain stored until married/archived or deleted upon family request. Minimal legal consent logs (Consent Version &amp; IST Timestamp) may be preserved as required under IT (Intermediary Guidelines) Rules, 2021 (including statutory 180-day record preservation where applicable).</p>
+        <p><strong>3. Grievance &amp; Data Deletion Desk:</strong> For profile removal, photo takedown, or privacy complaints (acknowledged within 24–48 hours), contact Admin via the <strong>WhatsApp Support</strong> button or email <a id="legalSupportEmailLink" href="mailto:parivar.rishta.support@gmail.com" style="color:#7f1d1d;font-weight:800;"><span id="legalSupportEmailSpan">parivar.rishta.support@gmail.com</span></a>.</p>
+      </div>
+      <div id="legalPane_laws" class="hidden">
+        <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:10px;padding:9px 11px;margin-bottom:10px;">
+          <div style="font-weight:900;color:#991b1b;margin-bottom:4px;">⚖️ पंजीकरणकर्ता का कर्तव्य / User Duty &amp; Dynamic Law Disclaimer</div>
+          <p style="margin:0;">पंजीकरण करने वाले व्यक्ति/परिवार का यह स्वयं का दायित्व है कि वे भारत सरकार एवं संबंधित राज्य (जैसे बिहार व अन्य राज्यों) के <strong>समय-समय पर संशोधित प्रचलित कानूनों</strong> को पढ़ें और उनका पालन करें। नीचे दिए गए सभी लिंक भारत सरकार के आधिकारिक पोर्टल पर खुलते हैं:</p>
+        </div>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer"><span>🏛️ India Code Official Repository (All Central &amp; State Acts + Amendments)</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf" target="_blank" rel="noopener noreferrer"><span>🔐 Digital Personal Data Protection (DPDP) Act, 2023</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf" target="_blank" rel="noopener noreferrer"><span>💻 Information Technology Act, 2000</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf" target="_blank" rel="noopener noreferrer"><span>📋 IT (Intermediary Guidelines &amp; Digital Media Ethics Code) Rules, 2021 (MeitY)</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/6843/1/child_marriage_prohibition_act.pdf" target="_blank" rel="noopener noreferrer"><span>🚸 Prohibition of Child Marriage Act, 2006 (Boy 21+ / Girl 18+)</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/5556/1/dowry_prohibition.pdf" target="_blank" rel="noopener noreferrer"><span>🚫 Dowry Prohibition Act, 1961 (Zero-Dowry Law)</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/13814/1/the_hindu_marriage_act,_1955.pdf" target="_blank" rel="noopener noreferrer"><span>💍 Hindu Marriage Act, 1955</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/15480/1/special_marriage_act.pdf" target="_blank" rel="noopener noreferrer"><span>📜 Special Marriage Act, 1954</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/20062/1/a202345.pdf" target="_blank" rel="noopener noreferrer"><span>⚖️ Bharatiya Nyaya Sanhita (BNS), 2023</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://indiacode.nic.in/bitstream/123456789/20099/3/a2023-46.pdf" target="_blank" rel="noopener noreferrer"><span>⚖️ Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf" target="_blank" rel="noopener noreferrer"><span>📝 Indian Contract Act, 1872</span><span>↗</span></a>
+      </div>
+    </div>
+    <div style="margin-top:10px;display:flex;justify-content:flex-end;">
+      <button type="button" class="btn btn-primary btn-sm" style="width:auto;margin:0;padding:7px 18px;" onclick="closeLegalModal()">✅ समझ गया / Close</button>
+    </div>
   </div>
 </div>
 </body>
