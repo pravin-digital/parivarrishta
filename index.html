@@ -881,7 +881,7 @@ textarea.field-error {
     .pr-hr-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
     .pr-hr-filter-btn { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; }
     .pr-hr-filter-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-    /* v56.8 Upgrades: Option A Royal Ribbon, Style A Avatars, Copy ID, Stacked Contact/Time, Sync Banner, Step Badges, Gender Cards */
+    /* v56.9 Upgrades: Option A Royal Ribbon, Style A Avatars, Copy ID, Stacked Contact/Time, Sync Banner, Step Badges, Gender Cards */
     .header-box-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; }
     .hdr-brand-part { white-space: nowrap; }
     .hdr-tagline-swastik { display: inline-flex; align-items: center; gap: 6px; justify-content: center; flex-wrap: wrap; }
@@ -1057,7 +1057,7 @@ textarea.field-error {
           </svg>
         </div>
         <div>
-          <div style="font-size:13px; font-weight:800; color:#fde68a;">वर-वधू पंजीकरण • Candidate Form</div>
+          <div style="font-size:13px; font-weight:800; color:#fde68a;">वर-वधू पंजीकरण • Registration Form</div>
           <p style="font-size:11px; line-height:1.45; color:#fffbeb; margin-top:2px;">
             कृपया स्पष्ट व सही जानकारी भरें। आपका विवरण पूरी तरह गोपनीय रहेगा।
           </p>
@@ -1147,7 +1147,7 @@ textarea.field-error {
               </div>
             </div>
             <div class="form-group" style="margin-top:10px; margin-bottom:0;">
-              <label>प्रार्थी के पूरे कद के फोटो (फोटो 1 अनिवार्य *, फोटो 2 वैकल्पिक / Optional)</label>
+              <label id="lblCandidatePhoto">वर (लड़के) की पूरे कद की फोटो / Groom's Full-Length Photo (फोटो 1 अनिवार्य *, फोटो 2 वैकल्पिक / Optional)</label>
               <div class="photo-upload-box">
                 <input type="file" id="regPhoto1GalleryInput" accept="image/*" class="hidden" onchange="handlePhotoFileSelected(event, 1)" />
                 <input type="file" id="regPhoto1CameraInput" accept="image/*" capture="environment" class="hidden" onchange="handlePhotoFileSelected(event, 1)" />
@@ -1373,30 +1373,34 @@ textarea.field-error {
                 <option value="Self / स्वयं">Self / स्वयं (वर या वधू खुद)</option>
                 <option value="Brother / Sister / भाई-बहन">Brother / Sister / भाई-बहन</option>
                 <option value="Relative / रिश्तेदार">Relative / रिश्तेदार</option>
+                <option id="optFilledByAgwa" value="Agwa / अगुआ (परिवार की ओर से)" class="hidden" disabled>Agwa / अगुआ (परिवार की ओर से)</option>
               </select>
             </div>
+            <div id="agwaContactWarnBox" class="hidden" style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:8px 11px;margin-bottom:9px;font-size:11.5px;color:#92400e;line-height:1.5;">
+              <strong>⚠️ अगुआ ध्यान दें / Agwa Note:</strong> यहाँ अगुआ अपना नाम या अपना नंबर न लिखें — केवल <strong>वर/वधू के माता-पिता या अभिभावक का नाम</strong> और <strong>परिवार का WhatsApp नंबर</strong> ही भरें।<br/>
+              <span style="font-size:11px;color:#78350f;">Do not enter Agwa's own name or number here — enter only the family guardian's name and family WhatsApp number.</span>
+            </div>
             <div class="form-group" id="contactPersonGroup" style="margin-bottom:9px;">
-              <label>संपर्क व्यक्ति (अभिभावक) का नाम / Contact Person Name *</label>
-              <input type="text" id="regContactName" placeholder="पिता / माता / अभिभावक का नाम लिखें" required />
+              <label id="lblContactName">वर / वधू के अभिभावक का नाम / Family Guardian Name *</label>
+              <input type="text" id="regContactName" name="pr_family_guardian" autocomplete="off" placeholder="वर / वधू के पिता, माता या अभिभावक का नाम लिखें" required />
             </div>
             <div class="field-row">
               <div class="form-group" style="margin-bottom:0;">
-                <label>WhatsApp No. / व्हाट्सएप नं. *</label>
-                <input type="tel" id="regPhone" placeholder="10 अंकों का नंबर" maxlength="10" required />
+                <label id="lblFamilyWa">परिवार का WhatsApp नं. / Family WhatsApp No. *</label>
+                <input type="tel" id="regPhone" name="pr_family_wa_no" autocomplete="off" inputmode="numeric" placeholder="10 अंकों का नंबर" maxlength="10" oninput="this.value=digitsOnly(this.value)" required />
               </div>
               <div class="form-group" style="margin-bottom:0;">
                 <label>Create 4-Digit PIN *</label>
-                <input type="password" id="regPin" placeholder="उदा. 2580" maxlength="4" pattern="\d{4}" inputmode="numeric" required />
+                <input type="password" id="regPin" name="pr_family_pin_new" autocomplete="new-password" placeholder="उदा. 2580" maxlength="4" pattern="\d{4}" inputmode="numeric" oninput="this.value=digitsOnly(this.value)" required />
               </div>
             </div>
           </div>
           <div class="consent-box" style="background:#fffdf9; border-color:#d97706; color:#1f2937;">
             <input type="checkbox" id="regConsent" required />
             <label for="regConsent" style="font-weight:500; margin:0; cursor:pointer; font-size:11.5px; line-height:1.55;">
-              <strong>कानूनी घोषणा एवं सहमति (Legal Declaration &amp; Consent — TC-PP-v1.0):</strong> मैं/हम पुष्टि करते हैं कि दी गई जानकारी व फोटो सत्य एवं परिवार की पूर्ण सहमति से हैं, वर (21+) / वधू (18+) की कानूनी आयु पूर्ण है, तथा मैं/हम <button type="button" class="legal-inline-link" onclick="openLegalModal('terms')">नियम व शर्तें (Terms &amp; Conditions)</button>, <button type="button" class="legal-inline-link" onclick="openLegalModal('privacy')">गोपनीयता नीति (Privacy Policy)</button> और <button type="button" class="legal-inline-link" onclick="openLegalModal('laws')">कानूनी अस्वीकरण एवं भारतीय कानून संदर्भ (Legal Disclaimer &amp; Govt Laws)</button> को पढ़कर सहमत हूँ। मैं/हम समझते हैं कि स्वतंत्र पारिवारिक सत्यापन व समय-समय पर संशोधित प्रचलित केंद्रीय/राज्य कानूनों का पालन करना पंजीकरणकर्ता परिवार का स्वयं का दायित्व है।
+              <strong>कानूनी घोषणा एवं सहमति (Legal Declaration &amp; Consent — TC-PP-v1.1):</strong> मैं/हम पुष्टि करते हैं कि दी गई जानकारी व फोटो सत्य एवं परिवार की पूर्ण सहमति से हैं, वर (21+) / वधू (18+) की कानूनी आयु पूर्ण है, तथा मैं/हम <button type="button" class="legal-inline-link" onclick="openLegalModal('terms')">नियम व शर्तें (Terms &amp; Conditions)</button>, <button type="button" class="legal-inline-link" onclick="openLegalModal('privacy')">गोपनीयता नीति (Privacy Policy)</button> और <button type="button" class="legal-inline-link" onclick="openLegalModal('laws')">कानूनी सूचना व भारतीय कानून (Legal Disclaimer &amp; Laws)</button> को पढ़कर सहमत हूँ। मैं/हम समझते हैं कि स्वतंत्र पारिवारिक सत्यापन व समय-समय पर संशोधित प्रचलित केंद्रीय/राज्य कानूनों का पालन करना पंजीकरणकर्ता परिवार का स्वयं का दायित्व है।
             </label>
           </div>
-          <div id="regReviewStrip" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:10px 0;font-size:12px;color:#334155;line-height:1.5;"><strong>📋 एक बार जाँच लें / Quick Check:</strong> कृपया जमा करने से पहले अपनी सभी जानकारी एक बार जाँच लें।</div>
 <div class="reg-step-nav" style="margin-bottom:8px;">
             <button type="button" class="btn btn-outline" onclick="prevRegStep()">⬅️ पिछला / Back</button>
             <button type="submit" id="btnRegSubmit" class="btn btn-primary">✅ Submit Safely / सुरक्षित जमा करें</button>
@@ -2347,24 +2351,59 @@ function configureDobLimits() {
   inp.max = maxY + '-' + maxM + '-' + maxD;
   inp.min = (today.getFullYear() - 65) + '-01-01';
 }
+function isValidPersonName(val) {
+  const s = String(val || '').trim();
+  if (s.length < 2) return false;
+  let letters = 0;
+  for (let i = 0; i < s.length; i++) {
+    const code = s.charCodeAt(i);
+    if ((code >= 65 && code <= 90) || (code >= 97 && code <= 122) || (code >= 2309 && code <= 2361) || (code >= 2392 && code <= 2401)) {
+      letters++;
+    }
+  }
+  return letters >= 2;
+}
+function getEligibleDobCutoffDisplay(minAge) {
+  const today = new Date();
+  const y = today.getFullYear() - minAge;
+  const m = String(today.getMonth() + 1).padStart(2, '0');
+  const d = String(today.getDate()).padStart(2, '0');
+  return d + '-' + m + '-' + y;
+}
+function buildPcmaAgeErrorText(age, minAge) {
+  const cutoff = getEligibleDobCutoffDisplay(minAge);
+  if (minAge === 21) {
+    return '❌ आयु ' + age + ' वर्ष मान्य नहीं — बाल विवाह प्रतिषेध अधिनियम, 2006 (Prohibition of Child Marriage Act, 2006 — PCMA) के अनुसार वर (लड़के) की न्यूनतम आयु 21 वर्ष अनिवार्य है (' + cutoff + ' या उससे पहले की जन्म तिथि चुनें)।';
+  }
+  return '❌ आयु ' + age + ' वर्ष मान्य नहीं — बाल विवाह प्रतिषेध अधिनियम, 2006 (Prohibition of Child Marriage Act, 2006 — PCMA) के अनुसार वधू (लड़की) की न्यूनतम आयु 18 वर्ष अनिवार्य है (' + cutoff + ' या उससे पहले की जन्म तिथि चुनें)।';
+}
 function updateDobAgePreview() {
   const inp = document.getElementById('regDob');
   const out = document.getElementById('dobAgePreview');
   if (!inp || !out) return;
-  if (!inp.value) { out.textContent = ''; return; }
+  if (!inp.value) {
+    inp.style.borderColor = '';
+    inp.style.background = '';
+    out.textContent = '';
+    return;
+  }
   const age = calculateAgeFromDob(inp.value);
   const minAge = getMinLegalAgeForGender();
   if (age < 0) {
+    inp.style.borderColor = '#dc2626';
+    inp.style.background = '#fef2f2';
     out.style.color = '#b91c1c';
     out.textContent = '❌ भविष्य की तारीख मान्य नहीं है / Future date not allowed';
   } else if (age < minAge) {
+    inp.style.borderColor = '#dc2626';
+    inp.style.background = '#fef2f2';
     out.style.color = '#b91c1c';
-    out.textContent = (minAge === 21)
-      ? '❌ वर (Boy) के लिए न्यूनतम कानूनी आयु 21 वर्ष है (PCMA 2006) / Minimum age for Boy is 21+ years'
-      : '❌ वधू (Girl) के लिए न्यूनतम कानूनी आयु 18 वर्ष है (PCMA 2006) / Minimum age for Girl is 18+ years';
+    out.textContent = buildPcmaAgeErrorText(age, minAge);
   } else {
+    inp.style.borderColor = '';
+    inp.style.background = '';
     out.style.color = '#15803d';
-    out.textContent = '✅ आयु / Age: ' + age + ' वर्ष (Years — Legal ' + minAge + '+ OK)';
+    out.textContent = '✅ आयु / Age: ' + age + ' वर्ष (Years — Legal ' + minAge + '+ PCMA 2006 OK)';
   }
 }
   function setStatusDot(isOk) {
@@ -2959,6 +2998,7 @@ function stripParens(val) {
       document.getElementById('userSection').classList.remove('hidden');
       document.getElementById('adminLoginGate').classList.add('hidden');
       document.getElementById('adminSection').classList.add('hidden');
+      showUserTab(currentUserSession ? 'portal' : 'home');
     } else {
       stopFlowerShower();
       document.getElementById('userSection').classList.add('hidden');
@@ -2976,6 +3016,9 @@ function stripParens(val) {
     ['home', 'register', 'portal'].forEach(id => {
       document.getElementById('user' + id.charAt(0).toUpperCase() + id.slice(1)).classList.toggle('hidden', id !== tab);
     });
+    if (tab === 'register' && !isAgwaRegModalOpen && typeof syncAgwaFilledByOption === 'function') {
+      syncAgwaFilledByOption(false);
+    }
     document.getElementById('uTabHome').classList.toggle('active', tab === 'home');
     document.getElementById('uTabReg').classList.toggle('active', tab === 'register');
     document.getElementById('uTabPortal').classList.toggle('active', tab === 'portal');
@@ -3013,7 +3056,7 @@ function stripParens(val) {
   function gv(id) { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
   function openRegPreviewModal() {
     const rows = [
-      ['प्रार्थी / Candidate', gv('regGender')],
+      ['वर / वधू / Profile For', gv('regGender')],
       ['पूरा नाम / Full Name', gv('regName')],
       ['पिता का नाम / Father', gv('regFatherName')],
       ['धर्म / Religion', gv('regReligion')],
@@ -3109,9 +3152,13 @@ function stripParens(val) {
         showToast('❌ कृपया सही जन्म तिथि चुनें (भविष्य की तारीख मान्य नहीं है)।');
         throw new Error('Invalid DOB');
       }
+      if (!isValidPersonName(document.getElementById('regName').value) || !isValidPersonName(document.getElementById('regFatherName').value)) {
+        showToast('❌ कृपया वर/वधू और पिता का सही पूरा नाम लिखें (कम से कम 2 अक्षर)।');
+        throw new Error('Invalid name');
+      }
       const minLegalAge = getMinLegalAgeForGender();
       if (dobAge < minLegalAge) {
-        showToast(minLegalAge === 21 ? '❌ वर (Boy) के लिए न्यूनतम कानूनी आयु 21 वर्ष अनिवार्य है (PCMA 2006)।' : '❌ वधू (Girl) के लिए न्यूनतम कानूनी आयु 18 वर्ष अनिवार्य है (PCMA 2006)।');
+        showToast(buildPcmaAgeErrorText(dobAge, minLegalAge));
         throw new Error('Underage');
       }
       const consentEl = document.getElementById('regConsent');
@@ -3337,8 +3384,8 @@ function stripParens(val) {
       img.src = src;
     });
   }
-  const APP_VERSION = 'v56.8';
-  // ==================== v56.8 SVG ICONS, COPY ID, IST UPPER, GENDER CARDS & SMART AUTO-REFRESH ====================
+  const APP_VERSION = 'v56.9';
+  // ==================== v56.9 SVG ICONS, COPY ID, IST UPPER, GENDER CARDS & SMART AUTO-REFRESH ====================
   function boySvg(cls) {
     const c = cls || 'pr-avatar-svg';
     return '<svg class="' + c + '" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
@@ -6088,25 +6135,48 @@ function stripParens(val) {
     const inp = document.getElementById('regName');
     const fLbl = document.getElementById('lblFatherName');
     const fInp = document.getElementById('regFatherName');
+    const pLbl = document.getElementById('lblCandidatePhoto');
     if (g === 'Boy') {
       lbl.textContent = "वर (लड़के) का पूरा नाम / Groom's Full Name *";
       inp.placeholder = "यहाँ लड़के का नाम लिखें (माता-पिता का नहीं)";
       fLbl.textContent = "वर (लड़के) के पिता का नाम / Groom's Father's Name *";
       fInp.placeholder = "वर के पिता जी का पूरा नाम लिखें (अनिवार्य)";
+      if (pLbl) pLbl.textContent = "वर (लड़के) की पूरे कद की फोटो / Groom's Full-Length Photo (फोटो 1 अनिवार्य *, फोटो 2 वैकल्पिक / Optional)";
     } else {
       lbl.textContent = "वधू (लड़की) का पूरा नाम / Bride's Full Name *";
       inp.placeholder = "यहाँ लड़की का नाम लिखें (माता-पिता का नहीं)";
       fLbl.textContent = "वधू (लड़की) के पिता का नाम / Bride's Father's Name *";
       fInp.placeholder = "वधू के पिता जी का पूरा नाम लिखें (अनिवार्य)";
+      if (pLbl) pLbl.textContent = "वधू (लड़की) की पूरे कद की फोटो / Bride's Full-Length Photo (फोटो 1 अनिवार्य *, फोटो 2 वैकल्पिक / Optional)";
     }
     configureDobLimits();
     updateDobAgePreview();
   }
+  function syncAgwaFilledByOption(enableAgwaMode) {
+    const opt = document.getElementById('optFilledByAgwa');
+    const sel = document.getElementById('regFilledBy');
+    if (!opt || !sel) return;
+    if (enableAgwaMode) {
+      opt.classList.remove('hidden');
+      opt.disabled = false;
+      sel.value = opt.value;
+    } else {
+      if (sel.value === opt.value) sel.value = '';
+      opt.classList.add('hidden');
+      opt.disabled = true;
+    }
+    toggleContactPersonField();
+  }
   function toggleContactPersonField() {
-    const fb = document.getElementById('regFilledBy').value;
+    const fb = document.getElementById('regFilledBy') ? document.getElementById('regFilledBy').value : '';
     const grp = document.getElementById('contactPersonGroup');
     const inp = document.getElementById('regContactName');
-    if (fb.startsWith('Self')) {
+    const warn = document.getElementById('agwaContactWarnBox');
+    if (warn) {
+      warn.classList.toggle('hidden', !(fb.indexOf('Agwa') === 0 || isAgwaRegModalOpen));
+    }
+    if (!grp || !inp) return;
+    if (fb.indexOf('Self') === 0) {
       grp.classList.add('hidden');
       inp.required = false;
       inp.value = '';
@@ -6794,7 +6864,7 @@ function stripParens(val) {
     return { supportWhatsapp: '', defaultAgwaWhatsapp: '', supportEmail: '' };
   })();
   let SUPPORT_EMAIL = PUBLIC_CFG.supportEmail || '';
-  const LEGAL_CONSENT_VERSION = 'TC-PP-v1.0';
+  const LEGAL_CONSENT_VERSION = 'TC-PP-v1.1';
   const WA_ICON_SVG = '<svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>';
   let _publicCfgPromise = null;
 
@@ -7857,8 +7927,8 @@ function stripParens(val) {
       const dobVal = (document.getElementById('regDob') ? document.getElementById('regDob').value : '').trim();
       const htSel = document.getElementById('regHeight') ? document.getElementById('regHeight').value : '';
       if (!genSel) flagMissing('regGender', '⚠️ कृपया लड़का या लड़की चुनें / Please select Gender');
-      if (!nameVal) flagMissing('regName', '⚠️ कृपया प्रत्याशी का पूरा नाम लिखें / Please enter Full Name');
-      if (!fatherVal) flagMissing('regFatherName', '⚠️ कृपया पिता का नाम लिखें / Please enter Father Name');
+      if (!isValidPersonName(nameVal)) flagMissing('regName', '⚠️ कृपया वर/वधू का सही पूरा नाम लिखें (कम से कम 2 अक्षर) / Please enter a valid Full Name (min 2 letters)');
+      if (!isValidPersonName(fatherVal)) flagMissing('regFatherName', '⚠️ कृपया पिता का सही पूरा नाम लिखें (कम से कम 2 अक्षर) / Please enter a valid Father Name (min 2 letters)');
       if (!relSel) flagMissing('regReligion', '⚠️ कृपया धर्म चुनें / Please select Religion');
       if (relSel.indexOf('Other') === 0 && !relCustom) { unhideConditionalGroup('customReligionGroup'); flagMissing('regCustomReligion', '⚠️ कृपया अपना धर्म लिखें / Please specify Religion'); }
       if (!marSel) flagMissing('regMarital', '⚠️ कृपया वैवाहिक स्थिति चुनें / Please select Marital Status');
@@ -7867,8 +7937,10 @@ function stripParens(val) {
       } else if (genSel) {
         const age = calculateAgeFromDob(dobVal);
         const minAge = getMinLegalAgeForGender();
-        if (age < minAge) {
-          flagMissing('regDob', '⚠️ कानूनी न्यूनतम आयु ' + minAge + '+ वर्ष आवश्यक है / Minimum legal age is ' + minAge + '+ years');
+        if (age < 0) {
+          flagMissing('regDob', '❌ भविष्य की तारीख मान्य नहीं है / Future date not allowed');
+        } else if (age < minAge) {
+          flagMissing('regDob', buildPcmaAgeErrorText(age, minAge));
         }
       }
       if (!htSel) flagMissing('regHeight', '⚠️ कृपया ऊंचाई चुनें / Please select Height');
@@ -7932,7 +8004,7 @@ function stripParens(val) {
       const ph = digitsOnly(document.getElementById('regPhone') ? document.getElementById('regPhone').value : '');
       const pin = String(document.getElementById('regPin') ? document.getElementById('regPin').value : '').trim();
       if (!filledBy) flagMissing('regFilledBy', '⚠️ कृपया चुनें कि फॉर्म कौन भर रहा है / Please select Filled By');
-      if (filledBy && filledBy.indexOf('Self') !== 0 && !cName) flagMissing('regContactName', '⚠️ कृपया संपर्क व्यक्ति का नाम लिखें');
+      if (filledBy && filledBy.indexOf('Self') !== 0 && !isValidPersonName(cName)) flagMissing('regContactName', '⚠️ कृपया अभिभावक का सही पूरा नाम लिखें (कम से कम 2 अक्षर) / Please enter a valid Guardian Name');
       if (ph.length !== 10) flagMissing('regPhone', '⚠️ कृपया 10 अंकों का सही WhatsApp नंबर लिखें');
       if (pin.length !== 4) flagMissing('regPin', '⚠️ कृपया 4 अंकों का गुप्त PIN बनाएं');
       if (missing.length) {
@@ -7991,6 +8063,7 @@ function stripParens(val) {
       body.appendChild(card);
     }
     isAgwaRegModalOpen = true;
+    syncAgwaFilledByOption(true);
     setRegWizardStep(1);
     if (modal) modal.classList.remove('hidden');
   }
@@ -8012,6 +8085,7 @@ function stripParens(val) {
     }
     if (modal) modal.classList.add('hidden');
     isAgwaRegModalOpen = false;
+    syncAgwaFilledByOption(false);
   }
 
   function updateSponsoredAdsVisibility() {
@@ -8389,7 +8463,7 @@ function stripParens(val) {
       const accK = 'hr:' + String(hr.requestId || '');
       const doneBtnHtml = isDone
         ? ('<button type="button" class="btn btn-outline btn-sm" style="color:#1e3a8a;border-color:#93c5fd;grid-column:span 2;" data-rid="' + escapeAttr(hr.requestId) + '" data-name="' + escapeAttr(hr.name) + '" onclick="reopenHelpReq(this.dataset.rid,this.dataset.name)">↩️ पुनः खोलें / Reopen</button>')
-        : ((isNew && !hr.assignedAgwaId)
+        : (!isSent
           ? ('<button type="button" class="btn btn-sm pr-hr-locked-btn" style="grid-column:span 2;" data-rid="' + escapeAttr(hr.requestId) + '" data-name="' + escapeAttr(hr.name) + '" data-status="' + escapeAttr(hr.status || 'NEW') + '" onclick="markHelpReqDoneGuarded(this.dataset.rid,this.dataset.name,this.dataset.status,true)">🔒 पहले कार्रवाई / Close with Reason</button>')
           : ('<button type="button" class="btn btn-outline btn-sm" style="color:#166534;border-color:#86efac;background:#f0fdf4;grid-column:span 2;font-weight:800;" data-rid="' + escapeAttr(hr.requestId) + '" data-name="' + escapeAttr(hr.name) + '" data-status="' + escapeAttr(hr.status || 'NEW') + '" onclick="markHelpReqDoneGuarded(this.dataset.rid,this.dataset.name,this.dataset.status,false)">✅ पूर्ण करें / Mark Done</button>'));
       return '<div class="pr-acc-card' + (isDone ? ' done' : '') + prAccOpenClass(accK) + '" data-acc-key="' + escapeAttr(accK) + '">' +
@@ -8938,13 +9012,13 @@ function stripParens(val) {
       const hasReasonDom = Boolean(document.getElementById('appDialogReasonSelect') && document.getElementById('appDialogReasonOther') && document.getElementById('appDialogImpactBox'));
       rec('H. v56.6 Smart Popups & Sync', '48. Smart Dialog Impact Box + Mandatory Reason DOM', hasReasonDom, hasReasonDom ? 'DOM OK' : 'Missing');
       const phSvgOk = (typeof phoneSvg === 'function' && phoneSvg().indexOf('pr-phone-svg') !== -1);
-      rec('I. v56.8 UI Polish & Smart Flows', '49. Modern Inline Phone SVG Helper', phSvgOk, phSvgOk ? 'SVG OK' : 'Missing');
+      rec('I. v56.9 UI Polish & Smart Flows', '49. Modern Inline Phone SVG Helper', phSvgOk, phSvgOk ? 'SVG OK' : 'Missing');
       const scModalOk = Boolean(document.getElementById('staffCreatedModal') && typeof openStaffCreatedModal === 'function' && typeof syncNewStaffSubmitLabel === 'function');
-      rec('I. v56.8 UI Polish & Smart Flows', '50. Staff Access Created Modal + Role Sync', scModalOk, scModalOk ? 'Modal OK' : 'Missing');
+      rec('I. v56.9 UI Polish & Smart Flows', '50. Staff Access Created Modal + Role Sync', scModalOk, scModalOk ? 'Modal OK' : 'Missing');
       const accPersistOk = (typeof openAccordionKeys !== 'undefined' && typeof restorePrAccordionStates === 'function');
-      rec('I. v56.8 UI Polish & Smart Flows', '51. Persistent Open Accordion State Set', accPersistOk, accPersistOk ? 'Persist OK' : 'Missing');
+      rec('I. v56.9 UI Polish & Smart Flows', '51. Persistent Open Accordion State Set', accPersistOk, accPersistOk ? 'Persist OK' : 'Missing');
       const pipeOk = Boolean(document.querySelector('.pr-pipe-bar') || typeof AGWA_COMM_OFF_REASONS !== 'undefined');
-      rec('I. v56.8 UI Polish & Smart Flows', '52. Commission Off Reasons + Pipeline Bar', pipeOk, pipeOk ? 'Ready OK' : 'Missing');
+      rec('I. v56.9 UI Polish & Smart Flows', '52. Commission Off Reasons + Pipeline Bar', pipeOk, pipeOk ? 'Ready OK' : 'Missing');
 
       initSandboxDb();
     } catch (err) {
@@ -9013,63 +9087,66 @@ function stripParens(val) {
   </div>
 </div>
 <div id="legalInfoModal" class="hidden" role="dialog" aria-label="Legal Terms Privacy and Indian Laws" onclick="if(event.target===this)closeLegalModal()" style="position:fixed;inset:0;background:rgba(15,23,42,0.82);z-index:10095;display:flex;align-items:center;justify-content:center;padding:12px;">
-  <div class="reg-popup-card" style="max-width:540px;width:100%;max-height:86vh;display:flex;flex-direction:column;text-align:left;border:2px solid #b45309;">
+  <div class="reg-popup-card" style="max-width:560px;width:100%;max-height:86vh;display:flex;flex-direction:column;text-align:left;border:2px solid #b45309;">
     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
-      <div style="font-size:15.5px;font-weight:900;color:#7f1d1d;">⚖️ Parivar Rishta : परिवार रिश्ता — Legal &amp; Privacy (TC-PP-v1.0)</div>
+      <div style="font-size:15px;font-weight:900;color:#7f1d1d;">⚖️ Parivar Rishta : परिवार रिश्ता — नियम व गोपनीयता / Legal &amp; Privacy (TC-PP-v1.1)</div>
       <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeLegalModal()">✖</button>
     </div>
     <div class="legal-tab-bar">
-      <button type="button" id="legalTabBtn_terms" class="legal-tab-btn active" onclick="switchLegalTab('terms')">📜 Terms &amp; Conditions</button>
-      <button type="button" id="legalTabBtn_privacy" class="legal-tab-btn" onclick="switchLegalTab('privacy')">🔒 Privacy Policy</button>
-      <button type="button" id="legalTabBtn_laws" class="legal-tab-btn" onclick="switchLegalTab('laws')">⚖️ Legal Disclaimer &amp; Laws</button>
+      <button type="button" id="legalTabBtn_terms" class="legal-tab-btn active" onclick="switchLegalTab('terms')">📜 नियम व शर्तें / Terms</button>
+      <button type="button" id="legalTabBtn_privacy" class="legal-tab-btn" onclick="switchLegalTab('privacy')">🔒 गोपनीयता / Privacy</button>
+      <button type="button" id="legalTabBtn_laws" class="legal-tab-btn" onclick="switchLegalTab('laws')">⚖️ कानूनी सूचना / Laws</button>
     </div>
-    <div style="overflow-y:auto;flex:1 1 auto;padding-right:4px;font-size:12px;line-height:1.6;color:#1f2937;">
+    <div style="overflow-y:auto;flex:1 1 auto;padding-right:4px;font-size:12px;line-height:1.58;color:#1f2937;">
       <div id="legalPane_terms">
         <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:10px;padding:9px 11px;margin-bottom:10px;">
-          <div style="font-weight:900;color:#92400e;margin-bottom:4px;">📌 5 सरल बातें / 5 Simple Family Rules</div>
+          <div style="font-weight:900;color:#92400e;margin-bottom:5px;">📌 5 सरल पारिवारिक नियम / 5 Simple Family Rules</div>
           <ul style="margin:0;padding-left:18px;">
-            <li>केवल सत्य जानकारी व परिवार की सहमति से ही फोटो अपलोड करें।</li>
-            <li>वर की आयु <strong>21+ वर्ष</strong> व वधू की आयु <strong>18+ वर्ष</strong> होना कानूनन अनिवार्य है।</li>
-            <li>यह मंच <strong>पूर्णतः दहेज-मुक्त (Zero-Dowry)</strong> है; किसी भी दहेज लेन-देन की अनुमति नहीं है।</li>
-            <li>किसी अन्य परिवार के बायोडाटा/फोटो का स्क्रीनशॉट लेकर WhatsApp या सोशल मीडिया पर फैलाना सख्त मना है।</li>
-            <li>अंतिम विवाह निर्णय से पहले दूसरे परिवार की <strong>स्वतंत्र जाँच-पड़ताल</strong> करना आपका स्वयं का कर्तव्य है।</li>
+            <li style="margin-bottom:4px;">केवल सही जानकारी और परिवार की सहमति से ही फोटो अपलोड करें।<br/><span style="color:#4b5563;font-size:11px;">Upload only true details and photos with full family consent.</span></li>
+            <li style="margin-bottom:4px;">लड़के की उम्र <strong>21+ वर्ष</strong> और लड़की की उम्र <strong>18+ वर्ष</strong> होना कानूनन ज़रूरी है।<br/><span style="color:#4b5563;font-size:11px;">Minimum legal age is 21+ years for Boy and 18+ years for Girl.</span></li>
+            <li style="margin-bottom:4px;">यह मंच <strong>पूरी तरह दहेज-मुक्त (Zero-Dowry)</strong> है — दहेज की मांग या लेन-देन सख्त मना है।<br/><span style="color:#4b5563;font-size:11px;">Strictly Zero-Dowry platform — any dowry demand or exchange is prohibited.</span></li>
+            <li style="margin-bottom:4px;">किसी दूसरे परिवार के बायोडाटा या फोटो का स्क्रीनशॉट लेकर WhatsApp या सोशल मीडिया पर फैलाना मना है।<br/><span style="color:#4b5563;font-size:11px;">Sharing screenshots of another family's biodata or photos is strictly forbidden.</span></li>
+            <li>विवाह तय करने से पहले दूसरे परिवार की <strong>खुद से पूरी जाँच-पड़ताल</strong> करना आपकी ज़िम्मेदारी है।<br/><span style="color:#4b5563;font-size:11px;">Independently verifying the other family before marriage is your own responsibility.</span></li>
           </ul>
         </div>
-        <p><strong>1. Platform Role (Intermediary Facilitator):</strong> Parivar Rishta : परिवार रिश्ता केवल परिवारों के बीच सहमति-आधारित परिचय का माध्यम है। यह कोई जाँच एजेंसी, विवाह गारंटर या ब्रोकर नहीं है।</p>
-        <p><strong>2. Eligibility &amp; Legal Age:</strong> Boy must be 21+ years and Girl must be 18+ years as per the Prohibition of Child Marriage Act, 2006 and prevailing Indian law.</p>
-        <p><strong>3. Family / Agwa Representative Accountability:</strong> यदि पिता, माता, रिश्तेदार या अगुआ फॉर्म भरते हैं, तो वे पूर्ण रूप से प्रमाणित करते हैं कि उनके पास वर/वधू व परिवार की स्पष्ट सहमति है और सभी विवरण सत्य हैं।</p>
-        <p><strong>4. Zero-Dowry &amp; Anti-Misuse Policy:</strong> Fake profiles, impersonation, unauthorized photos, dowry demands, harassment, or circulating another family's data/screenshots will lead to immediate permanent removal and legal cooperation if required.</p>
-        <p><strong>5. Zero Offline Liability &amp; Jurisdiction:</strong> Platform holds no liability for offline family visits, financial exchanges, or personal disputes. All disputes are governed by Indian law under the jurisdiction of competent courts in <strong>Bihar, India</strong>.</p>
+        <p style="margin:0 0 8px;"><strong>1. मंच की भूमिका / Platform Role:</strong> यह मंच केवल परिवारों के बीच सहमति से परिचय कराने का माध्यम है — यह कोई जाँच एजेंसी, विवाह गारंटर या ब्रोकर नहीं है।<br/><span style="color:#4b5563;font-size:11.5px;">This platform only facilitates consent-based family introductions; it is not an investigation agency, marriage guarantor, or broker.</span></p>
+        <p style="margin:0 0 8px;"><strong>2. कानूनी उम्र / Legal Age Eligibility:</strong> बाल विवाह प्रतिषेध अधिनियम, 2006 (PCMA) और लागू भारतीय कानून के अनुसार लड़के की उम्र 21+ वर्ष और लड़की की उम्र 18+ वर्ष अनिवार्य है।<br/><span style="color:#4b5563;font-size:11.5px;">Boy must be 21+ years and Girl must be 18+ years under the Prohibition of Child Marriage Act, 2006 and prevailing Indian law.</span></p>
+        <p style="margin:0 0 8px;"><strong>3. परिवार व अगुआ की ज़िम्मेदारी / Family &amp; Agwa Accountability:</strong> यदि माता-पिता, रिश्तेदार या अगुआ फॉर्म भरते हैं, तो वे पुष्टि करते हैं कि उनके पास परिवार की पूरी सहमति है और सभी जानकारी सही है।<br/><span style="color:#4b5563;font-size:11.5px;">Parents, relatives, or Agwas submitting a form confirm they have explicit family consent and that all details are truthful.</span></p>
+        <p style="margin:0 0 8px;"><strong>4. दहेज-मुक्त व दुरुपयोग रोक / Zero-Dowry &amp; Anti-Misuse:</strong> नकली प्रोफ़ाइल, बिना अनुमति फोटो, दहेज मांग, उत्पीड़न या किसी परिवार का डेटा/स्क्रीनशॉट फैलाने पर प्रोफ़ाइल तुरंत हटाई जाएगी और ज़रूरत पड़ने पर कानूनी सहयोग दिया जाएगा।<br/><span style="color:#4b5563;font-size:11.5px;">Fake profiles, unauthorized photos, dowry demands, harassment, or circulating another family's data will lead to immediate permanent removal and legal cooperation if required.</span></p>
+        <p style="margin:0 0 8px;"><strong>5. ऑफ़लाइन ज़िम्मेदारी व न्याय क्षेत्र / Offline Liability &amp; Jurisdiction:</strong> परिवारों की आपसी मुलाकात, लेन-देन या व्यक्तिगत विवाद के लिए मंच की कोई ज़िम्मेदारी नहीं होगी। सभी मामले भारतीय कानून के तहत <strong>बिहार, भारत</strong> की सक्षम अदालत के अधीन होंगे।<br/><span style="color:#4b5563;font-size:11.5px;">Platform holds no liability for offline family visits, financial exchanges, or personal disputes. All disputes are governed by Indian law under competent courts in <strong>Bihar, India</strong>.</span></p>
+        <p style="margin:0;"><strong>6. नियमों में समय-समय पर बदलाव / Policy Updates &amp; Amendments:</strong> सेवा सुधार या नए सरकारी कानूनों के अनुसार इन नियमों में समय-समय पर बदलाव किया जा सकता है। नया वर्ज़न इसी पेज पर अपडेट होगा और बदलाव के बाद मंच का उपयोग जारी रखना आपकी सहमति माना जाएगा। यदि कोई सरकारी कानून पहले बदल जाए, तो नया लागू कानून अपने-आप मान्य होगा।<br/><span style="color:#4b5563;font-size:11.5px;">These Terms may be updated from time to time to reflect service improvements or legal changes. Updated terms take effect upon posting here with a new version; continued use constitutes acceptance. Any newly amended Central or State law automatically takes precedence even before this portal is updated.</span></p>
       </div>
       <div id="legalPane_privacy" class="hidden">
         <div style="background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:10px;padding:9px 11px;margin-bottom:10px;">
-          <div style="font-weight:900;color:#065f46;margin-bottom:4px;">🔒 आपकी गोपनीयता की सुरक्षा (DPDP Act 2023 Aligned)</div>
+          <div style="font-weight:900;color:#065f46;margin-bottom:5px;">🔒 आपकी गोपनीयता की सुरक्षा / Your Privacy Protection (DPDP Act 2023)</div>
           <ul style="margin:0;padding-left:18px;">
-            <li>आपकी फोटो और बायोडाटा <strong>निजी क्लाउड स्टोरेज</strong> में सुरक्षित रहते हैं — Google Search पर सार्वजनिक नहीं होते।</li>
-            <li>आपका नंबर तभी साझा होता है जब <strong>दोनों परिवार</strong> रिश्ते के लिए सहमति (Mutual Interest) दें और एडमिन अनलॉक करे।</li>
-            <li>आप किसी भी समय अपनी प्रोफ़ाइल व फोटो <strong>हटाने (Right to Erasure)</strong> का अनुरोध कर सकते हैं।</li>
+            <li style="margin-bottom:4px;">आपकी फोटो और बायोडाटा <strong>निजी सुरक्षित स्टोरेज</strong> में रहते हैं — Google Search पर सार्वजनिक नहीं होते।<br/><span style="color:#4b5563;font-size:11px;">Your photos and biodata stay in private storage and are never indexed publicly on Google Search.</span></li>
+            <li style="margin-bottom:4px;">आपका नंबर तभी दिया जाता है जब <strong>दोनों परिवार</strong> रिश्ते के लिए सहमत (Mutual Interest) हों और एडमिन अनलॉक करे।<br/><span style="color:#4b5563;font-size:11px;">Your number is shared only after mutual interest from both families and Admin unlock.</span></li>
+            <li>आप कभी भी अपनी प्रोफ़ाइल और फोटो <strong>हटाने (Right to Erasure)</strong> का अनुरोध कर सकते हैं।<br/><span style="color:#4b5563;font-size:11px;">You can request permanent deletion of your profile and photos at any time.</span></li>
           </ul>
         </div>
-        <p><strong>1. Data Collected &amp; Purpose Limitation:</strong> Biodata, contact number, DOB, and photos are collected solely with your explicit consent for family matchmaking introductions under the Digital Personal Data Protection Act, 2023.</p>
-        <p><strong>2. Storage, Retention &amp; Audit Preservation:</strong> Active profiles remain stored until married/archived or deleted upon family request. Minimal legal consent logs (Consent Version &amp; IST Timestamp) may be preserved as required under IT (Intermediary Guidelines) Rules, 2021 (including statutory 180-day record preservation where applicable).</p>
-        <p><strong>3. Grievance &amp; Data Deletion Desk:</strong> For profile removal, photo takedown, or privacy complaints (acknowledged within 24–48 hours), contact Admin via the <strong>WhatsApp Support</strong> button or email <a id="legalSupportEmailLink" href="#" onclick="openPublicSupportEmail(event)" style="color:#7f1d1d;font-weight:800;"><span id="legalSupportEmailSpan">Official Support Email</span></a>.</p>
+        <p style="margin:0 0 8px;"><strong>1. जानकारी का उपयोग / Data Collected &amp; Purpose:</strong> बायोडाटा, संपर्क नंबर, जन्म तिथि और फोटो केवल आपकी स्पष्ट सहमति से पारिवारिक रिश्ता परिचय के लिए ही लिए जाते हैं (DPDP Act, 2023 के अनुरूप)।<br/><span style="color:#4b5563;font-size:11.5px;">Biodata, contact number, DOB, and photos are collected solely with your explicit consent for family matchmaking introductions under the Digital Personal Data Protection Act, 2023.</span></p>
+        <p style="margin:0 0 8px;"><strong>2. डेटा सुरक्षा व अवधि / Storage &amp; Record Retention:</strong> सक्रिय प्रोफ़ाइल विवाह होने या आपके हटाने के अनुरोध तक सुरक्षित रहती है। कानूनी आवश्यकता (IT Rules, 2021 — 180 दिन का रिकॉर्ड, जहाँ लागू हो) के तहत केवल न्यूनतम सहमति लॉग (Consent Version व IST समय) सुरक्षित रखा जा सकता है।<br/><span style="color:#4b5563;font-size:11.5px;">Active profiles remain stored until married/archived or deleted on request. Minimal consent logs (Consent Version &amp; IST Timestamp) may be retained as required under IT (Intermediary Guidelines) Rules, 2021 (including 180-day preservation where applicable).</span></p>
+        <p style="margin:0 0 8px;"><strong>3. शिकायत व प्रोफ़ाइल हटाना / Grievance &amp; Deletion Desk:</strong> प्रोफ़ाइल/फोटो हटाने या गोपनीयता शिकायत के लिए (24–48 घंटे में उत्तर) <strong>WhatsApp Support</strong> या ईमेल <a id="legalSupportEmailLink" href="#" onclick="openPublicSupportEmail(event)" style="color:#7f1d1d;font-weight:800;"><span id="legalSupportEmailSpan">Official Support Email</span></a> पर संपर्क करें।<br/><span style="color:#4b5563;font-size:11.5px;">For profile removal, photo takedown, or privacy complaints (acknowledged within 24–48 hours), contact Admin via WhatsApp Support or the official email above.</span></p>
+        <p style="margin:0;"><strong>4. गोपनीयता नीति में बदलाव / Privacy Policy Updates:</strong> नए नियमों या सुरक्षा सुधार के अनुसार इस गोपनीयता नीति को समय-समय पर अपडेट किया जा सकता है। अपडेट किया गया वर्ज़न यहीं दिखाई देगा और आगे उपयोग जारी रखना नई नीति की स्वीकृति माना जाएगा।<br/><span style="color:#4b5563;font-size:11.5px;">This Privacy Policy may be updated from time to time to reflect legal or security updates. Changes take effect upon posting with an updated version here; continued use implies acceptance.</span></p>
       </div>
       <div id="legalPane_laws" class="hidden">
         <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:10px;padding:9px 11px;margin-bottom:10px;">
-          <div style="font-weight:900;color:#991b1b;margin-bottom:4px;">⚖️ पंजीकरणकर्ता का कर्तव्य / User Duty &amp; Dynamic Law Disclaimer</div>
-          <p style="margin:0;">पंजीकरण करने वाले व्यक्ति/परिवार का यह स्वयं का दायित्व है कि वे भारत सरकार एवं संबंधित राज्य (जैसे बिहार व अन्य राज्यों) के <strong>समय-समय पर संशोधित प्रचलित कानूनों</strong> को पढ़ें और उनका पालन करें। नीचे दिए गए सभी लिंक भारत सरकार के आधिकारिक पोर्टल पर खुलते हैं:</p>
+          <div style="font-weight:900;color:#991b1b;margin-bottom:5px;">⚖️ परिवार की ज़िम्मेदारी व लागू कानून / User Duty &amp; Prevailing Law Override</div>
+          <p style="margin:0 0 6px;">पंजीकरण करने वाले परिवार का यह स्वयं का दायित्व है कि वे भारत सरकार एवं संबंधित राज्य (जैसे बिहार व अन्य राज्यों) के <strong>समय-समय पर संशोधित प्रचलित कानूनों</strong> को पढ़ें और उनका पालन करें। यदि कोई केंद्रीय या राज्य कानून बदलता है और वह बदलाव इस पोर्टल पर तुरंत अपडेट न भी हो पाए, तब भी <strong>नया लागू सरकारी कानून ही अपने-आप मान्य होगा</strong>। पोर्टल पर दी गई कानूनी जानकारी व लिंक केवल सामान्य मार्गदर्शन के लिए हैं।</p>
+          <p style="margin:0;color:#4b5563;font-size:11.2px;">It is the registering family's own responsibility to read and comply with prevailing Central and State laws as amended from time to time. <strong>If any Central or State law changes before this portal is updated, the latest prevailing law automatically applies and takes precedence.</strong> Legal text and links below open official Government of India portals for general reference only:</p>
         </div>
-        <a class="legal-ref-link" href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer"><span>🏛️ India Code Official Repository (All Central &amp; State Acts + Amendments)</span><span>↗</span></a>
-        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/22037/1/a2023-22.pdf" target="_blank" rel="noopener noreferrer"><span>🔐 Digital Personal Data Protection (DPDP) Act, 2023</span><span>↗</span></a>
-        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf" target="_blank" rel="noopener noreferrer"><span>💻 Information Technology Act, 2000</span><span>↗</span></a>
-        <a class="legal-ref-link" href="https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf" target="_blank" rel="noopener noreferrer"><span>📋 IT (Intermediary Guidelines &amp; Digital Media Ethics Code) Rules, 2021 (MeitY)</span><span>↗</span></a>
-        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/6843/1/child_marriage_prohibition_act.pdf" target="_blank" rel="noopener noreferrer"><span>🚸 Prohibition of Child Marriage Act, 2006 (Boy 21+ / Girl 18+)</span><span>↗</span></a>
-        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/5556/1/dowry_prohibition.pdf" target="_blank" rel="noopener noreferrer"><span>🚫 Dowry Prohibition Act, 1961 (Zero-Dowry Law)</span><span>↗</span></a>
-        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/13814/1/the_hindu_marriage_act,_1955.pdf" target="_blank" rel="noopener noreferrer"><span>💍 Hindu Marriage Act, 1955</span><span>↗</span></a>
-        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/15480/1/special_marriage_act.pdf" target="_blank" rel="noopener noreferrer"><span>📜 Special Marriage Act, 1954</span><span>↗</span></a>
-        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/20062/1/a202345.pdf" target="_blank" rel="noopener noreferrer"><span>⚖️ Bharatiya Nyaya Sanhita (BNS), 2023</span><span>↗</span></a>
-        <a class="legal-ref-link" href="https://indiacode.nic.in/bitstream/123456789/20099/3/a2023-46.pdf" target="_blank" rel="noopener noreferrer"><span>⚖️ Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023</span><span>↗</span></a>
-        <a class="legal-ref-link" href="https://www.indiacode.nic.in/bitstream/123456789/2187/2/A187209.pdf" target="_blank" rel="noopener noreferrer"><span>📝 Indian Contract Act, 1872</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/" target="_blank" rel="noopener noreferrer"><span>🏛️ भारत संहिता पोर्टल / India Code Official Repository (All Central &amp; State Acts + Amendments)</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.meity.gov.in/content/digital-personal-data-protection-act-2023-dpdp-act" target="_blank" rel="noopener noreferrer"><span>🔐 डिजिटल व्यक्तिगत डेटा संरक्षण अधिनियम, 2023 / Digital Personal Data Protection (DPDP) Act, 2023 (MeitY)</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=Information+Technology+Act+2000" target="_blank" rel="noopener noreferrer"><span>💻 सूचना प्रौद्योगिकी अधिनियम, 2000 / Information Technology Act, 2000</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.meity.gov.in/documents/act-and-policies/information-technology-intermediary-guidelines-and-digital-media-ethics-code-rules-2021-it-rules-2021-IjM5QjMtQWa" target="_blank" rel="noopener noreferrer"><span>📋 आईटी (मध्यस्थ दिशानिर्देश) नियम, 2021 / IT (Intermediary Guidelines) Rules, 2021 (MeitY)</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=Prohibition+of+Child+Marriage+Act+2006" target="_blank" rel="noopener noreferrer"><span>🚸 बाल विवाह प्रतिषेध अधिनियम, 2006 / Prohibition of Child Marriage Act, 2006 (Boy 21+ / Girl 18+)</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=Dowry+Prohibition+Act+1961" target="_blank" rel="noopener noreferrer"><span>🚫 दहेज प्रतिषेध अधिनियम, 1961 / Dowry Prohibition Act, 1961 (Zero-Dowry Law)</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=Hindu+Marriage+Act+1955" target="_blank" rel="noopener noreferrer"><span>💍 हिंदू विवाह अधिनियम, 1955 / Hindu Marriage Act, 1955</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=Special+Marriage+Act+1954" target="_blank" rel="noopener noreferrer"><span>📜 विशेष विवाह अधिनियम, 1954 / Special Marriage Act, 1954</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=Bharatiya+Nyaya+Sanhita+2023" target="_blank" rel="noopener noreferrer"><span>⚖️ भारतीय न्याय संहिता, 2023 / Bharatiya Nyaya Sanhita (BNS), 2023</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=Bharatiya+Nagarik+Suraksha+Sanhita+2023" target="_blank" rel="noopener noreferrer"><span>⚖️ भारतीय नागरिक सुरक्षा संहिता, 2023 / Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023</span><span>↗</span></a>
+        <a class="legal-ref-link" href="https://www.indiacode.nic.in/handle/123456789/1362/simple-search?query=Indian+Contract+Act+1872" target="_blank" rel="noopener noreferrer"><span>📝 भारतीय संविदा अधिनियम, 1872 / Indian Contract Act, 1872</span><span>↗</span></a>
       </div>
     </div>
     <div style="margin-top:10px;display:flex;justify-content:flex-end;">
