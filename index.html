@@ -1002,6 +1002,7 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
           <button type="button" class="tab-btn active" id="acTabAgwa" onclick="showAccessSubTab('agwa')">🤝 Agwa Links</button>
           <button type="button" class="tab-btn" id="acTabCoord" onclick="showAccessSubTab('coord')">👥 Coordinator Access</button>
           <button type="button" class="tab-btn" id="acTabPass" onclick="showAccessSubTab('pass')">🔐 My Password</button>
+          <button type="button" class="tab-btn" id="acTabAds" onclick="showAccessSubTab('ads')">📢 Ads</button>
           <button type="button" class="tab-btn" id="acTabTools" onclick="showAccessSubTab('tools')">🛠️ Tools</button>
         </div>
         <div id="acSecPass" class="hidden">
@@ -1045,7 +1046,37 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
           <button type="submit" class="btn btn-gold btn-sm">🔐 Create Coordinator Password / पासवर्ड बनाएं</button>
         </form>
         </div>
-        <div id="acSecTools" class="hidden">
+        <div id="acSecAds" class="hidden" style="margin-top:10px;">
+        <div style="background:#fffdf9;border:1.5px solid #d97706;border-radius:12px;padding:12px;margin-bottom:10px;">
+          <div style="font-weight:800;color:#7f1d1d;font-size:14px;margin-bottom:6px;">📢 Local Sponsored Ads Manager (Master Admin)</div>
+          <p class="helper-note" style="margin-bottom:8px;">Expiry date के बाद विज्ञापन अपने आप बंद (Expired) हो जाता है। कोई manual ON/OFF स्विच नहीं।</p>
+          <input type="hidden" id="adEditId" value="" />
+          <div class="form-group"><label>Sponsor Name / Title *</label><input type="text" id="adTitle" placeholder="उदा. श्री गणेश टेंट हाउस" /></div>
+          <div class="form-group"><label>Category / श्रेणी</label><select id="adCategory"><option>Tent House</option><option>Jewellery</option><option>Photography</option><option>Banquet Hall</option><option>Catering</option><option>Saree / Sherwani</option><option>Wedding Car</option><option>Local Shop</option></select></div>
+          <div class="form-group"><label>Short Offer / Tagline</label><input type="text" id="adTagline" maxlength="160" placeholder="शादी व तिलक के लिए संपूर्ण बुकिंग" /></div>
+          <div class="form-group"><label>WhatsApp No. (10 digits)</label><input type="tel" id="adWhatsapp" maxlength="10" inputmode="numeric" placeholder="98XXXXXXXX" /></div>
+          <div class="form-group"><label>Website / Maps Link (Optional)</label><input type="url" id="adLinkUrl" placeholder="https://..." /></div>
+          <div class="btn-row" style="gap:8px;">
+            <div class="form-group" style="flex:1;"><label>Start Date</label><input type="date" id="adStartDate" /></div>
+            <div class="form-group" style="flex:1;"><label>Expiry Date *</label><input type="date" id="adExpiryDate" /></div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+            <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;" onclick="setAdExpiryPreset(7)">+7 Days</button>
+            <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;" onclick="setAdExpiryPreset(15)">+15 Days</button>
+            <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;" onclick="setAdExpiryPreset(30)">+30 Days</button>
+            <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;" onclick="setAdExpiryPreset(90)">+90 Days</button>
+          </div>
+          <div class="form-group"><label>Poster Image (Auto-Compressed JPEG)</label><input type="file" id="adImageFile" accept="image/*" onchange="handleAdImageSelected(this)" /></div>
+          <input type="hidden" id="adImageDataUrl" value="" />
+          <div id="adImagePreviewWrap" class="hidden" style="margin-bottom:8px;"><img id="adImagePreview" alt="Ad Preview" style="max-width:100%;max-height:110px;border-radius:8px;border:1px solid #d97706;" /></div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="saveAdminAd()">💾 Save Sponsored Ad</button>
+            <button type="button" class="btn btn-outline" onclick="resetAdminAdForm()">Clear</button>
+          </div>
+        </div>
+        <div id="adminAdsListContainer"></div>
+      </div>
+      <div id="acSecTools" class="hidden">
         <div class="card-title" style="font-size:13.5px;">🛠️ Master Admin Tools / सुरक्षा, बैकअप व डमी डेटा</div>
         <div class="btn-row" style="margin-bottom:8px;">
           <button type="button" class="btn btn-outline btn-sm" style="margin:0;" onclick="loadAdminAuditLog()">📋 Recent Activity (Last 20)</button>
@@ -1108,6 +1139,15 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
       </div>
     </div>
   </main>
+  <section id="sponsoredAdsStrip" class="hidden" style="max-width:760px;margin:14px auto 8px auto;padding:0 12px;">
+    <div style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border:1.5px solid #d97706;border-radius:14px;padding:10px 12px;box-shadow:0 4px 14px rgba(127,29,29,0.08);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:8px;">
+        <span style="font-size:11px;font-weight:800;color:#92400e;letter-spacing:0.3px;">✨ स्थानीय विवाह सेवाएँ / Local Wedding Partners (Sponsored)</span>
+        <span id="sponsoredAdsPager" style="display:flex;gap:4px;"></span>
+      </div>
+      <div id="sponsoredAdsCard"></div>
+    </div>
+  </section>
   <div class="footer-privacy" id="userFooterBox">
     <div style="margin-bottom:4px;">
       🔒 <strong>Parivar Rishta : परिवार रिश्ता</strong> • Private Family Matchmaking • Consent-Based Introductions
@@ -1455,21 +1495,30 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
 <script>
 let appDialogOkCallback = null;
 let appDialogMode = 'confirm';
+let appDialogCancelCallback = null;
 function showAppConfirm(title, message, okLabel, onOk, isDanger) {
-  appDialogMode = 'confirm';
-  appDialogOkCallback = onOk || null;
-  document.getElementById('appDialogTitle').textContent = title || 'पुष्टि / Confirm';
-  document.getElementById('appDialogMsg').textContent = message || '';
-  const inp = document.getElementById('appDialogInput');
-  inp.classList.add('hidden');
-  inp.value = '';
-  const okBtn = document.getElementById('appDialogOkBtn');
-  okBtn.textContent = okLabel || 'Confirm';
-  okBtn.className = 'btn btn-sm ' + (isDanger ? 'btn-danger' : 'btn-success');
-  okBtn.style.margin = '0';
-  document.getElementById('appDialogCancelBtn').classList.remove('hidden');
-  document.getElementById('appDialogCancelBtn').textContent = 'Cancel';
-  document.getElementById('appDialogModal').classList.remove('hidden');
+  return new Promise(function(resolve) {
+    appDialogMode = 'confirm';
+    appDialogOkCallback = function() {
+      resolve(true);
+      if (typeof onOk === 'function') onOk();
+    };
+    appDialogCancelCallback = function() {
+      resolve(false);
+    };
+    document.getElementById('appDialogTitle').textContent = title || 'पुष्टि / Confirm';
+    document.getElementById('appDialogMsg').textContent = message || '';
+    const inp = document.getElementById('appDialogInput');
+    inp.classList.add('hidden');
+    inp.value = '';
+    const okBtn = document.getElementById('appDialogOkBtn');
+    okBtn.textContent = okLabel || 'Confirm';
+    okBtn.className = 'btn btn-sm ' + (isDanger ? 'btn-danger' : 'btn-success');
+    okBtn.style.margin = '0';
+    document.getElementById('appDialogCancelBtn').classList.remove('hidden');
+    document.getElementById('appDialogCancelBtn').textContent = 'Cancel';
+    document.getElementById('appDialogModal').classList.remove('hidden');
+  });
 }
 function showAppInput(title, message, defaultVal, inputType, okLabel, onOk) {
   appDialogMode = 'input';
@@ -2349,7 +2398,7 @@ function stripParens(val) {
       img.src = src;
     });
   }
-  const APP_VERSION = 'v53';
+  const APP_VERSION = 'v54';
   function isBoyId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('B') || s.startsWith('DB'); }
   function isGirlId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('G') || s.startsWith('DG'); }
   let currentAdminQueue = [];
@@ -4345,7 +4394,7 @@ function stripParens(val) {
     clearTimeout(window._garlandHideTimer);
     window._garlandTimer = setTimeout(() => {
       closeGarlandStage();
-    }, 5600);
+    }, 6800);
   }
   function closeGarlandStage() {
     const overlay = document.getElementById('garlandStageOverlay');
@@ -4793,9 +4842,7 @@ function stripParens(val) {
       const lp = localStorage.getItem('pr_last_pid');
       const lpEl = document.getElementById('loginProfileId');
       if (lp && lpEl && !lpEl.value) lpEl.value = lp;
-      const la = localStorage.getItem('pr_last_agwa');
-      const laEl = document.getElementById('agwaSelfId');
-      if (la && laEl && !laEl.value) laEl.value = la;
+      // v54: disabled saved Agwa ID autofill for shared-device session isolation
     } catch (err) {}
   })();
   function generatePrPasswordInto(inputId) {
@@ -4875,6 +4922,7 @@ function stripParens(val) {
   // v53: SUPPORT EMAIL CONFIG + LEGAL MODAL (3 TABS) + ZERO-LEAKAGE SANDBOX
   // =========================================================================
   const SUPPORT_EMAIL = 'parivar.rishta.support@gmail.com';
+  const AGWA_HELPLINE_WHATSAPP = '917739138938';
   const LEGAL_CONSENT_VERSION = 'TC-PP-v1.0';
   let IS_SANDBOX_MODE = false;
   let SANDBOX_DB = null;
@@ -5231,6 +5279,235 @@ function stripParens(val) {
     }
     return { ok: true, message: 'Sandbox action simulated: ' + act };
   }
+
+  /* ===== v54 Upgrades: Agwa Checklist (+91 7739138938), Ads Manager, Unified Sandbox Routes ===== */
+  function buildAgwaBiodataChecklistText(refId) {
+    const nl = String.fromCharCode(10);
+    const lines = [
+      'नमस्ते! मुझे परिवार रिश्ता पर अगुआ की मदद से नया पंजीकरण करवाना है।',
+      refId ? ('Ref Agwa ID: ' + refId) : '',
+      '--- कृपया विवरण भरें या 1 मिनट का Voice Note भेजें ---',
+      '1. वर / वधू (Boy / Girl): ',
+      '2. पूरा नाम (Full Name): ',
+      '3. जन्म तिथि (Exact DOB - DD/MM/YYYY): ',
+      '4. धर्म / जाति / गोत्र (Religion / Caste / Gotra): ',
+      '5. ऊँचाई (Height): ',
+      '6. शिक्षा (Education): ',
+      '7. नौकरी / व्यवसाय व आय (Job / Business & Income): ',
+      '8. पिता का नाम (Father Name): ',
+      '9. गाँव / प्रखंड / जिला / राज्य: ',
+      '10. संपर्क मोबाइल नंबर: ',
+      '11. फोटो: कृपया 2 स्पष्ट फुल-लेंथ फोटो इसी WhatsApp में साथ भेजें।'
+    ];
+    return lines.filter(Boolean).join(nl);
+  }
+  function openRegChoiceModal() {
+    const m = document.getElementById('regChoiceModal');
+    if (!m) return;
+    const radios = document.querySelectorAll('input[name="regChoiceRadio"]');
+    radios.forEach(function(r) { r.checked = (r.value === 'self'); });
+    onRegChoiceChanged();
+    m.classList.remove('hidden');
+  }
+  function closeRegChoiceModal() {
+    const m = document.getElementById('regChoiceModal');
+    if (m) m.classList.add('hidden');
+  }
+  function onRegChoiceChanged() {
+    const sel = document.querySelector('input[name="regChoiceRadio"]:checked');
+    const mode = sel ? sel.value : 'self';
+    const sa = document.getElementById('regChoiceSelfAction');
+    const aa = document.getElementById('regChoiceAgwaAction');
+    const wa = document.getElementById('regChoiceAgwaWaLink');
+    if (sa) sa.classList.toggle('hidden', mode !== 'self');
+    if (aa) aa.classList.toggle('hidden', mode !== 'agwa');
+    if (wa) {
+      const ref = (typeof capturedAgwaRef !== 'undefined' && capturedAgwaRef) ? capturedAgwaRef : '';
+      const msg = encodeURIComponent(buildAgwaBiodataChecklistText(ref));
+      wa.href = 'https://wa.me/' + AGWA_HELPLINE_WHATSAPP + '?text=' + msg;
+    }
+  }
+  function proceedSelfRegistration() {
+    closeRegChoiceModal();
+    if (typeof showUserTab === 'function') showUserTab('register');
+  }
+  function openAgwaChecklistShare(refId) {
+    const msg = encodeURIComponent(buildAgwaBiodataChecklistText(refId || ''));
+    window.open('https://wa.me/?text=' + msg, '_blank', 'noopener,noreferrer');
+  }
+  function agwaFillFormForFamily(agwaId) {
+    if (typeof setCapturedAgwaRef === 'function') setCapturedAgwaRef(agwaId);
+    if (typeof performHardAgwaWipe === 'function') performHardAgwaWipe(true);
+    if (typeof showUserTab === 'function') showUserTab('register');
+    showToast('➕ Form ready for Agwa: ' + agwaId);
+  }
+  let _activeAdsList = [];
+  let _activeAdIdx = 0;
+  let _activeAdsTimer = null;
+  function todayYmdLocal() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return y + '-' + m + '-' + day;
+  }
+  function setAdExpiryPreset(days) {
+    const sEl = document.getElementById('adStartDate');
+    const eEl = document.getElementById('adExpiryDate');
+    const startStr = (sEl && sEl.value) ? sEl.value : todayYmdLocal();
+    if (sEl && !sEl.value) sEl.value = startStr;
+    const base = new Date(startStr + 'T00:00:00');
+    base.setDate(base.getDate() + Number(days || 30));
+    const y = base.getFullYear();
+    const m = String(base.getMonth() + 1).padStart(2, '0');
+    const day = String(base.getDate()).padStart(2, '0');
+    if (eEl) eEl.value = y + '-' + m + '-' + day;
+  }
+  function resetAdminAdForm() {
+    ['adEditId','adTitle','adTagline','adWhatsapp','adLinkUrl','adImageDataUrl'].forEach(function(id) {
+      const el = document.getElementById(id); if (el) el.value = '';
+    });
+    const f = document.getElementById('adImageFile'); if (f) f.value = '';
+    const pw = document.getElementById('adImagePreviewWrap'); if (pw) pw.classList.add('hidden');
+    const sEl = document.getElementById('adStartDate'); if (sEl) sEl.value = todayYmdLocal();
+    setAdExpiryPreset(30);
+  }
+  function handleAdImageSelected(input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxW = 520;
+        const scale = img.width > maxW ? (maxW / img.width) : 1;
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.62);
+        const hid = document.getElementById('adImageDataUrl');
+        const prev = document.getElementById('adImagePreview');
+        const wrap = document.getElementById('adImagePreviewWrap');
+        if (hid) hid.value = dataUrl;
+        if (prev) prev.src = dataUrl;
+        if (wrap) wrap.classList.remove('hidden');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+  function renderSponsoredAdCard() {
+    const strip = document.getElementById('sponsoredAdsStrip');
+    const card = document.getElementById('sponsoredAdsCard');
+    const pager = document.getElementById('sponsoredAdsPager');
+    if (!strip || !card) return;
+    const admSec = document.getElementById('adminSection');
+    const inAdmin = admSec && !admSec.classList.contains('hidden');
+    if (inAdmin || !_activeAdsList.length) {
+      strip.classList.add('hidden');
+      return;
+    }
+    if (_activeAdIdx >= _activeAdsList.length) _activeAdIdx = 0;
+    const ad = _activeAdsList[_activeAdIdx];
+    strip.classList.remove('hidden');
+    let ctaHtml = '';
+    if (ad.whatsapp) {
+      const wMsg = encodeURIComponent('नमस्ते! मैंने Parivar Rishta पर आपका विज्ञापन (' + ad.title + ') देखा। मुझे अधिक जानकारी चाहिए।');
+      ctaHtml += '<a href="https://wa.me/91' + escapeAttr(ad.whatsapp) + '?text=' + wMsg + '" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-sm" style="width:auto;margin:0;padding:4px 10px;text-decoration:none;">📲 WhatsApp Inquiry</a>';
+    }
+    if (ad.linkUrl) {
+      ctaHtml += '<a href="' + escapeAttr(ad.linkUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;text-decoration:none;">🔗 Visit Link</a>';
+    }
+    card.innerHTML =
+      '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">' +
+      (ad.imageDataUrl ? ('<img src="' + escapeAttr(ad.imageDataUrl) + '" alt="' + escapeAttr(ad.title) + '" style="width:88px;height:56px;object-fit:cover;border-radius:8px;border:1px solid #d97706;" />') : '') +
+      '<div style="flex:1;min-width:160px;">' +
+      '<div style="font-weight:800;color:#7f1d1d;font-size:13px;">' + escapeAttr(ad.title) + ' <span style="font-size:10px;font-weight:700;color:#92400e;background:#fde68a;padding:1px 6px;border-radius:999px;">' + escapeAttr(ad.category || 'Partner') + '</span></div>' +
+      (ad.tagline ? ('<div style="font-size:11.5px;color:#334155;margin-top:2px;">' + escapeAttr(ad.tagline) + '</div>') : '') +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;">' + ctaHtml + '</div>' +
+      '</div></div>';
+    if (pager) {
+      pager.innerHTML = _activeAdsList.length > 1
+        ? '<button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:1px 7px;" onclick="stepSponsoredAd(-1)">‹</button><button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:1px 7px;" onclick="stepSponsoredAd(1)">›</button>'
+        : '';
+    }
+  }
+  function stepSponsoredAd(delta) {
+    if (!_activeAdsList.length) return;
+    _activeAdIdx = (_activeAdIdx + delta + _activeAdsList.length) % _activeAdsList.length;
+    renderSponsoredAdCard();
+  }
+  async function loadPublicSponsoredAds() {
+    const res = await callBackend({ action: 'getActiveAds' });
+    _activeAdsList = (res && res.ok && Array.isArray(res.ads)) ? res.ads : [];
+    _activeAdIdx = 0;
+    renderSponsoredAdCard();
+    clearInterval(_activeAdsTimer);
+    if (_activeAdsList.length > 1) {
+      _activeAdsTimer = setInterval(function() { stepSponsoredAd(1); }, 6000);
+    }
+  }
+  async function loadAdminAdsManager() {
+    const box = document.getElementById('adminAdsListContainer');
+    if (!box) return;
+    const res = await callBackend({ action: 'adminListAds', adminPassword: currentAdminPass });
+    if (!res || !res.ok) { box.innerHTML = '<div class="helper-note" style="color:#b91c1c;">' + escapeAttr((res && res.error) || 'Failed to load ads') + '</div>'; return; }
+    const ads = Array.isArray(res.ads) ? res.ads : [];
+    if (!ads.length) { box.innerHTML = '<p class="helper-note">अभी कोई विज्ञापन नहीं जोड़ा गया है।</p>'; return; }
+    box.innerHTML = ads.map(function(a) {
+      const badge = a.isActive ? '<span style="background:#dcfce7;color:#166534;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:700;">Active</span>' : '<span style="background:#fee2e2;color:#b91c1c;padding:2px 6px;border-radius:999px;font-size:10px;font-weight:700;">Expired</span>';
+      return '<div style="border:1px solid #e2e8f0;border-radius:10px;padding:8px;margin-bottom:8px;background:#fff;">' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;"><strong>' + escapeAttr(a.title) + '</strong>' + badge + '</div>' +
+        '<div style="font-size:11px;color:#475569;margin-top:2px;">' + escapeAttr(a.category) + ' • ' + escapeAttr(a.startDate) + ' → ' + escapeAttr(a.expiryDate) + '</div>' +
+        '<div style="display:flex;gap:6px;margin-top:6px;">' +
+        '<button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;" onclick="renewAdminAd('' + escapeAttr(a.adId) + '',30)">🔄 +30d Renew</button>' +
+        '<button type="button" class="btn btn-danger btn-sm" style="width:auto;margin:0;" onclick="deleteAdminAd('' + escapeAttr(a.adId) + '')">🗑️ Delete</button>' +
+        '</div></div>';
+    }).join('');
+  }
+  async function saveAdminAd() {
+    const payload = {
+      action: 'adminSaveAd',
+      adminPassword: currentAdminPass,
+      adId: gv('adEditId'),
+      title: gv('adTitle'),
+      category: gv('adCategory'),
+      tagline: gv('adTagline'),
+      whatsapp: gv('adWhatsapp'),
+      linkUrl: gv('adLinkUrl'),
+      startDate: gv('adStartDate'),
+      expiryDate: gv('adExpiryDate'),
+      imageDataUrl: gv('adImageDataUrl')
+    };
+    const res = await callBackend(payload);
+    if (!res || !res.ok) { showToast('❌ ' + ((res && res.error) || 'Save failed')); return; }
+    showToast('✅ Ad saved: ' + (res.ad ? res.ad.title : ''));
+    resetAdminAdForm();
+    loadAdminAdsManager();
+    loadPublicSponsoredAds();
+  }
+  async function renewAdminAd(adId, extraDays) {
+    const ok = await showAppConfirm('🔄 Renew Ad', 'Extend ad ' + adId + ' by +' + extraDays + ' days?');
+    if (!ok) return;
+    const list = await callBackend({ action: 'adminListAds', adminPassword: currentAdminPass });
+    const ad = (list && list.ads || []).find(function(x) { return x.adId === adId; });
+    if (!ad) return;
+    const d = new Date();
+    d.setDate(d.getDate() + Number(extraDays || 30));
+    const exp = d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+    const res = await callBackend({ action: 'adminSaveAd', adminPassword: currentAdminPass, adId: ad.adId, title: ad.title, category: ad.category, tagline: ad.tagline, whatsapp: ad.whatsapp, linkUrl: ad.linkUrl, startDate: ad.startDate, expiryDate: exp, imageDataUrl: ad.imageDataUrl });
+    if (res && res.ok) { showToast('✅ Ad renewed till ' + exp); loadAdminAdsManager(); loadPublicSponsoredAds(); }
+  }
+  async function deleteAdminAd(adId) {
+    const ok = await showAppConfirm('🗑️ Delete Ad', 'Delete sponsored ad ' + adId + '?', 'Delete', null, true);
+    if (!ok) return;
+    const res = await callBackend({ action: 'adminDeleteAd', adminPassword: currentAdminPass, adId: adId });
+    if (res && res.ok) { showToast('🗑️ Ad deleted'); loadAdminAdsManager(); loadPublicSponsoredAds(); }
+  }
+  setTimeout(function() { if (typeof loadPublicSponsoredAds === 'function') loadPublicSponsoredAds(); }, 1200);
+
 </script>
 <div id="adminPhotoModal" class="hidden" role="dialog" aria-label="Candidate Photos" style="position:fixed;inset:0;background:rgba(15,23,42,0.8);z-index:10060;display:flex;align-items:center;justify-content:center;padding:12px;"><div style="background:#fff;border-radius:16px;padding:14px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong id="apModalTitle" style="color:#7f1d1d;font-size:14px;">📷 Candidate Photos</strong><button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeAdminPhotoModal()">✕ Close</button></div><div id="apModalBody" style="display:flex;flex-direction:column;gap:10px;text-align:center;"></div></div></div>
 <div id="userEditNeedsInfoModal" class="hidden" role="dialog" aria-label="Edit Profile" style="position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;"><div style="background:#fff;border-radius:16px;padding:14px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="color:#7f1d1d;font-size:14.5px;">✏️ जानकारी सुधारें / Update Profile</strong><button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeUserEditModal()">✕</button></div><div id="ueNoteText" style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:7px 9px;font-size:12px;color:#92400e;margin-bottom:10px;"></div><div class="form-group"><label>नाम / Full Name</label><input type="text" id="ueFullName" /></div><div class="form-group"><label>पिता का नाम / Father Name</label><input type="text" id="ueFatherName" /></div><div class="form-group"><label>ऊंचाई / Height</label><input type="text" id="ueHeight" /></div><div class="form-group"><label>शिक्षा / Education</label><input type="text" id="ueEducation" /></div><div class="form-group"><label>अतिरिक्त योग्यता / Extra Qualifications (separated by |)</label><input type="text" id="ueExtraQuals" placeholder="उदा. B.Ed | ITI | Computer" /></div><div class="form-group"><label>कार्य / Occupation</label><input type="text" id="ueOccupation" /></div><div class="form-group"><label>वार्षिक आय / Annual Income</label><input type="text" id="ueIncome" /></div><div class="form-group"><label>गाँव / Village</label><input type="text" id="ueVillage" /></div><div class="form-group"><label>जिला / District</label><input type="text" id="ueDistrict" /></div><div class="form-group"><label>नया फोटो 1 अपलोड करें (वैकल्पिक) / Replace Photo 1 (Optional)</label><input type="file" id="uePhoto1" accept="image/*" /></div><div class="form-group"><label>नया फोटो 2 अपलोड करें (वैकल्पिक) / Replace Photo 2 (Optional)</label><input type="file" id="uePhoto2" accept="image/*" /></div><button type="button" id="ueSaveBtn" class="btn btn-primary" onclick="submitUserNeedsInfoUpdate()">✅ अपडेट कर पुनः जांच के लिए भेजें / Save &amp; Resubmit</button></div></div>
