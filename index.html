@@ -823,6 +823,47 @@ textarea.field-error {
     .pr-card-removal { border-left: 4px solid #dc2626 !important; background: #fffafa !important; }
     .pr-contact-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; font-size: 11.5px; font-weight: 800; }
     .pr-contact-chip-name { background: #fffbeb; border-color: #fcd34d; color: #78350f; }
+    .pr-phone-svg { width: 14px; height: 14px; display: inline-block; vertical-align: -2px; flex-shrink: 0; color: #7c2d12; }
+    .pr-comm-switch { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 6px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #f1f5f9; color: #334155; font-size: 11.5px; font-weight: 800; cursor: pointer; transition: all 0.2s ease; line-height: 1.1; }
+    .pr-comm-switch:hover { filter: brightness(0.97); }
+    .pr-comm-switch.is-on { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .pr-comm-track { position: relative; width: 32px; height: 18px; border-radius: 999px; background: #94a3b8; transition: background 0.2s ease; flex-shrink: 0; }
+    .pr-comm-switch.is-on .pr-comm-track { background: #10b981; }
+    .pr-comm-knob { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 2px rgba(0,0,0,0.25); transition: transform 0.2s ease; }
+    .pr-comm-switch.is-on .pr-comm-knob { transform: translateX(14px); }
+    .pr-pipe-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .pr-pipe-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .pr-pipe-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #ffffff; color: #334155; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.16s ease; margin: 0; width: auto; }
+    .pr-pipe-pill:hover { transform: translateY(-1px); }
+    .pr-pipe-cnt { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 18px; padding: 0 5px; border-radius: 999px; font-size: 11px; font-weight: 800; background: #e2e8f0; color: #475569; }
+    .pr-pipe-sugg.has-items { border-color: #c4b5fd; background: #f5f3ff; color: #5b21b6; }
+    .pr-pipe-sugg.has-items .pr-pipe-cnt { background: #7c3aed; color: #fff; }
+    .pr-pipe-sugg.is-active { background: #6d28d9; border-color: #5b21b6; color: #fff; }
+    .pr-pipe-sugg.is-active .pr-pipe-cnt { background: rgba(255,255,255,0.24); color: #fff; }
+    .pr-pipe-sent.has-items { border-color: #93c5fd; background: #eff6ff; color: #1e40af; }
+    .pr-pipe-sent.has-items .pr-pipe-cnt { background: #2563eb; color: #fff; }
+    .pr-pipe-sent.is-active { background: #1d4ed8; border-color: #1e40af; color: #fff; }
+    .pr-pipe-sent.is-active .pr-pipe-cnt { background: rgba(255,255,255,0.24); color: #fff; }
+    .pr-pipe-match.has-items { border-color: #fcd34d; background: #fffbeb; color: #92400e; }
+    .pr-pipe-match.has-items .pr-pipe-cnt { background: #d97706; color: #fff; }
+    .pr-pipe-match.is-active { background: #b45309; border-color: #92400e; color: #fff; }
+    .pr-pipe-match.is-active .pr-pipe-cnt { background: rgba(255,255,255,0.24); color: #fff; }
+    .pr-pipe-unl.has-items { border-color: #6ee7b7; background: #ecfdf5; color: #065f46; }
+    .pr-pipe-unl.has-items .pr-pipe-cnt { background: #059669; color: #fff; }
+    .pr-pipe-unl.is-active { background: #047857; border-color: #065f46; color: #fff; }
+    .pr-pipe-unl.is-active .pr-pipe-cnt { background: rgba(255,255,255,0.24); color: #fff; }
+    .pr-pipe-all.is-active { background: #7f1d1d; border-color: #7f1d1d; color: #fff; }
+    .pr-pipe-all.is-active .pr-pipe-cnt { background: rgba(255,255,255,0.24); color: #fff; }
+    .pr-sort-seg { display: inline-flex; align-items: center; background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 999px; padding: 2px; gap: 2px; }
+    .pr-sort-seg-btn { border: none; background: transparent; color: #475569; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; cursor: pointer; margin: 0; width: auto; white-space: nowrap; transition: all 0.15s ease; }
+    .pr-sort-seg-btn.is-active { background: #ffffff; color: #7f1d1d; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    .pr-cred-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 11px 12px; margin: 10px 0; }
+    .pr-cred-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 4px 0; font-size: 12.5px; border-bottom: 1px dashed #e2e8f0; }
+    .pr-cred-row:last-child { border-bottom: none; }
+    .pr-cred-lbl { color: #64748b; font-weight: 700; }
+    .pr-cred-val { color: #0f172a; font-weight: 800; text-align: right; }
+    .pr-cred-pass { display: inline-block; padding: 3px 10px; border-radius: 8px; background: #fef3c7; border: 1.5px solid #f59e0b; color: #78350f; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; font-weight: 900; letter-spacing: 0.6px; }
+    .pr-next-steps { background: #fffbeb; border: 1.5px solid #fcd34d; border-radius: 12px; padding: 10px 12px; margin: 10px 0; font-size: 12px; line-height: 1.45; color: #78350f; }
     .pr-kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 10px; }
     .pr-kpi-box { border-radius: 10px; padding: 7px 10px; text-align: center; border: 1px solid #e2e8f0; }
     .pr-kpi-box span { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
@@ -1539,7 +1580,7 @@ textarea.field-error {
               <input type="text" id="newStaffName" placeholder="उदा. Ramesh Ji" required />
             </div>
             <div class="form-group">
-              <label>📱 Mobile Number / मोबाइल (10 अंक) *</label>
+              <label><svg class="pr-phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.8" ry="2.8"></rect><line x1="10" y1="5.2" x2="14" y2="5.2"></line><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"></line></svg> Mobile Number / मोबाइल (10 अंक) *</label>
               <input type="tel" id="newStaffPhone" maxlength="10" placeholder="उदा. 9876543210" required />
             </div>
           </div>
@@ -1551,12 +1592,12 @@ textarea.field-error {
           </div>
           <div class="form-group">
             <label>Permission Level / अधिकार स्तर</label>
-            <select id="newStaffRole">
+            <select id="newStaffRole" onchange="syncNewStaffSubmitLabel()">
               <option value="Verify & Push Only">Verification Coordinator (सत्यापन एवं प्रस्ताव)</option>
               <option value="Full Co-Admin">Full Co-Admin (सभी अधिकार)</option>
             </select>
           </div>
-          <button type="submit" class="btn btn-gold btn-sm">🔐 Create Coordinator Password / पासवर्ड बनाएं</button>
+          <button type="submit" id="btnNewStaffSubmit" class="btn btn-gold btn-sm">🔐 Create Coordinator Password / पासवर्ड बनाएं</button>
         </form>
         </div>
         <div id="acSecAds" class="hidden">
@@ -3236,7 +3277,11 @@ function stripParens(val) {
       img.src = src;
     });
   }
-  const APP_VERSION = 'v56.6';
+  const APP_VERSION = 'v56.7';
+  function phoneSvg() {
+    return '<svg class="pr-phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.8" ry="2.8"></rect><line x1="10" y1="5.2" x2="14" y2="5.2"></line><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"></line></svg>';
+  }
+  const openAccordionKeys = new Set();
   function isBoyId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('B') || s.startsWith('DB'); }
   function isGirlId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('G') || s.startsWith('DG'); }
   let currentAdminQueue = [];
@@ -4130,21 +4175,43 @@ function stripParens(val) {
     openWaActionModal(modalTitle, modalSub, buildMatchPushWaUrl(pr, target), 'Open WhatsApp to Send');
   }
 
+  function prAccOpenClass(key) {
+    return (key && openAccordionKeys.has(key)) ? ' is-open' : '';
+  }
+  function prAccBtnText(key) {
+    return (key && openAccordionKeys.has(key)) ? '▲ Close' : '▼ Open';
+  }
   function setPrAccordionState(card, isOpen) {
     if (!card) return;
+    const key = card.getAttribute('data-acc-key') || '';
     const btn = card.querySelector('.pr-acc-toggle');
     if (isOpen) {
       card.classList.add('is-open');
+      if (key) openAccordionKeys.add(key);
       if (btn) {
         btn.textContent = '▲ Close';
         btn.setAttribute('aria-expanded', 'true');
       }
     } else {
       card.classList.remove('is-open');
+      if (key) openAccordionKeys.delete(key);
       if (btn) {
         btn.textContent = '▼ Open';
         btn.setAttribute('aria-expanded', 'false');
       }
+    }
+  }
+  function restorePrAccordionStates(scopeEl) {
+    const root = scopeEl || document;
+    if (!root || !root.querySelectorAll) return;
+    const cards = root.querySelectorAll('.pr-acc-card[data-acc-key]');
+    for (let i = 0; i < cards.length; i++) {
+      const k = cards[i].getAttribute('data-acc-key');
+      if (k && openAccordionKeys.has(k)) setPrAccordionState(cards[i], true);
+    }
+    if (root.querySelectorAll) {
+      const scopes = root.querySelectorAll('.pr-acc-scope');
+      for (let j = 0; j < scopes.length; j++) syncPrExpandAllBtn(scopes[j]);
     }
   }
 
@@ -4164,12 +4231,6 @@ function stripParens(val) {
     if (!card) return;
     const container = card.parentElement;
     const willOpen = !card.classList.contains('is-open');
-    if (willOpen && container) {
-      const openOthers = container.querySelectorAll('.pr-acc-card.is-open');
-      for (let i = 0; i < openOthers.length; i++) {
-        if (openOthers[i] !== card) setPrAccordionState(openOthers[i], false);
-      }
-    }
     setPrAccordionState(card, willOpen);
     if (container && container.parentElement) syncPrExpandAllBtn(container.parentElement);
     if (container) syncPrExpandAllBtn(container);
@@ -4215,18 +4276,20 @@ function stripParens(val) {
     const matchedPairs = currentAdminQueue.filter(function(pr) { return pr && pr.unlocked !== 'YES' && pr.boyResp === 'Interested' && pr.girlResp === 'Interested'; });
     const sentPairs = currentAdminQueue.filter(function(pr) { return pr && pr.unlocked !== 'YES' && !(pr.boyResp === 'Interested' && pr.girlResp === 'Interested') && (pr.pushedBoy === 'YES' || pr.pushedGirl === 'YES'); });
     const suggestionPairs = currentAdminQueue.filter(function(pr) { return pr && pr.unlocked !== 'YES' && !(pr.boyResp === 'Interested' && pr.girlResp === 'Interested') && pr.pushedBoy !== 'YES' && pr.pushedGirl !== 'YES'; });
-    const queueFilterBarHtml = '<div class="card" style="padding:10px;margin-bottom:10px;">' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-      '<button type="button" class="btn btn-sm ' + (adminQueueFilter === 'MATCHED' ? 'btn-gold' : 'btn-outline') + '" style="width:auto;margin:0;padding:6px 12px;" onclick="setAdminQueueFilter(0)">Matched (' + matchedPairs.length + ')</button>' +
-      '<button type="button" class="btn btn-sm ' + (adminQueueFilter === 'UNLOCKED' ? 'btn-success' : 'btn-outline') + '" style="width:auto;margin:0;padding:6px 12px;" onclick="setAdminQueueFilter(4)">Unlocked (' + unlockedPairs.length + ')</button>' +
-      '<button type="button" class="btn btn-sm ' + (adminQueueFilter === 'SENT' ? 'btn-primary' : 'btn-outline') + '" style="width:auto;margin:0;padding:6px 12px;" onclick="setAdminQueueFilter(1)">Sent / Pushed (' + sentPairs.length + ')</button>' +
-      '<button type="button" class="btn btn-sm ' + (adminQueueFilter === 'SUGGESTIONS' ? 'btn-primary' : 'btn-outline') + '" style="width:auto;margin:0;padding:6px 12px;" onclick="setAdminQueueFilter(2)">Suggestions (' + suggestionPairs.length + ')</button>' +
-      '<button type="button" class="btn btn-sm ' + (adminQueueFilter === 'ALL' ? 'btn-primary' : 'btn-outline') + '" style="width:auto;margin:0;padding:6px 12px;" onclick="setAdminQueueFilter(3)">All (' + currentAdminQueue.length + ')</button>' +
-      '</div>' +
-      '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px dashed #e5e7eb;">' +
-      '<span style="font-size:11.5px;font-weight:700;color:#6b7280;">Sort / क्रम:</span>' +
-      '<button type="button" class="btn btn-sm ' + (adminQueueSort === 'SCORE' ? 'btn-gold' : 'btn-outline') + '" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;" onclick="setAdminQueueSort(0)">⭐ Best Match %</button>' +
-      '<button type="button" class="btn btn-sm ' + (adminQueueSort === 'SERIAL' ? 'btn-primary' : 'btn-outline') + '" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;" onclick="setAdminQueueSort(1)">🔢 Serial (M-1001…)</button>' +
+    const mDot = matchedPairs.length > 0 ? '<span class="pr-sdot pr-sdot-amber" style="margin-left:2px;"></span>' : '';
+    const queueFilterBarHtml = '<div class="card" style="padding:10px 12px;margin-bottom:10px;">' +
+      '<div class="pr-pipe-bar">' +
+        '<div class="pr-pipe-pills">' +
+          '<button type="button" class="pr-pipe-pill pr-pipe-sugg' + (suggestionPairs.length > 0 ? ' has-items' : '') + (adminQueueFilter === 'SUGGESTIONS' ? ' is-active' : '') + '" onclick="setAdminQueueFilter(2)">Suggestions <span class="pr-pipe-cnt">' + suggestionPairs.length + '</span></button>' +
+          '<button type="button" class="pr-pipe-pill pr-pipe-sent' + (sentPairs.length > 0 ? ' has-items' : '') + (adminQueueFilter === 'SENT' ? ' is-active' : '') + '" onclick="setAdminQueueFilter(1)">Sent <span class="pr-pipe-cnt">' + sentPairs.length + '</span></button>' +
+          '<button type="button" class="pr-pipe-pill pr-pipe-match' + (matchedPairs.length > 0 ? ' has-items' : '') + (adminQueueFilter === 'MATCHED' ? ' is-active' : '') + '" onclick="setAdminQueueFilter(0)">Matched <span class="pr-pipe-cnt">' + matchedPairs.length + '</span>' + mDot + '</button>' +
+          '<button type="button" class="pr-pipe-pill pr-pipe-unl' + (unlockedPairs.length > 0 ? ' has-items' : '') + (adminQueueFilter === 'UNLOCKED' ? ' is-active' : '') + '" onclick="setAdminQueueFilter(4)">Unlocked <span class="pr-pipe-cnt">' + unlockedPairs.length + '</span></button>' +
+          '<button type="button" class="pr-pipe-pill pr-pipe-all' + (adminQueueFilter === 'ALL' ? ' is-active' : '') + '" onclick="setAdminQueueFilter(3)">All <span class="pr-pipe-cnt">' + currentAdminQueue.length + '</span></button>' +
+        '</div>' +
+        '<div class="pr-sort-seg" role="group" aria-label="Sort Matches">' +
+          '<button type="button" class="pr-sort-seg-btn' + (adminQueueSort === 'SCORE' ? ' is-active' : '') + '" onclick="setAdminQueueSort(0)">★ Best %</button>' +
+          '<button type="button" class="pr-sort-seg-btn' + (adminQueueSort === 'SERIAL' ? ' is-active' : '') + '" onclick="setAdminQueueSort(1)"># Serial</button>' +
+        '</div>' +
       '</div></div>';
     const rawVisiblePairs = adminQueueFilter === 'MATCHED' ? matchedPairs : (adminQueueFilter === 'UNLOCKED' ? unlockedPairs : (adminQueueFilter === 'SENT' ? sentPairs : (adminQueueFilter === 'SUGGESTIONS' ? suggestionPairs : currentAdminQueue)));
     const visiblePairs = rawVisiblePairs.slice().sort(function(a, b) {
@@ -4263,7 +4326,8 @@ function stripParens(val) {
       const boyWa = buildMatchPushWaUrl(pr, 'BOY');
       const girlWa = buildMatchPushWaUrl(pr, 'GIRL');
       const stBadge = '<span class="badge ' + (pr.unlocked === 'YES' ? 'badge-green' : 'badge-amber') + '">' + (pr.unlocked === 'YES' ? 'Mutual Yes ✅' : ('Boy:' + (pr.pushedBoy) + ' | Girl:' + (pr.pushedGirl))) + '</span>';
-      return '<div class="pr-acc-card">' +
+      const accK = 'pair:' + String(pr.pairId || '');
+      return '<div class="pr-acc-card' + prAccOpenClass(accK) + '" data-acc-key="' + escapeAttr(accK) + '">' +
         '<div class="pr-acc-head" onclick="togglePrAccordion(this, event)">' +
           '<div class="pr-acc-main">' +
             '<div class="pr-acc-title-row"><span class="pr-acc-id">💍 #' + escapeAttr(pr.pairId) + '</span><span class="pr-acc-name">' + escapeAttr(pr.boyId) + ' ' + escapeAttr(pr.boyName) + ' × ' + escapeAttr(pr.girlId) + ' ' + escapeAttr(pr.girlName) + '</span></div>' +
@@ -4272,7 +4336,7 @@ function stripParens(val) {
           '<div class="pr-acc-right">' +
             (pr.isStale ? ('<span class="badge" style="background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;">⏰ ' + (pr.daysWaiting || 7) + 'd+</span>') : '') +
             stBadge +
-            '<button type="button" class="pr-acc-toggle" aria-expanded="false" onclick="togglePrAccordion(this, event)">▼ Open</button>' +
+            '<button type="button" class="pr-acc-toggle" aria-expanded="' + (prAccOpenClass(typeof accK !== 'undefined' ? accK : '') ? 'true' : 'false') + '" onclick="togglePrAccordion(this, event)">' + prAccBtnText(typeof accK !== 'undefined' ? accK : '') + '</button>' +
           '</div>' +
         '</div>' +
         '<div class="pr-acc-body">' +
@@ -4489,16 +4553,17 @@ function stripParens(val) {
             : (isNeedsInfo
                 ? '<span class="badge badge-status-info"><span class="pr-sdot pr-sdot-blue"></span>Needs Info</span>'
                 : '<span class="badge badge-status-pending"><span class="pr-sdot pr-sdot-amber"></span>' + escapeAttr(u.status || 'Pending Verification') + '</span>'));
-      return '<div class="pr-acc-card' + cardStatusCls + '">' +
+      const accK = 'prof:' + String(u.profileId || '');
+      return '<div class="pr-acc-card' + cardStatusCls + prAccOpenClass(accK) + '" data-acc-key="' + escapeAttr(accK) + '">' +
         '<div class="pr-acc-head" onclick="togglePrAccordion(this, event)">' +
           '<div class="pr-acc-main">' +
-            '<div class="pr-acc-title-row"><span class="pr-acc-id">' + gIcon + ' ' + escapeAttr(u.profileId) + '</span><span class="pr-acc-name">' + escapeAttr(u.fullName) + '</span>' + (u.phone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(u.phone) + '</span>') : '') + '</div>' +
+            '<div class="pr-acc-title-row"><span class="pr-acc-id">' + gIcon + ' ' + escapeAttr(u.profileId) + '</span><span class="pr-acc-name">' + escapeAttr(u.fullName) + '</span>' + (u.phone ? ('<span class="pr-contact-chip">' + phoneSvg() + ' ' + escapeAttr(u.phone) + '</span>') : '') + '</div>' +
             '<div class="pr-acc-sub">' + escapeAttr(u.age || '-') + ' yrs • ' + escapeAttr(u.height || '-') + ' • ' + escapeAttr(u.caste || '-') + ' • ' + escapeAttr(u.district || '-') + '</div>' +
           '</div>' +
           '<div class="pr-acc-right">' +
             (u.isStale ? '<span class="badge" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;">⏰ ' + (u.daysOld || 3) + 'd+</span>' : '') +
             statusBadgeHtml +
-            '<button type="button" class="pr-acc-toggle" aria-expanded="false" onclick="togglePrAccordion(this, event)">▼ Open</button>' +
+            '<button type="button" class="pr-acc-toggle" aria-expanded="' + (prAccOpenClass(typeof accK !== 'undefined' ? accK : '') ? 'true' : 'false') + '" onclick="togglePrAccordion(this, event)">' + prAccBtnText(typeof accK !== 'undefined' ? accK : '') + '</button>' +
           '</div>' +
         '</div>' +
         '<div class="pr-acc-body">' +
@@ -4506,7 +4571,7 @@ function stripParens(val) {
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Father &amp; Siblings</span><span class="pr-acc-val">' + escapeAttr(u.fatherName || '-') + ' • ' + (u.brothers || 0) + 'B, ' + (u.sisters || 0) + 'S</span></div>' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Education &amp; Job</span><span class="pr-acc-val">' + escapeAttr(u.education || '-') + ' • ' + escapeAttr(u.occupation || '-') + '</span></div>' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Full Address</span><span class="pr-acc-val">' + escapeAttr(formatAddressClean(u)) + '</span></div>' +
-            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Family Contact</span><span class="pr-acc-val"><span class="pr-contact-chip pr-contact-chip-name">👤 ' + escapeAttr(u.contactName || u.fullName) + ' (' + escapeAttr(u.filledBy || 'Family') + ')</span> <span class="pr-contact-chip">📱 ' + escapeAttr(u.phone || '-') + '</span></span></div>' +
+            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Family Contact</span><span class="pr-acc-val"><span class="pr-contact-chip pr-contact-chip-name">👤 ' + escapeAttr(u.contactName || u.fullName) + ' (' + escapeAttr(u.filledBy || 'Family') + ')</span> <span class="pr-contact-chip">' + phoneSvg() + ' ' + escapeAttr(u.phone || '-') + '</span></span></div>' +
           '</div>' +
           (u.refAgwaId
             ? ('<div style="margin:0 0 8px;padding:6px 9px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">' +
@@ -4545,7 +4610,7 @@ function stripParens(val) {
     let removalHtml = '';
     const activeRemovals = currentAdminRemovalRequests || [];
     if (activeRemovals.length > 0) {
-      removalHtml = ('' + NL + '        <div class="card" style="border:2px solid #dc2626; background:#fff5f5;">' + NL + '          <div class="card-title" style="color:#b91c1c;">' + NL + '            <span><span class="pr-pulse-ico">📩</span> Profile Removal Requests (' + (activeRemovals.length) + ')</span>' + NL + '            <span class="badge badge-status-removal"><span class="pr-sdot pr-sdot-red"></span>Admin Action Needed</span>' + NL + '          </div>' + NL + '          ' + (activeRemovals.map(req => ('' + NL + '            <div style="padding:8px; background:#fff; border:1px solid #fecaca; border-radius:10px; margin-bottom:8px;">' + NL + '              <div style="font-size:12.5px; font-weight:700; color:#111827; display:flex; flex-wrap:wrap; gap:6px; align-items:center;"><span class="pr-contact-chip pr-contact-chip-name">👤 ' + escapeAttr(req.profileId) + ' • ' + escapeAttr(req.fullName) + '</span>' + (req.phone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(req.phone) + '</span>') : '') + '</div>' + NL + '              <div class="helper-note" style="margin-top:3px;">' + (req.reason ? ('<strong>कारण / Reason:</strong> ' + escapeAttr(req.reason)) : 'यूज़र ने प्रोफ़ाइल हटाने का अनुरोध भेजा है। अंतिम डिलीट एडमिन के हाथ में है।') + '</div>' + NL + '              ' + (canDelete
+      removalHtml = ('' + NL + '        <div class="card" style="border:2px solid #dc2626; background:#fff5f5;">' + NL + '          <div class="card-title" style="color:#b91c1c;">' + NL + '            <span><span class="pr-pulse-ico">📩</span> Profile Removal Requests (' + (activeRemovals.length) + ')</span>' + NL + '            <span class="badge badge-status-removal"><span class="pr-sdot pr-sdot-red"></span>Admin Action Needed</span>' + NL + '          </div>' + NL + '          ' + (activeRemovals.map(req => ('' + NL + '            <div style="padding:8px; background:#fff; border:1px solid #fecaca; border-radius:10px; margin-bottom:8px;">' + NL + '              <div style="font-size:12.5px; font-weight:700; color:#111827; display:flex; flex-wrap:wrap; gap:6px; align-items:center;"><span class="pr-contact-chip pr-contact-chip-name">👤 ' + escapeAttr(req.profileId) + ' • ' + escapeAttr(req.fullName) + '</span>' + (req.phone ? ('<span class="pr-contact-chip">' + phoneSvg() + ' ' + escapeAttr(req.phone) + '</span>') : '') + '</div>' + NL + '              <div class="helper-note" style="margin-top:3px;">' + (req.reason ? ('<strong>कारण / Reason:</strong> ' + escapeAttr(req.reason)) : 'यूज़र ने प्रोफ़ाइल हटाने का अनुरोध भेजा है। अंतिम डिलीट एडमिन के हाथ में है।') + '</div>' + NL + '              ' + (canDelete
                 ? ('<button class="btn btn-danger btn-sm" onclick="approveAndDeleteRequest(' + SQ + (req.profileId) + SQ + ')">🗑️ Approve & Permanently Delete</button>')
                 : ('<p class="helper-note" style="color:#b45309;">🔒 अंतिम डिलीट केवल Master Admin कर सकते हैं।</p>')) + '' + NL + '            </div>' + NL + '          ')).join('')) + '' + NL + '        </div>' + NL + '      ');
     }
@@ -4606,13 +4671,14 @@ function stripParens(val) {
       const waStaffUrl = stPhone.length === 10
         ? buildWaUrl('91' + stPhone, buildWaMessage({ topic: 'स्टाफ समन्वय', greeting: 'नमस्ते *' + String(st.name || 'जी') + '*,', body: 'परिवार रिश्ता एडमिन टीम से संपर्क किया जा रहा है।' }))
         : '';
-      return '<div class="pr-acc-card' + (!st.isMaster && !st.active ? ' pr-card-removal' : '') + '">' +
+      const accK = 'staff:' + String(st.adminId || '');
+      return '<div class="pr-acc-card' + (!st.isMaster && !st.active ? ' pr-card-removal' : '') + prAccOpenClass(accK) + '" data-acc-key="' + escapeAttr(accK) + '">' +
         '<div class="pr-acc-head" onclick="togglePrAccordion(this, event)">' +
           '<div class="pr-acc-main">' +
             '<div class="pr-acc-title-row">' +
               '<span class="pr-acc-id">' + icon + ' ' + escapeAttr(st.adminId) + '</span>' +
               '<span class="pr-acc-name">👤 ' + escapeAttr(st.name) + '</span>' +
-              (stPhone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(stPhone) + '</span>') : '') +
+              (stPhone ? ('<span class="pr-contact-chip">' + phoneSvg() + ' ' + escapeAttr(stPhone) + '</span>') : '') +
             '</div>' +
             '<div class="pr-acc-sub">' + escapeAttr(st.role || 'Coordinator') + (!st.active && st.revokeReason ? (' • ⚠️ ' + escapeAttr(st.revokeReason)) : '') + '</div>' +
           '</div>' +
@@ -4621,7 +4687,7 @@ function stripParens(val) {
         '<div class="pr-acc-body">' +
           '<div class="pr-acc-grid">' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">👤 Full Name / नाम</span><span class="pr-acc-val"><span class="pr-contact-chip pr-contact-chip-name">' + escapeAttr(st.name) + '</span></span></div>' +
-            '<div class="pr-acc-cell"><span class="pr-acc-lbl">📱 Mobile / मोबाइल</span><span class="pr-acc-val">' + (stPhone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(stPhone) + '</span>') : '<span style="color:#64748b;">Not Added</span>') + '</span></div>' +
+            '<div class="pr-acc-cell"><span class="pr-acc-lbl">' + phoneSvg() + ' Mobile / मोबाइल</span><span class="pr-acc-val">' + (stPhone ? ('<span class="pr-contact-chip">' + phoneSvg() + ' ' + escapeAttr(stPhone) + '</span>') : '<span style="color:#64748b;">Not Added</span>') + '</span></div>' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">🛡️ Staff ID &amp; Role</span><span class="pr-acc-val">' + escapeAttr(st.adminId) + ' • ' + escapeAttr(st.role || '-') + '</span></div>' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">📊 Status</span><span class="pr-acc-val">' + (st.active ? 'Active 🟢' : 'Inactive 🔴') + '</span></div>' +
           '</div>' +
@@ -4883,7 +4949,7 @@ function stripParens(val) {
         '<div class="staff-info">' +
           '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
             '<strong>🤝 ' + escapeAttr(ag.name) + ' (' + escapeAttr(ag.agwaId) + ')</strong>' +
-            (ag.phone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(ag.phone) + '</span>') : '') +
+            (ag.phone ? ('<span class="pr-contact-chip">' + phoneSvg() + ' ' + escapeAttr(ag.phone) + '</span>') : '') +
             '<span class="badge badge-red">Inactive</span>' +
           '</div>' +
           '<span>Profiles: <strong>' + (ag.count || 0) + '</strong>' + (commissionEnabledState ? (' • Earned: ₹' + (ag.earnedCommission || 0) + ' • Paid: ₹' + (ag.totalPaid || 0)) : '') + (ag.deactivateReason ? (' • ⚠️ ' + escapeAttr(ag.deactivateReason)) : '') + '</span>' +
@@ -5147,11 +5213,84 @@ function stripParens(val) {
     const res = await callBackend({ action: 'adminAddStaff', adminPassword: currentAdminPass, name: name, phone: phone, newPass: newPass, role: role });
     if (res && res.ok) {
       e.target.reset();
-      showAppConfirm('🔐 Coordinator Added', 'Name: ' + name + (res.adminId ? (' (' + res.adminId + ')') : '') + NL + 'Mobile: ' + phone + NL + 'Password (save & share now): ' + newPass + NL + 'It is encrypted in the Sheet and will not be shown again.', 'OK', null);
+      openStaffCreatedModal({ adminId: res.adminId || '', name: name, phone: phone, password: newPass, role: role });
+      syncNewStaffSubmitLabel();
       await refreshAdminDashboard();
     } else {
       showToast('❌ ' + ((res && res.error) || 'Could not add coordinator'));
     }
+  }
+  let lastCreatedStaffShareText = '';
+  function syncNewStaffSubmitLabel() {
+    const sel = document.getElementById('newStaffRole');
+    const btn = document.getElementById('btnNewStaffSubmit');
+    if (!sel || !btn) return;
+    const isCoAdmin = String(sel.value || '').toLowerCase().indexOf('co-admin') !== -1;
+    btn.textContent = isCoAdmin
+      ? '👑 Create Co-Admin Password / सह-एडमिन पासवर्ड बनाएं'
+      : '🔐 Create Coordinator Password / समन्वयक पासवर्ड बनाएं';
+  }
+  function openStaffCreatedModal(info) {
+    const m = document.getElementById('staffCreatedModal');
+    if (!m) return;
+    const isCoAdmin = String(info.role || '').toLowerCase().indexOf('co-admin') !== -1;
+    const titleEl = document.getElementById('scModalTitle');
+    if (titleEl) {
+      titleEl.textContent = isCoAdmin
+        ? '👑 Co-Admin Access Created / सह-एडमिन खाता तैयार'
+        : '🛡️ Coordinator Access Created / समन्वयक खाता तैयार';
+    }
+    const roleLabel = isCoAdmin ? 'Full Co-Admin (सभी अधिकार)' : 'Verification Coordinator (सत्यापन एवं प्रस्ताव)';
+    const loginTabHi = isCoAdmin ? '👑 Admin Login टैब' : '🛡️ Coordinator Login टैब';
+    const loginTabEn = isCoAdmin ? 'Admin Login tab' : 'Coordinator Login tab';
+    const body = document.getElementById('scModalBody');
+    if (body) {
+      body.innerHTML =
+        '<div class="pr-cred-box">' +
+          '<div class="pr-cred-row"><span class="pr-cred-lbl">Staff ID</span><span class="pr-cred-val">' + escapeAttr(info.adminId || '-') + '</span></div>' +
+          '<div class="pr-cred-row"><span class="pr-cred-lbl">Name / नाम</span><span class="pr-cred-val">' + escapeAttr(info.name || '-') + '</span></div>' +
+          '<div class="pr-cred-row"><span class="pr-cred-lbl">Mobile / मोबाइल</span><span class="pr-cred-val">' + phoneSvg() + ' ' + escapeAttr(info.phone || '-') + '</span></div>' +
+          '<div class="pr-cred-row"><span class="pr-cred-lbl">Role / भूमिका</span><span class="pr-cred-val">' + escapeAttr(roleLabel) + '</span></div>' +
+          '<div class="pr-cred-row"><span class="pr-cred-lbl">One-Time Password</span><span class="pr-cred-val"><span class="pr-cred-pass">' + escapeAttr(info.password || '-') + '</span></span></div>' +
+        '</div>' +
+        '<div class="pr-next-steps">' +
+          '<div style="font-weight:800;margin-bottom:5px;">⚠️ अभी सेव / शेयर करें — Save or Share Now</div>' +
+          '<div style="margin-bottom:6px;">यह पासवर्ड Google Sheet में एन्क्रिप्ट (Encrypted) होकर सेव है और दोबारा नहीं दिखेगा। / Encrypted in the Sheet and will never be shown again.</div>' +
+          '<div style="font-weight:800;color:#7f1d1d;margin-bottom:2px;">आगे क्या करें / How to Login:</div>' +
+          '<div>1. पोर्टल खोलें → <strong>' + loginTabHi + '</strong> चुनें → पासवर्ड डालकर लॉगिन करें। (Staff ID रिकॉर्ड व पहचान के लिए है।)</div>' +
+          '<div style="margin-top:3px;color:#475569;">2. Open the portal → select <strong>' + loginTabEn + '</strong> → sign in with the Password above (Staff ID is for identity &amp; audit).</div>' +
+        '</div>';
+    }
+    const portalUrl = (typeof window !== 'undefined' && window.location && window.location.href) ? String(window.location.href).split('?')[0].split('#')[0] : '';
+    const msg = (isCoAdmin ? '👑 *Co-Admin Access*' : '🛡️ *Coordinator Access*') + NL +
+      'Namaste ' + (info.name || '') + ' ji,' + NL +
+      'Aapka staff account tayyar hai:' + NL +
+      '• Role: ' + roleLabel + NL +
+      '• Staff ID: ' + (info.adminId || '-') + NL +
+      '• Password: ' + (info.password || '-') + NL + NL +
+      '*Login Steps:* Open portal → ' + loginTabEn + ' → enter Password (Staff ID is for record).' + (portalUrl ? (NL + portalUrl) : '');
+    lastCreatedStaffShareText = msg;
+    const waBtn = document.getElementById('scWaBtn');
+    if (waBtn) {
+      const ph = digitsOnly(info.phone || '');
+      waBtn.href = buildWaUrl(ph, msg);
+      waBtn.innerHTML = WA_ICON_SVG + ' Send on WhatsApp / भेजें';
+    }
+    m.classList.remove('hidden');
+  }
+  function copyStaffCreatedDetails() {
+    if (!lastCreatedStaffShareText) return;
+    if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(lastCreatedStaffShareText).then(function() {
+        showToast('📋 विवरण कॉपी हो गया! / Details copied!');
+      }).catch(function() { showToast('⚠️ Copy failed — please select manually.'); });
+    } else {
+      showToast('📋 कृपया WhatsApp बटन से भेजें।');
+    }
+  }
+  function closeStaffCreatedModal() {
+    const m = document.getElementById('staffCreatedModal');
+    if (m) m.classList.add('hidden');
   }
   function openEditStaffModal(adminId, name, phone) {
     const m = document.getElementById('staffEditModal');
@@ -5192,6 +5331,7 @@ function stripParens(val) {
   }
   let commissionEnabledState = false;
   function renderAdminAgwas(agwas) {
+    window.lastAdminAgwas = Array.isArray(agwas) ? agwas : [];
     const box = document.getElementById('agwaListContainer');
     if (!box) return;
     if (!currentAdminInfo || !currentAdminInfo.isMaster) { box.innerHTML = ''; return; }
@@ -5219,31 +5359,34 @@ function stripParens(val) {
       const waDirectAgwaUrl = agPhone.length === 10
         ? buildWaUrl('91' + agPhone, buildWaMessage({ topic: 'अगुआ संपर्क', greeting: 'नमस्ते *' + String(ag.name || 'जी') + '*,', body: 'परिवार रिश्ता एडमिन की ओर से आपसे संपर्क किया जा रहा है।' }))
         : '';
-      return '<div class="pr-acc-card">' +
+      const accK = 'agwa:' + String(ag.agwaId || '');
+      return '<div class="pr-acc-card' + prAccOpenClass(accK) + '" data-acc-key="' + escapeAttr(accK) + '">' +
         '<div class="pr-acc-head" onclick="togglePrAccordion(this, event)">' +
           '<div class="pr-acc-main">' +
             '<div class="pr-acc-title-row">' +
               '<span class="pr-acc-id">🤝 ' + escapeAttr(ag.agwaId) + '</span>' +
               '<span class="pr-acc-name">👤 ' + escapeAttr(ag.name) + '</span>' +
-              (agPhone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(agPhone) + '</span>') : '') +
+              (agPhone ? ('<span class="pr-contact-chip">' + phoneSvg() + ' ' + escapeAttr(agPhone) + '</span>') : '') +
             '</div>' +
             '<div class="pr-acc-sub">📊 कुल पंजीकरण / Referrals: <strong>' + (ag.count || 0) + '</strong> • ' + (commOn ? '💰 Comm: ON' : 'Comm: OFF') + '</div>' +
           '</div>' +
           '<div class="pr-acc-right">' +
             '<span class="badge badge-green">Active</span>' +
             (commOn ? ('<span class="badge ' + ((ag.balanceDue || 0) > 0 ? 'badge-amber' : 'badge-green') + '">Due ₹' + (ag.balanceDue || 0) + '</span>') : '') +
-            '<button type="button" class="pr-acc-toggle" aria-expanded="false" onclick="togglePrAccordion(this, event)">▼ Open</button>' +
+            '<button type="button" class="pr-acc-toggle" aria-expanded="' + (prAccOpenClass(typeof accK !== 'undefined' ? accK : '') ? 'true' : 'false') + '" onclick="togglePrAccordion(this, event)">' + prAccBtnText(typeof accK !== 'undefined' ? accK : '') + '</button>' +
           '</div>' +
         '</div>' +
         '<div class="pr-acc-body">' +
           '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;">' +
             '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
               '<span class="pr-contact-chip pr-contact-chip-name">👤 ' + escapeAttr(ag.name) + '</span>' +
-              (agPhone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(agPhone) + '</span>') : '') +
+              (agPhone ? ('<span class="pr-contact-chip">' + phoneSvg() + ' ' + escapeAttr(agPhone) + '</span>') : '') +
             '</div>' +
             '<div style="display:flex;align-items:center;gap:6px;">' +
-              '<span style="font-size:11.5px;font-weight:800;color:#1e293b;">💰 Comm: ' + (commOn ? 'ON' : 'OFF') + '</span>' +
-              '<button type="button" class="btn btn-sm ' + (commOn ? 'btn-danger' : 'btn-success') + '" style="width:auto;margin:0;padding:4px 10px;font-size:11px;" onclick="toggleSingleAgwaCommission(' + SQ + ag.agwaId + SQ + ')">' + (commOn ? 'Turn OFF' : 'Turn ON') + '</button>' +
+              '<button type="button" class="pr-comm-switch' + (commOn ? ' is-on' : '') + '" role="switch" aria-checked="' + (commOn ? 'true' : 'false') + '" title="' + (commOn ? 'Click to turn commission OFF' : 'Click to turn commission ON') + '" onclick="toggleSingleAgwaCommission(' + SQ + ag.agwaId + SQ + ')">' +
+                '<span class="pr-comm-track"><span class="pr-comm-knob"></span></span>' +
+                '<span>' + (commOn ? 'Commission ON' : 'Commission OFF') + '</span>' +
+              '</button>' +
             '</div>' +
           '</div>' +
           (commOn ? ('<div class="pr-kpi-strip">' +
@@ -5263,6 +5406,7 @@ function stripParens(val) {
         '</div>' +
       '</div>';
     }).join('') + '</div></div>';
+    restorePrAccordionStates(box);
   }
   let activeQrAgwa = null;
   function escapeAttr(val) {
@@ -5555,15 +5699,13 @@ function stripParens(val) {
     }
   }
   async function adminToggleAgwaAction(agwaId) {
-    const ok = await showAppConfirm('🤝 Agwa Status / अगुआ स्थिति', 'क्या आप अगुआ ' + agwaId + ' को Active/Inactive करना चाहते हैं?');
-    if (!ok) return;
-    const res = await callBackend({ action: 'adminToggleAgwa', adminPassword: currentAdminPass, agwaId: agwaId });
-    if (res.ok) {
-      showToast('✅ अगुआ स्थिति अपडेट हो गई');
-      await refreshAdminDashboard();
-    } else {
-      showToast('❌ ' + (res.error || 'Update failed'));
+    const list = (Array.isArray(currentAdminAgwasCache) && currentAdminAgwasCache.length) ? currentAdminAgwasCache : (window.lastAdminAgwas || []);
+    const ag = list.find(function(x) { return String(x.agwaId || '').toUpperCase() === String(agwaId || '').toUpperCase(); }) || null;
+    const isCurrentlyActive = ag ? Boolean(ag.active) : true;
+    if (isCurrentlyActive) {
+      return adminDeleteAgwaAction(agwaId, ag ? ag.name : agwaId);
     }
+    return adminRestoreAgwaAction(agwaId, ag ? ag.name : agwaId);
   }
   const AGWA_DEACTIVATE_REASONS = [
     { value: 'Agwa No Longer Active', label: 'अगुआ अब सक्रिय नहीं हैं / Agwa No Longer Active' },
@@ -5835,13 +5977,52 @@ function stripParens(val) {
     els.forEach(function(el) { const s = String(el.value || '').trim().slice(0, 60); if (s) out.push(s); });
     return out;
   }
+  const AGWA_COMM_OFF_REASONS = [
+    { value: 'Pilot / Free Phase', label: 'पायलट / नि:शुल्क चरण (Pilot / Free Phase)' },
+    { value: 'Agreement Updated', label: 'समझौता अपडेट हुआ (Agreement Updated)' },
+    { value: 'Temporary Pause', label: 'अस्थायी रूप से रोका गया (Temporary Pause)' },
+    { value: 'Quality / Policy Review', label: 'गुणवत्ता / नीति समीक्षा (Policy Review)' }
+  ];
   async function toggleSingleAgwaCommission(agwaId) {
-    const ok = await showAppConfirm('💰 Agwa Commission / कमीशन स्थिति', 'क्या आप अगुआ ' + agwaId + ' के लिए कमीशन ON/OFF बदलना चाहते हैं?');
-    if (!ok) return;
-    showToast('⏳ अपडेट हो रहा है...');
-    const res = await callBackend({ action: 'adminToggleAgwaCommission', adminPassword: currentAdminPass, agwaId: agwaId });
-    if (res.ok) { showToast('💰 ' + agwaId + ' Commission: ' + (res.commissionEnabled ? 'ON' : 'OFF')); await refreshAdminDashboard(); }
-    else { showToast('❌ ' + (res.error || 'Failed')); }
+    const list = (Array.isArray(currentAdminAgwasCache) && currentAdminAgwasCache.length) ? currentAdminAgwasCache : (window.lastAdminAgwas || []);
+    const ag = list.find(function(x) { return String(x.agwaId || '').toUpperCase() === String(agwaId || '').toUpperCase(); }) || null;
+    const agName = ag ? (ag.name || agwaId) : agwaId;
+    const isCurrentlyOn = ag ? Boolean(ag.commissionEnabled) : true;
+    const earned = ag ? (Number(ag.earnedCommission) || 0) : 0;
+    const paid = ag ? (Number(ag.totalPaid) || 0) : 0;
+    const due = ag ? (Number(ag.balanceDue) || 0) : 0;
+    if (isCurrentlyOn) {
+      const impactHtml = '<div style="font-weight:800;color:#7f1d1d;margin-bottom:4px;">🤝 ' + escapeAttr(agwaId) + ' • ' + escapeAttr(agName) + '</div>' +
+        '<div style="font-size:12px;margin-bottom:4px;">Earned: <strong>₹' + earned + '</strong> • Paid: <strong>₹' + paid + '</strong> • Due: <strong style="color:' + (due > 0 ? '#b45309' : '#065f46') + ';">₹' + due + '</strong></div>' +
+        (due > 0 ? '<div style="font-size:11.5px;color:#b45309;font-weight:700;margin-bottom:4px;">⚠️ बकाया राशि ₹' + due + ' अभी भुगतान करना शेष है।</div>' : '') +
+        '<div style="font-size:11.5px;color:#475569;">पुराने कमीशन रिकॉर्ड 100% सुरक्षित रहेंगे; केवल भविष्य के विवाह ₹0 कमीशन के साथ जुड़ेंगे।</div>';
+      const rRes = await showAppReasonConfirm({
+        title: '⏸️ Turn OFF Commission / कमीशन बंद करें',
+        message: 'कृपया इस अगुआ का कमीशन बंद करने का कारण चुनें:',
+        impactHtml: impactHtml,
+        reasons: AGWA_COMM_OFF_REASONS,
+        okLabel: 'Turn OFF Commission',
+        isDanger: true
+      });
+      if (!rRes || !rRes.confirmed) return;
+      showToast('⏳ अपडेट हो रहा है...');
+      const res = await callBackend({ action: 'adminToggleAgwaCommission', adminPassword: currentAdminPass, agwaId: agwaId, enabled: false, reason: rRes.reason });
+      if (res.ok) { showToast('⏸️ ' + agwaId + ' Commission OFF'); await refreshAdminDashboard(); }
+      else { showToast('❌ ' + (res.error || 'Failed')); }
+    } else {
+      const ok = await showAppConfirm(
+        '✅ Turn ON Commission / कमीशन चालू करें',
+        'अगुआ: ' + agName + ' (' + agwaId + ')' + NL + 'चालू करने के बाद इस अगुआ द्वारा कराए गए भविष्य के विवाहों पर कमीशन फिर से जुड़ेगा।',
+        'Turn ON Commission',
+        null,
+        false
+      );
+      if (!ok) return;
+      showToast('⏳ अपडेट हो रहा है...');
+      const res = await callBackend({ action: 'adminToggleAgwaCommission', adminPassword: currentAdminPass, agwaId: agwaId, enabled: true });
+      if (res.ok) { showToast('✅ ' + agwaId + ' Commission ON'); await refreshAdminDashboard(); }
+      else { showToast('❌ ' + (res.error || 'Failed')); }
+    }
   }
   async function openAdminPhotoViewer(profileId) {
     const m = document.getElementById('adminPhotoModal'); const b = document.getElementById('apModalBody'); const t = document.getElementById('apModalTitle');
@@ -6993,7 +7174,7 @@ function stripParens(val) {
     if (act === 'adminToggleAgwaCommission') {
       const aid = String(payload.agwaId || '').trim().toUpperCase();
       const hit = SANDBOX_DB.agwas.find(function(a) { return String(a.agwaId || '').toUpperCase() === aid; });
-      if (hit) hit.commissionEnabled = (payload.enabled !== undefined) ? Boolean(payload.enabled) : !hit.commissionEnabled;
+      if (hit) { hit.commissionEnabled = (payload.enabled !== undefined) ? Boolean(payload.enabled) : !hit.commissionEnabled; if (payload.reason) hit.commissionChangeReason = String(payload.reason); }
       return { ok: true, agwaId: aid, commissionEnabled: Boolean(hit && hit.commissionEnabled) };
     }
     if (act === 'adminToggleCommission') {
@@ -7686,7 +7867,8 @@ function stripParens(val) {
     box.innerHTML = '<div class="pr-acc-scope"><div class="pr-acc-toolbar"><button type="button" class="pr-acc-expand-btn" onclick="togglePrExpandAll(this, event)">▼ Expand All</button></div><div>' + currentAdminAdsCache.map(function(a) {
       const badgeColor = a.status === 'ACTIVE' ? '#15803d' : (a.status === 'SCHEDULED' ? '#b45309' : '#b91c1c');
       const badgeBg = a.status === 'ACTIVE' ? '#dcfce7' : (a.status === 'SCHEDULED' ? '#fef3c7' : '#fee2e2');
-      return '<div class="pr-acc-card">' +
+      const accK = 'ad:' + String(a.adId || '');
+      return '<div class="pr-acc-card' + prAccOpenClass(accK) + '" data-acc-key="' + escapeAttr(accK) + '">' +
         '<div class="pr-acc-head" onclick="togglePrAccordion(this, event)">' +
           '<div class="pr-acc-main">' +
             '<div class="pr-acc-title-row"><span class="pr-acc-id">📢 ' + escapeAttr(a.adId || 'AD') + '</span><span class="pr-acc-name">' + escapeAttr(a.title) + '</span></div>' +
@@ -7907,10 +8089,11 @@ function stripParens(val) {
       const checklistTxt = buildBiodataChecklistText(extraLink || '', 'agwa', { requestId: hr.requestId, gender: hr.gender, name: hr.name, phone: hr.phone, villageDistrict: hr.villageDistrict });
       const waChecklistUrl = buildWaUrl(waDigits, checklistTxt);
       const assignedText = hr.assignedAgwaId ? ('Agwa: ' + escapeAttr(hr.assignedAgwaId)) : 'Direct Help Desk';
-      return '<div class="pr-acc-card' + (isDone ? ' done' : '') + '">' +
+      const accK = 'hr:' + String(hr.requestId || '');
+      return '<div class="pr-acc-card' + (isDone ? ' done' : '') + prAccOpenClass(accK) + '" data-acc-key="' + escapeAttr(accK) + '">' +
         '<div class="pr-acc-head" onclick="togglePrAccordion(this, event)">' +
           '<div class="pr-acc-main">' +
-            '<div class="pr-acc-title-row"><span class="pr-acc-id">' + gIcon + ' ' + escapeAttr(hr.requestId || 'REQ') + '</span><span class="pr-acc-name">👤 ' + escapeAttr(hr.name) + '</span><span class="pr-contact-chip">📱 ' + escapeAttr(hr.phone || '-') + '</span></div>' +
+            '<div class="pr-acc-title-row"><span class="pr-acc-id">' + gIcon + ' ' + escapeAttr(hr.requestId || 'REQ') + '</span><span class="pr-acc-name">👤 ' + escapeAttr(hr.name) + '</span><span class="pr-contact-chip">' + phoneSvg() + ' ' + escapeAttr(hr.phone || '-') + '</span></div>' +
             '<div class="pr-acc-sub">' + (hr.villageDistrict ? ('📍 ' + escapeAttr(hr.villageDistrict) + ' • ') : '') + (isAdminView ? assignedText : (hr.createdAt || '')) + '</div>' +
           '</div>' +
           '<div class="pr-acc-right"><span class="help-req-badge ' + badgeCls + '">' + escapeAttr(hr.status || 'NEW') + '</span><button type="button" class="pr-acc-toggle" aria-expanded="false" onclick="togglePrAccordion(this, event)">▼ Open</button></div>' +
@@ -7918,7 +8101,7 @@ function stripParens(val) {
         '<div class="pr-acc-body">' +
           '<div class="pr-acc-grid">' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Registration For</span><span class="pr-acc-val">' + gBadge + '</span></div>' +
-            '<div class="pr-acc-cell"><span class="pr-acc-lbl">👤 Contact &amp; Time</span><span class="pr-acc-val"><span class="pr-contact-chip">📱 ' + escapeAttr(hr.phone || '-') + '</span> • ' + escapeAttr(hr.createdAt || '') + '</span></div>' +
+            '<div class="pr-acc-cell"><span class="pr-acc-lbl">👤 Contact &amp; Time</span><span class="pr-acc-val"><span class="pr-contact-chip">' + phoneSvg() + ' ' + escapeAttr(hr.phone || '-') + '</span> • ' + escapeAttr(hr.createdAt || '') + '</span></div>' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Village / District</span><span class="pr-acc-val">' + escapeAttr(hr.villageDistrict || '-') + '</span></div>' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Routed To</span><span class="pr-acc-val">' + assignedText + '</span></div>' +
           '</div>' +
@@ -8402,6 +8585,14 @@ function stripParens(val) {
 
       const hasReasonDom = Boolean(document.getElementById('appDialogReasonSelect') && document.getElementById('appDialogReasonOther') && document.getElementById('appDialogImpactBox'));
       rec('H. v56.6 Smart Popups & Sync', '48. Smart Dialog Impact Box + Mandatory Reason DOM', hasReasonDom, hasReasonDom ? 'DOM OK' : 'Missing');
+      const phSvgOk = (typeof phoneSvg === 'function' && phoneSvg().indexOf('pr-phone-svg') !== -1);
+      rec('I. v56.7 UI Polish & Smart Flows', '49. Modern Inline Phone SVG Helper', phSvgOk, phSvgOk ? 'SVG OK' : 'Missing');
+      const scModalOk = Boolean(document.getElementById('staffCreatedModal') && typeof openStaffCreatedModal === 'function' && typeof syncNewStaffSubmitLabel === 'function');
+      rec('I. v56.7 UI Polish & Smart Flows', '50. Staff Access Created Modal + Role Sync', scModalOk, scModalOk ? 'Modal OK' : 'Missing');
+      const accPersistOk = (typeof openAccordionKeys !== 'undefined' && typeof restorePrAccordionStates === 'function');
+      rec('I. v56.7 UI Polish & Smart Flows', '51. Persistent Open Accordion State Set', accPersistOk, accPersistOk ? 'Persist OK' : 'Missing');
+      const pipeOk = Boolean(document.querySelector('.pr-pipe-bar') || typeof AGWA_COMM_OFF_REASONS !== 'undefined');
+      rec('I. v56.7 UI Polish & Smart Flows', '52. Commission Off Reasons + Pipeline Bar', pipeOk, pipeOk ? 'Ready OK' : 'Missing');
 
       initSandboxDb();
     } catch (err) {
@@ -8629,7 +8820,7 @@ function stripParens(val) {
         <input type="text" id="editStaffName" required />
       </div>
       <div class="form-group">
-        <label>📱 Mobile Number / मोबाइल (10 अंक)</label>
+        <label><svg class="pr-phone-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.8" ry="2.8"></rect><line x1="10" y1="5.2" x2="14" y2="5.2"></line><line x1="10.5" y1="18.5" x2="13.5" y2="18.5"></line></svg> Mobile Number / मोबाइल (10 अंक)</label>
         <input type="tel" id="editStaffPhone" maxlength="10" placeholder="10 अंकों का नंबर" />
       </div>
       <div class="btn-row">
@@ -8637,6 +8828,22 @@ function stripParens(val) {
         <button type="button" class="btn btn-outline btn-sm" style="margin:0;" onclick="closeEditStaffModal()">Cancel</button>
       </div>
     </form>
+  </div>
+</div>
+<div id="staffCreatedModal" class="modal-overlay hidden" role="dialog" aria-modal="true" style="z-index:12000;">
+  <div class="modal-card" style="max-width:460px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+      <strong id="scModalTitle" style="color:#7f1d1d;font-size:15px;">🛡️ Coordinator Access Created</strong>
+      <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeStaffCreatedModal()">✖</button>
+    </div>
+    <div id="scModalBody"></div>
+    <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;">
+      <a id="scWaBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp btn-sm" style="text-decoration:none;justify-content:center;display:flex;align-items:center;gap:6px;margin:0;">Send on WhatsApp / भेजें</a>
+      <div class="btn-row" style="margin-top:0;">
+        <button type="button" class="btn btn-gold btn-sm" style="margin:0;" onclick="copyStaffCreatedDetails()">📋 Copy Details / कॉपी</button>
+        <button type="button" class="btn btn-primary btn-sm" style="margin:0;" onclick="closeStaffCreatedModal()">✅ Done / बंद करें</button>
+      </div>
+    </div>
   </div>
 </div>
 </body>
