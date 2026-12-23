@@ -353,29 +353,29 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
   .card-royal { background: #fffdf7 !important; }
 }
 
-/* === v53 Realistic Garland Choreography + Legal Modal + Sandbox Banner === */
-.groom-leg-l { transform-box: fill-box; transform-origin: 50% 4%; animation: groomStepL 0.62s ease-in-out 7; }
-.groom-leg-r { transform-box: fill-box; transform-origin: 50% 4%; animation: groomStepR 0.62s ease-in-out 7; }
-.bride-skirt-sway { transform-box: fill-box; transform-origin: 50% 4%; animation: brideLehengaSway 0.62s ease-in-out 7; }
-.bride-foot-l { transform-box: fill-box; transform-origin: 50% 0%; animation: brideFootL 0.62s ease-in-out 7; }
-.bride-foot-r { transform-box: fill-box; transform-origin: 50% 0%; animation: brideFootR 0.62s ease-in-out 7; }
-.groom-arms-grp { transform-box: fill-box; transform-origin: 92% 16%; animation: groomArmLift 9.2s ease-in-out forwards; }
-.bride-arms-grp { transform-box: fill-box; transform-origin: 8% 16%; animation: brideArmLift 9.2s ease-in-out forwards; }
-.groom-hand-garland { animation: groomHandGarlandRelease 9.2s ease-in-out forwards; }
-.bride-hand-garland { animation: brideHandGarlandRelease 9.2s ease-in-out forwards; }
-.bride-neck-varmala { opacity: 0; transform-box: fill-box; transform-origin: 50% 0%; animation: brideNeckVarmalaLand 9.2s ease-out forwards; }
-.groom-neck-varmala { opacity: 0; transform-box: fill-box; transform-origin: 50% 0%; animation: groomNeckVarmalaLand 9.2s ease-out forwards; }
-@keyframes groomStepL { 0%, 100% { transform: rotate(0deg) translateY(0px); } 25% { transform: rotate(10deg) translateY(-2px); } 75% { transform: rotate(-9deg) translateY(0px); } }
-@keyframes groomStepR { 0%, 100% { transform: rotate(0deg) translateY(0px); } 25% { transform: rotate(-9deg) translateY(0px); } 75% { transform: rotate(10deg) translateY(-2px); } }
-@keyframes brideLehengaSway { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(2.2deg); } 75% { transform: rotate(-2.2deg); } }
-@keyframes brideFootL { 0%, 100% { transform: translateX(0px); } 25% { transform: translateX(5px) translateY(-2px); } 75% { transform: translateX(-3px); } }
-@keyframes brideFootR { 0%, 100% { transform: translateX(0px); } 25% { transform: translateX(-3px); } 75% { transform: translateX(5px) translateY(-2px); } }
-@keyframes groomArmLift { 0%, 47% { transform: rotate(0deg); } 54% { transform: rotate(24deg) translateY(-8px); } 63% { transform: rotate(28deg) translateY(-10px); } 69%, 100% { transform: rotate(0deg); } }
-@keyframes brideArmLift { 0%, 66% { transform: rotate(0deg); } 73% { transform: rotate(-24deg) translateY(-8px); } 82% { transform: rotate(-28deg) translateY(-10px); } 89%, 100% { transform: rotate(0deg); } }
-@keyframes groomHandGarlandRelease { 0%, 58% { opacity: 1; } 63%, 100% { opacity: 0; } }
-@keyframes brideHandGarlandRelease { 0%, 77% { opacity: 1; } 82%, 100% { opacity: 0; } }
-@keyframes brideNeckVarmalaLand { 0%, 60% { opacity: 0; transform: translateY(-24px) scale(0.86); } 65% { opacity: 1; transform: translateY(2px) scale(1.03); } 68%, 100% { opacity: 1; transform: translateY(0px) scale(1); } }
-@keyframes groomNeckVarmalaLand { 0%, 79% { opacity: 0; transform: translateY(-24px) scale(0.86); } 84% { opacity: 1; transform: translateY(2px) scale(1.03); } 87%, 100% { opacity: 1; transform: translateY(0px) scale(1); } }
+/* === v56 Precision Garland Choreography (1 Gentle Step + Arm Stretch + Exact Neck Drape) === */
+.groom-leg-l { transform-box: fill-box; transform-origin: 50% 4%; animation: groomStepL 1.35s ease-in-out 1; }
+.groom-leg-r { transform-box: fill-box; transform-origin: 50% 4%; animation: groomStepR 1.35s ease-in-out 1; }
+.bride-skirt-sway { transform-box: fill-box; transform-origin: 50% 4%; animation: brideLehengaSway 1.35s ease-in-out 1; }
+.bride-foot-l { transform-box: fill-box; transform-origin: 50% 0%; animation: brideFootL 1.35s ease-in-out 1; }
+.bride-foot-r { transform-box: fill-box; transform-origin: 50% 0%; animation: brideFootR 1.35s ease-in-out 1; }
+.groom-arms-grp { transform-box: fill-box; transform-origin: 90% 18%; animation: groomArmLift 6.8s ease-in-out forwards; }
+.bride-arms-grp { transform-box: fill-box; transform-origin: 10% 18%; animation: brideArmLift 6.8s ease-in-out forwards; }
+.groom-hand-garland { animation: groomHandGarlandRelease 6.8s ease-in-out forwards; }
+.bride-hand-garland { animation: brideHandGarlandRelease 6.8s ease-in-out forwards; }
+.bride-neck-varmala { opacity: 0; transform-box: fill-box; transform-origin: 50% 0%; animation: brideNeckVarmalaLand 6.8s ease-out forwards; }
+.groom-neck-varmala { opacity: 0; transform-box: fill-box; transform-origin: 50% 0%; animation: groomNeckVarmalaLand 6.8s ease-out forwards; }
+@keyframes groomStepL { 0%, 100% { transform: rotate(0deg) translateY(0px); } 45% { transform: rotate(7deg) translateY(-2px); } }
+@keyframes groomStepR { 0%, 100% { transform: rotate(0deg) translateY(0px); } 45% { transform: rotate(-6deg) translateY(0px); } }
+@keyframes brideLehengaSway { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(1.8deg); } }
+@keyframes brideFootL { 0%, 100% { transform: translateX(0px); } 45% { transform: translateX(4px) translateY(-2px); } }
+@keyframes brideFootR { 0%, 100% { transform: translateX(0px); } 45% { transform: translateX(-2px); } }
+@keyframes groomArmLift { 0%, 24% { transform: rotate(0deg) translate(0px, 0px); } 34% { transform: rotate(24deg) translate(-14px, -12px); } 44% { transform: rotate(28deg) translate(-18px, -14px); } 52%, 100% { transform: rotate(0deg) translate(0px, 0px); } }
+@keyframes brideArmLift { 0%, 50% { transform: rotate(0deg) translate(0px, 0px); } 60% { transform: rotate(-24deg) translate(14px, -12px); } 70% { transform: rotate(-28deg) translate(18px, -14px); } 78%, 100% { transform: rotate(0deg) translate(0px, 0px); } }
+@keyframes groomHandGarlandRelease { 0%, 38% { opacity: 1; } 44%, 100% { opacity: 0; } }
+@keyframes brideHandGarlandRelease { 0%, 64% { opacity: 1; } 70%, 100% { opacity: 0; } }
+@keyframes brideNeckVarmalaLand { 0%, 37% { opacity: 0; transform: translate(18px, -22px) scale(0.84); } 44% { opacity: 1; transform: translate(0px, 2px) scale(1.03); } 49%, 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
+@keyframes groomNeckVarmalaLand { 0%, 63% { opacity: 0; transform: translate(-18px, -22px) scale(0.84); } 70% { opacity: 1; transform: translate(0px, 2px) scale(1.03); } 75%, 100% { opacity: 1; transform: translate(0px, 0px) scale(1); } }
 .sandbox-banner { background: linear-gradient(90deg, #b45309, #d97706); color: #fffbeb; padding: 7px 12px; font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; border-bottom: 2px solid #fde047; }
 .sandbox-banner button { background: #fffbeb; color: #78350f; border: 1px solid #fde047; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
 .legal-inline-link { color: #991b1b; font-weight: 800; text-decoration: underline; cursor: pointer; background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; }
@@ -394,16 +394,16 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
 
 /* === v54.1 Upgrades: Synced 6.8s Garland Exchange, Sponsored Ads, Reg Choice Modal, 3-Role Gate === */
 @keyframes girlSlowWalkFromLeft {
-  0% { transform: translateX(calc(50vw - 210px)); opacity: 0; }
+  0% { transform: translateX(calc(50vw - 146px)); opacity: 0; }
   8% { opacity: 1; }
-  26% { transform: translateX(calc(50vw - 122px)); opacity: 1; }
-  100% { transform: translateX(calc(50vw - 120px)); opacity: 1; }
+  22% { transform: translateX(calc(50vw - 116px)); opacity: 1; }
+  100% { transform: translateX(calc(50vw - 116px)); opacity: 1; }
 }
 @keyframes boySlowWalkFromRight {
-  0% { transform: translateX(calc(-50vw + 210px)); opacity: 0; }
+  0% { transform: translateX(calc(-50vw + 146px)); opacity: 0; }
   8% { opacity: 1; }
-  26% { transform: translateX(calc(-50vw + 122px)); opacity: 1; }
-  100% { transform: translateX(calc(-50vw + 120px)); opacity: 1; }
+  22% { transform: translateX(calc(-50vw + 116px)); opacity: 1; }
+  100% { transform: translateX(calc(-50vw + 116px)); opacity: 1; }
 }
 @keyframes garlandGroomToBride {
   0%, 28% { opacity: 0; transform: translate(62px, 14px) scale(0.75); }
@@ -485,7 +485,7 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
   </div>
   <div id="sandboxTopBanner" class="sandbox-banner hidden">
     <span>🧪 TRAINING / SANDBOX MODE — लाइव Google Sheet 100% सुरक्षित है (Demo: ADM01/admin123 • COORD01/coord111 • DB001/1111 • AGW01/9000000099)</span>
-    <button type="button" onclick="toggleSandboxMode()">✖ Exit Sandbox</button>
+    <button type="button" id="btnBannerExitSandbox" onclick="toggleSandboxMode()">✖ Exit Test Mode</button>
   </div>
   <header>
     <div class="header-emblems-box" aria-label="Platform Emblems and Title">
@@ -541,7 +541,7 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
     “सच्चे रिश्ते दिखावे से नहीं, भरोसे और सम्मान से जुड़ते हैं।”
   </div>
   <main id="userSection">
-    <div class="tabs">
+    <div id="userNavTabs" class="tabs hidden" aria-hidden="true">
       <button class="tab-btn active" id="uTabHome" onclick="showUserTab('home')">Home / मुख्य</button>
       <button class="tab-btn" id="uTabReg" onclick="showUserTab('register')">Register / पंजीकरण</button>
       <button class="tab-btn" id="uTabPortal" onclick="showUserTab('portal')">My Match / मेरा रिश्ता</button>
@@ -581,8 +581,11 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
         <p style="font-size:13px; line-height:1.6; color:#374151;">
           यहाँ किसी भी लड़के या लड़की की प्रोफ़ाइल, मोबाइल नंबर या गाँव का पता <strong>सार्वजनिक (Public) नहीं</strong> दिखता। प्रत्येक परिवार को एक निजी <strong>Profile ID और 4-अंकों का PIN</strong> मिलता है, जिससे केवल एडमिन द्वारा भेजे गए रिश्ते ही दिखाई देते हैं।
         </p>
-        <button class="btn btn-primary" onclick="openRegChoiceModal()">📝 New Registration / नया पंजीकरण करें</button>
-        <button class="btn btn-outline" onclick="showUserTab('portal')">🔑 Login with ID & PIN / अपना रिश्ता देखें</button>
+        <button class="btn btn-primary" onclick="openRegChoiceModal()">📝 नया पंजीकरण करें / New Registration</button>
+        <button class="btn btn-outline" onclick="showUserTab('portal')" style="display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 14px;">
+          <span>🔑 पहले से पंजीकृत? लॉगिन करें / Member Login (ID &amp; PIN)</span>
+          <span style="font-size:11px;font-weight:600;color:#64748b;">प्रोफ़ाइल स्थिति और आए हुए रिश्ते देखें / Check Profile Status &amp; Matches</span>
+        </button>
       </div>
       <div class="card">
         <div class="card-title">गोपनीयता सुरक्षा नियम / Privacy Safeguards</div>
@@ -594,6 +597,9 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
       </div>
     </div>
     <div id="userRegister" class="hidden">
+      <div style="margin-bottom:8px;">
+        <button type="button" id="btnBackHomeFromReg" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:6px 12px;font-weight:700;" onclick="showUserTab('home')">⬅️ होम पर वापस जाएं / Back to Home</button>
+      </div>
       <div class="wedding-banner-card">
         <div class="wedding-art-frame" aria-label="Bride and Groom Illustration">
           <svg width="56" height="56" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -942,6 +948,9 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
       </div></div>
     </div>
     <div id="userPortal" class="hidden">
+      <div style="margin-bottom:8px;">
+        <button type="button" id="btnBackHomeFromPortal" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:6px 12px;font-weight:700;" onclick="showUserTab('home')">⬅️ होम पर वापस जाएं / Back to Home</button>
+      </div>
       <div id="newRegReceipt" class="cred-receipt hidden"></div>
       <div id="userLoginBox" class="card card-royal">
         <div class="card-title">
@@ -1249,6 +1258,11 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
           <button type="button" class="btn btn-outline btn-sm" style="margin:0;color:#b91c1c;border-color:#fca5a5;" onclick="triggerRemoveDummyData()">🧹 Remove All Dummy Data</button>
         </div>
         <div id="adminDummyResult" class="hidden" style="margin-top:6px;font-size:12px;"></div>
+        <hr style="border:none; border-top:1px dashed #eadcd0; margin:12px 0;" />
+        <div class="card-title" style="font-size:13px;margin-bottom:4px;">🤖 1-Click Automated Regression Test (Sandbox Only)</div>
+        <p class="helper-note" style="margin-top:0;margin-bottom:8px;">केवल <strong>🧪 Test Mode ON</strong> होने पर चलता है (Live Google Sheet 100% सुरक्षित)। एक क्लिक में चारों रोल (User, Agwa, Coordinator, Admin) और डेटा सिंक की जाँच करें।</p>
+        <button type="button" id="btnRunOneClickAutoTest" class="btn btn-gold btn-sm" style="margin:0;width:100%;" onclick="runOneClickAutoTest()">🤖 Run 1-Click Auto-Test (All 4 Roles) / 1-क्लिक ऑटो-टेस्ट चलाएं</button>
+        <div id="autoTestScorecardBox" class="hidden" style="margin-top:8px;padding:10px;border-radius:10px;background:#f8fafc;border:1.5px solid #cbd5e1;font-size:11.5px;"></div>
         </div>
         <div id="acSecAgwa">
         <div class="card-title" style="font-size:14px;"><span>🤝 Agwa / अगुआ Referral Links</span><span class="badge badge-amber">Auto Track</span></div>
@@ -1418,26 +1432,6 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
         </g>
       </svg>
       <span style="font-size:11.5px; font-weight:800; color:#fde68a; background:rgba(69,10,10,0.88); border:1px solid #fbbf24; padding:3px 12px; border-radius:999px; margin-top:4px; margin-bottom:2px; flex-shrink:0;">वधू / Bride</span>
-    </div>
-    <div class="garland-to-girl" title="वर द्वारा वधू को वरमाला">
-      <svg width="78" height="62" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 10C14 46 66 46 68 10" stroke="#15803d" stroke-width="5.5" stroke-linecap="round"/>
-        <circle cx="16" cy="22" r="5" fill="#fbbf24"/>
-        <circle cx="26" cy="35" r="5.5" fill="#f97316"/>
-        <circle cx="40" cy="40" r="6" fill="#e11d48"/>
-        <circle cx="54" cy="35" r="5.5" fill="#f97316"/>
-        <circle cx="64" cy="22" r="5" fill="#fbbf24"/>
-      </svg>
-    </div>
-    <div class="garland-to-boy" title="वधू द्वारा वर को वरमाला">
-      <svg width="78" height="62" viewBox="0 0 80 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M12 10C14 46 66 46 68 10" stroke="#166534" stroke-width="5.5" stroke-linecap="round"/>
-        <circle cx="16" cy="22" r="5" fill="#f43f5e"/>
-        <circle cx="26" cy="35" r="5.5" fill="#fde047"/>
-        <circle cx="40" cy="40" r="6" fill="#fb923c"/>
-        <circle cx="54" cy="35" r="5.5" fill="#fde047"/>
-        <circle cx="64" cy="22" r="5" fill="#f43f5e"/>
-      </svg>
     </div>
     <div class="stage-boy">
       <svg viewBox="0 0 200 448" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Realistic Groom Facing Bride">
@@ -2065,8 +2059,7 @@ function stripParens(val) {
       btnAdmSb.style.color = IS_SANDBOX_MODE ? '#fffbeb' : '#78350f';
     }
     if (btnTopSb) {
-      btnTopSb.classList.toggle('hidden', !IS_SANDBOX_MODE);
-      btnTopSb.textContent = '🧪 Exit Test Mode';
+      btnTopSb.classList.add('hidden');
     }
     updateSponsoredAdsVisibility();
     updateSandboxHintsVisibility();
@@ -2599,7 +2592,7 @@ function stripParens(val) {
       img.src = src;
     });
   }
-  const APP_VERSION = 'v55';
+  const APP_VERSION = 'v56';
   function isBoyId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('B') || s.startsWith('DB'); }
   function isGirlId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('G') || s.startsWith('DG'); }
   let currentAdminQueue = [];
@@ -5255,8 +5248,8 @@ function stripParens(val) {
       nextPairSeq: 1002,
       commissionEnabled: true,
       helpRequests: [
-        { requestId: 'SBHR01', name: 'मोहन यादव', phone: '9000000066', gender: 'Boy', villageDistrict: 'अमरपुर, बांका', assignedAgwaId: 'AGW01', assignedAgwaName: 'Rajesh Agwa', status: 'NEW', createdAt: nowIst, updatedAt: nowIst, note: '' },
-        { requestId: 'SBHR02', name: 'सीमा कुमारी', phone: '9000000055', gender: 'Girl', villageDistrict: 'शाहकुंड, भागलपुर', assignedAgwaId: '', assignedAgwaName: '', status: 'NEW', createdAt: nowIst, updatedAt: nowIst, note: '' }
+        { requestId: 'SB-' + getIstDdMmYy() + '-01', name: 'मोहन यादव', phone: '9000000066', gender: 'Boy', villageDistrict: 'अमरपुर, बांका', assignedAgwaId: 'AGW01', assignedAgwaName: 'Rajesh Agwa', status: 'NEW', createdAt: nowIst, updatedAt: nowIst, note: '' },
+        { requestId: 'SG-' + getIstDdMmYy() + '-02', name: 'सीमा कुमारी', phone: '9000000055', gender: 'Girl', villageDistrict: 'शाहकुंड, भागलपुर', assignedAgwaId: '', assignedAgwaName: '', status: 'NEW', createdAt: nowIst, updatedAt: nowIst, note: '' }
       ],
       ads: [
         { adId: 'SBAD01', title: 'शुभम टेंट हाउस एवं कैटरिंग / Shubham Tent & Catering', subtitle: 'विवाह, तिलक व रिसेप्शन के लिए संपूर्ण सजावट एवं शुद्ध शाकाहारी भोजन व्यवस्था।', category: 'Tent & Catering', ctaLabel: 'WhatsApp Inquiry', whatsappNumber: '9000000088', websiteUrl: '', imageData: '', startDate: '2026-01-01', expiryDate: '2027-12-31', status: 'ACTIVE', createdBy: 'ADM01', createdAt: nowIso, updatedAt: nowIso },
@@ -5603,7 +5596,19 @@ function stripParens(val) {
       const nm = String(payload.name || '').trim();
       const ph = String(payload.phone || '').replace(/[^0-9]/g, '').slice(-10);
       if (!nm || ph.length !== 10) return { ok: false, error: 'Please enter name and 10-digit WhatsApp number.' };
-      const reqId = 'SBHR' + String(Date.now()).slice(-4);
+      const ddMmYy = getIstDdMmYy();
+      const sbPref = (payload.gender === 'Girl') ? 'SG' : 'SB';
+      const dateMarker = '-' + ddMmYy + '-';
+      let maxSeq = 0;
+      (SANDBOX_DB.helpRequests || []).forEach(function(item) {
+        const eid = String(item.requestId || '').toUpperCase();
+        const pos = eid.indexOf(dateMarker);
+        if (pos > 0) {
+          const n = parseInt(eid.slice(pos + dateMarker.length), 10);
+          if (!isNaN(n) && n > maxSeq) maxSeq = n;
+        }
+      });
+      const reqId = sbPref + '-' + ddMmYy + '-' + String(maxSeq + 1).padStart(2, '0');
       const refId = String(payload.assignedAgwaId || '').trim().toUpperCase();
       const hit = SANDBOX_DB.agwas.find(function(a) { return a.agwaId === refId && a.active && !a.deleted; });
       const targetWa = hit ? ('91' + hit.phone) : '917739138938';
@@ -5743,21 +5748,6 @@ function stripParens(val) {
 
   function prepareAgwaHelpWaLink() {
     if (typeof updatePrepareHelpHint === 'function') updatePrepareHelpHint();
-    const btn = document.getElementById('regChoiceAgwaWaBtn');
-    const note = document.getElementById('regChoiceAgwaRouteNote');
-    const refPhone = digitsOnly(window.ACTIVE_REF_AGWA_PHONE || '');
-    const refName = String(window.ACTIVE_REF_AGWA_NAME || '').trim();
-    const targetDigits = (refPhone.length === 10) ? ('91' + refPhone) : AGWA_HELP_WHATSAPP_NUMBER;
-    const msg = buildBiodataChecklistText('', 'family');
-    const waUrl = 'https://wa.me/' + targetDigits + '?text=' + encodeURIComponent(msg);
-    if (btn) btn.setAttribute('href', waUrl);
-    if (note) {
-      if (refPhone.length === 10 && refName) {
-        note.textContent = '📲 यह संदेश सीधे आपके अगुवा (' + refName + ') के WhatsApp पर जाएगा।';
-      } else {
-        note.textContent = '📲 व्हाट्सएप पर सभी आवश्यक विवरण की सूची तैयार मिलेगी — बस भरकर अगुवा सहायता नंबर पर भेज दें।';
-      }
-    }
   }
 
   let currentRegStep = 1;
@@ -6141,20 +6131,24 @@ function stripParens(val) {
   // ==================== v55 2-WAY FAMILY <-> AGWA HELP REQUEST CYCLE ====================
   let currentAdminHelpRequests = [];
 
-  function buildShortFamilyHelpMsg(name, gender, phone, villageDistrict) {
+  function buildShortFamilyHelpMsg(requestId, name, gender, phone, villageDistrict) {
     const lb = String.fromCharCode(10);
-    const gLabel = gender === 'Girl' ? 'लड़की (Bride)' : 'लड़का (Groom)';
+    const gLabel = gender === 'Girl'
+      ? 'लड़की का पंजीकरण (लड़के की तलाश)'
+      : 'लड़के का पंजीकरण (लड़की की तलाश)';
     const lines = [
       '*परिवार रिश्ता — पंजीकरण सहायता अनुरोध*',
-      '_नमस्ते जी! मुझे पंजीकरण में सहायता चाहिए। कृपया संपर्क करें:_',
       '',
-      '*नाम:* ' + String(name || ''),
-      '*प्रोफ़ाइल:* ' + gLabel,
-      '*मोबाइल:* ' + String(phone || '')
+      '• *अनुरोध ID:* ' + String(requestId || ''),
+      '• *पंजीकरण:* ' + gLabel,
+      '• *संपर्क व्यक्ति:* ' + String(name || ''),
+      '• *WhatsApp नंबर:* ' + String(phone || '')
     ];
     if (villageDistrict) {
-      lines.push('*पता:* ' + String(villageDistrict));
+      lines.push('• *गाँव / जिला:* ' + String(villageDistrict));
     }
+    lines.push('');
+    lines.push('_नमस्ते जी! कृपया पंजीकरण की जानकारी सूची (Checklist) भेजें और फॉर्म भरने में सहायता करें।_');
     return lines.join(lb);
   }
 
@@ -6212,7 +6206,7 @@ function stripParens(val) {
     }
 
     const targetDigits = digitsOnly(res.targetWhatsapp || '') || AGWA_HELP_WHATSAPP_NUMBER;
-    const shortMsg = buildShortFamilyHelpMsg(name, gender, phone, loc);
+    const shortMsg = buildShortFamilyHelpMsg(res.requestId, name, gender, phone, loc);
     const waUrl = 'https://wa.me/' + targetDigits + '?text=' + encodeURIComponent(shortMsg);
 
     if (resBox) {
@@ -6231,7 +6225,7 @@ function stripParens(val) {
     return reqs.map(function(hr) {
       const isDone = hr.status === 'DONE';
       const badgeCls = hr.status === 'NEW' ? 'help-req-badge-new' : (hr.status === 'CHECKLIST_SENT' ? 'help-req-badge-sent' : 'help-req-badge-done');
-      const gBadge = hr.gender === 'Girl' ? '👧 लड़की' : '👦 लड़का';
+      const gBadge = hr.gender === 'Girl' ? '👧 लड़की का पंजीकरण (लड़के की तलाश)' : '👦 लड़के का पंजीकरण (लड़की की तलाश)';
       const waDigits = '91' + digitsOnly(hr.phone || '');
       const checklistTxt = buildBiodataChecklistText(extraLink || '', 'agwa');
       const waChecklistUrl = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(checklistTxt);
@@ -6240,7 +6234,7 @@ function stripParens(val) {
         : '';
       return '<div class="help-req-card' + (isDone ? ' done' : '') + '">' +
         '<div class="help-req-head">' +
-        '<strong style="color:#1e3a8a;font-size:12.5px;">' + escapeAttr(hr.name) + ' (' + gBadge + ')</strong>' +
+        '<strong style="color:#1e3a8a;font-size:12.5px;">[' + escapeAttr(hr.requestId || '') + '] ' + escapeAttr(hr.name) + ' — ' + gBadge + '</strong>' +
         '<span class="help-req-badge ' + badgeCls + '">' + escapeAttr(hr.status || 'NEW') + '</span></div>' +
         '<div class="helper-note" style="margin:3px 0;">📱 ' + escapeAttr(hr.phone) + (hr.villageDistrict ? (' • 📍 ' + escapeAttr(hr.villageDistrict)) : '') + assignedTag + ' • 🕒 ' + escapeAttr(hr.createdAt || '') + '</div>' +
         '<div class="help-req-actions">' +
@@ -6338,6 +6332,155 @@ function stripParens(val) {
     }
     currentAdminHelpRequests = Array.isArray(res.helpRequests) ? res.helpRequests : [];
     box.innerHTML = renderHelpRequestCardsHtml(currentAdminHelpRequests, '', '', '', true);
+  }
+
+  // ==================== v56 HELPERS: IST DDMMYY & 1-CLICK SANDBOX AUTO-TEST ====================
+  function getIstDdMmYy() {
+    const now = new Date();
+    const utcMs = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const ist = new Date(utcMs + (330 * 60000));
+    const dd = String(ist.getDate()).padStart(2, '0');
+    const mm = String(ist.getMonth() + 1).padStart(2, '0');
+    const yy = String(ist.getFullYear()).slice(-2);
+    return dd + mm + yy;
+  }
+
+  async function runOneClickAutoTest() {
+    const box = document.getElementById('autoTestScorecardBox');
+    const btn = document.getElementById('btnRunOneClickAutoTest');
+    if (!IS_SANDBOX_MODE) {
+      if (box) {
+        box.classList.remove('hidden');
+        box.style.background = '#fef2f2';
+        box.style.borderColor = '#fca5a5';
+        box.innerHTML = '<strong style="color:#991b1b;">⚠️ कृपया पहले 🧪 Test Mode ON करें।</strong><div style="margin-top:4px;color:#7f1d1d;">सुरक्षा के लिए 1-Click Auto-Test केवल Training / Sandbox Mode में ही चलता है ताकि Live Google Sheet में कोई टेस्ट डेटा न जाए।</div>';
+      }
+      showToast('⚠️ पहले Master Admin बार से 🧪 Test Mode ON करें');
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    const t0 = Date.now();
+    const results = [];
+    function rec(name, ok, detail) {
+      results.push({ name: name, ok: Boolean(ok), detail: String(detail || '') });
+    }
+
+    try {
+      // Fresh isolated Sandbox DB for deterministic testing
+      initSandboxDb();
+      const ddMmYy = getIstDdMmYy();
+
+      // 1. UI & Garland DOM Integrity
+      const navHidden = Boolean(document.getElementById('userNavTabs') && document.getElementById('userNavTabs').classList.contains('hidden'));
+      const noDupGarland = !document.querySelector('.garland-to-girl') && !document.querySelector('.garland-to-boy');
+      const genderOpts = document.getElementById('helpReqGender') ? document.getElementById('helpReqGender').options.length : 0;
+      rec('1. Home UI & Garland DOM Check', navHidden && noDupGarland && genderOpts === 2,
+        'Tabs hidden: ' + navHidden + ', Clean Garland: ' + noDupGarland + ', Gender options: ' + genderOpts);
+
+      // 2. Family Help Request (Boy) + Structured ID + Bulleted WhatsApp Message
+      const hrBoy = await callBackend({ action: 'submitHelpRequest', name: 'AutoTest Father', phone: '9111122222', gender: 'Boy', villageDistrict: 'अमरपुर, बांका', assignedAgwaId: 'AGW01' });
+      const expectedBoyId = 'SB-' + ddMmYy + '-03';
+      const waBoy = buildShortFamilyHelpMsg(hrBoy.requestId, 'AutoTest Father', 'Boy', '9111122222', 'अमरपुर, बांका');
+      const waOk = waBoy.indexOf('• *अनुरोध ID:* ' + expectedBoyId) >= 0 && waBoy.indexOf('लड़के का पंजीकरण (लड़की की तलाश)') >= 0;
+      rec('2. Family Help Request (Boy) & WhatsApp Format', Boolean(hrBoy && hrBoy.ok && hrBoy.requestId === expectedBoyId && waOk),
+        'ID: ' + (hrBoy && hrBoy.requestId) + ' (expected ' + expectedBoyId + ')');
+
+      // 3. Family Help Request (Girl) -> Shared Daily Counter (+1)
+      const hrGirl = await callBackend({ action: 'submitHelpRequest', name: 'AutoTest Mother', phone: '9111133333', gender: 'Girl', villageDistrict: 'बांका', assignedAgwaId: '' });
+      const expectedGirlId = 'SG-' + ddMmYy + '-04';
+      rec('3. Family Help Request (Girl) Shared Daily Counter', Boolean(hrGirl && hrGirl.ok && hrGirl.requestId === expectedGirlId),
+        'ID: ' + (hrGirl && hrGirl.requestId) + ' (expected ' + expectedGirlId + ')');
+
+      // 4. User Registration + Login Data Sync
+      const regRes = await callBackend({
+        action: 'registerUser', gender: 'Boy', fullName: 'AutoTest Groom', dob: '1998-05-12',
+        height: '5 ft 8 in', caste: 'Kushwaha', education: 'Graduate', occupation: 'Business',
+        annualIncome: '6 Lakh', fatherName: 'Test Father', village: 'Amarpur', block: 'Amarpur',
+        district: 'Banka', state: 'Bihar', phone: '9111144444', contactName: 'Test Father',
+        pin: '2222', consentAccepted: true
+      });
+      const uLogin = regRes && regRes.ok ? await callBackend({ action: 'loginUser', profileId: regRes.profileId, credential: regRes.pin }) : null;
+      rec('4. User Registration & Login Sync', Boolean(regRes && regRes.ok && uLogin && uLogin.ok && uLogin.profile && uLogin.profile.profileId === regRes.profileId),
+        'Profile: ' + (regRes && regRes.profileId) + ', Login OK: ' + Boolean(uLogin && uLogin.ok));
+
+      // 5. Agwa Portal Login + Help Request Notification Sync + Checklist Status Update
+      const agRes = await callBackend({ action: 'agwaSelfReport', agwaId: 'AGW01', phone: '9000000099' });
+      const hasNewHr = Boolean(agRes && agRes.ok && Array.isArray(agRes.helpRequests) && agRes.helpRequests.some(function(x) { return x.requestId === expectedBoyId; }));
+      const updHr = await callBackend({ action: 'updateHelpRequestStatus', requestId: expectedBoyId, status: 'CHECKLIST_SENT', agwaId: 'AGW01', phone: '9000000099' });
+      rec('5. Agwa Portal & 2-Way Help Request Sync', hasNewHr && Boolean(updHr && updHr.ok && updHr.status === 'CHECKLIST_SENT'),
+        'Agwa sees ' + expectedBoyId + ': ' + hasNewHr + ', Status updated: ' + (updHr && updHr.status));
+
+      // 6. Agwa Assisted Registration Sync
+      const agReg = await callBackend({
+        action: 'registerUser', gender: 'Girl', fullName: 'AutoTest Bride', dob: '2000-08-15',
+        height: '5 ft 3 in', caste: 'Kushwaha', education: 'Graduate', occupation: 'Teacher',
+        fatherName: 'Bride Father', village: 'Amarpur', district: 'Banka', state: 'Bihar',
+        phone: '9111155555', pin: '3333', refAgwaId: 'AGW01', consentAccepted: true
+      });
+      const agRes2 = await callBackend({ action: 'agwaSelfReport', agwaId: 'AGW01', phone: '9000000099' });
+      const agCntOk = Boolean(agRes && agRes2 && agRes2.summary && agRes.summary && agRes2.summary.total === (agRes.summary.total + 1));
+      rec('6. Agwa Registration & Referral Sync', Boolean(agReg && agReg.ok && agCntOk),
+        'New Girl: ' + (agReg && agReg.profileId) + ', Agwa count incremented: ' + agCntOk);
+
+      // 7. Coordinator Login (Non-Master) + Help Requests List + Approve Profile
+      const cLogin = await callBackend({ action: 'adminLogin', adminPassword: 'coord111', expectedRole: 'COORDINATOR' });
+      const cHelp = await callBackend({ action: 'adminListHelpRequests', adminPassword: 'coord111' });
+      const cAppr = regRes && regRes.ok ? await callBackend({ action: 'adminVerifyProfile', adminPassword: 'coord111', profileId: regRes.profileId }) : null;
+      const cAppr2 = agReg && agReg.ok ? await callBackend({ action: 'adminVerifyProfile', adminPassword: 'coord111', profileId: agReg.profileId }) : null;
+      rec('7. Coordinator Login, Help List & Approvals', Boolean(cLogin && cLogin.ok && !cLogin.admin.isMaster && cHelp && cHelp.ok && cAppr && cAppr.ok && cAppr2 && cAppr2.ok),
+        'Role: Coordinator, Help count: ' + (cHelp && cHelp.helpRequests ? cHelp.helpRequests.length : 0));
+
+      // 8. Master Admin Login + Manual Pair Creation + Push Pair to Both
+      const mLogin = await callBackend({ action: 'adminLogin', adminPassword: 'admin123', expectedRole: 'ADMIN' });
+      const pairRes = (regRes && regRes.ok && agReg && agReg.ok)
+        ? await callBackend({ action: 'adminManualMatch', adminPassword: 'admin123', boyId: regRes.profileId, girlId: agReg.profileId })
+        : null;
+      const pushRes = pairRes && pairRes.ok ? await callBackend({ action: 'adminPushPair', adminPassword: 'admin123', pairId: pairRes.pairId, target: 'BOTH' }) : null;
+      rec('8. Master Admin Login, Manual Pair & Push Sync', Boolean(mLogin && mLogin.ok && mLogin.admin.isMaster && pairRes && pairRes.ok && pairRes.pairId && pushRes && pushRes.ok),
+        'Pair ID: ' + (pairRes && pairRes.pairId));
+
+      // 9. Mutual Family Interest & Contact Unlock Reveal Sync
+      const rBoy = pairRes && pairRes.ok ? await callBackend({ action: 'userRespondMatch', profileId: regRes.profileId, pairId: pairRes.pairId, decision: 'Interested' }) : null;
+      const rGirl = pairRes && pairRes.ok ? await callBackend({ action: 'userRespondMatch', profileId: agReg.profileId, pairId: pairRes.pairId, decision: 'Interested' }) : null;
+      const unlRes = pairRes && pairRes.ok ? await callBackend({ action: 'adminUnlockContact', adminPassword: 'admin123', pairId: pairRes.pairId }) : null;
+      const uLoginAfter = regRes && regRes.ok ? await callBackend({ action: 'loginUser', profileId: regRes.profileId, credential: regRes.pin }) : null;
+      const matchedItem = uLoginAfter && Array.isArray(uLoginAfter.matches) ? uLoginAfter.matches.find(function(m) { return m.pairId === pairRes.pairId; }) : null;
+      const revealOk = Boolean(rBoy && rBoy.ok && rGirl && rGirl.ok && unlRes && unlRes.ok && matchedItem && matchedItem.bothAccepted && matchedItem.unlocked && matchedItem.partner && matchedItem.partner.phone === '9111155555');
+      rec('9. Mutual Interest & Contact Reveal Sync', revealOk,
+        'Mutual: ' + Boolean(matchedItem && matchedItem.bothAccepted) + ', Phone Revealed: ' + (matchedItem && matchedItem.partner ? matchedItem.partner.phone : 'none'));
+
+      // 10. Public Sponsored Ads & Clean Sandbox Reset
+      const adsRes = await callBackend({ action: 'getPublicAds' });
+      rec('10. Sponsored Ads Sync & Sandbox Isolation', Boolean(adsRes && adsRes.ok && Array.isArray(adsRes.ads) && adsRes.ads.length >= 1),
+        'Active Sandbox Ads: ' + (adsRes && adsRes.ads ? adsRes.ads.length : 0));
+
+      // Restore clean Sandbox DB after test run
+      initSandboxDb();
+    } catch (err) {
+      rec('Runtime Exception', false, String((err && err.message) || err));
+    }
+
+    if (btn) btn.disabled = false;
+    const passed = results.filter(function(r) { return r.ok; }).length;
+    const elapsed = Date.now() - t0;
+    const allOk = passed === results.length && results.length > 0;
+
+    if (box) {
+      box.classList.remove('hidden');
+      box.style.background = allOk ? '#f0fdf4' : '#fef2f2';
+      box.style.borderColor = allOk ? '#86efac' : '#fca5a5';
+      let html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid #cbd5e1;">' +
+        '<strong style="color:' + (allOk ? '#166534' : '#991b1b') + ';font-size:12.5px;">' + (allOk ? '✅ ALL TESTS PASSED' : '⚠️ SOME TESTS FAILED') + ' (' + passed + '/' + results.length + ')</strong>' +
+        '<span style="font-size:10.5px;color:#475569;">' + elapsed + ' ms • Sandbox Only</span></div>';
+      html += results.map(function(r) {
+        return '<div style="display:flex;justify-content:space-between;gap:8px;padding:3px 0;border-bottom:1px dashed #e2e8f0;">' +
+          '<span>' + (r.ok ? '✅' : '❌') + ' <strong>' + escapeAttr(r.name) + '</strong></span>' +
+          '<span style="color:#475569;text-align:right;">' + escapeAttr(r.detail) + '</span></div>';
+      }).join('');
+      box.innerHTML = html;
+    }
+    showToast(allOk ? ('✅ Auto-Test Passed: ' + passed + '/' + results.length + ' (' + elapsed + 'ms)') : ('⚠️ Auto-Test: ' + passed + '/' + results.length + ' passed'));
   }
 
 </script>
@@ -6462,18 +6605,16 @@ function stripParens(val) {
     </div>
     <div id="regChoiceAgwaAction" class="hidden" style="margin-top:10px;padding:11px;border-radius:10px;background:#f0fdf4;border:1.5px solid #22c55e;text-align:left;">
       <div id="regChoiceAgwaRouteNote" style="font-size:11.5px;color:#166534;margin-bottom:8px;font-weight:700;">📲 केवल नाम व मोबाइल नंबर दें — अगुवा के लॉगिन में सूचना चली जाएगी और व्हाट्सएप भी खुल जाएगा।</div>
-      <div class="field-row" style="margin-bottom:6px;">
-        <div class="form-group" style="margin-bottom:0;">
-          <label style="font-size:11.5px;">लड़का या लड़की *</label>
-          <select id="helpReqGender" style="padding:7px;font-size:12.5px;">
-            <option value="Boy">लड़का (Groom)</option>
-            <option value="Girl">लड़की (Bride)</option>
-          </select>
-        </div>
-        <div class="form-group" style="margin-bottom:0;">
-          <label style="font-size:11.5px;">नाम / Name *</label>
-          <input type="text" id="helpReqName" maxlength="80" placeholder="आपका नाम लिखें" style="padding:7px;font-size:12.5px;" />
-        </div>
+      <div class="form-group" style="margin-bottom:6px;">
+        <label style="font-size:11.5px;font-weight:800;color:#14532d;">किसका पंजीकरण करवाना है? / Registering Profile For *</label>
+        <select id="helpReqGender" style="padding:7px;font-size:12.5px;">
+          <option value="Boy">👦 लड़के का पंजीकरण (लड़की की तलाश) / For Boy (Seeking Bride)</option>
+          <option value="Girl">👧 लड़की का पंजीकरण (लड़के की तलाश) / For Girl (Seeking Groom)</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:6px;">
+        <label style="font-size:11.5px;font-weight:800;color:#14532d;">आपका नाम / Contact Person Name *</label>
+        <input type="text" id="helpReqName" maxlength="80" placeholder="संपर्क करने वाले व्यक्ति का नाम लिखें" style="padding:7px;font-size:12.5px;" />
       </div>
       <div class="field-row" style="margin-bottom:8px;">
         <div class="form-group" style="margin-bottom:0;">
