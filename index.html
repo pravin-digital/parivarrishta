@@ -787,6 +787,58 @@ textarea.field-error {
     .webcam-quality-pill { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); background: rgba(15, 23, 42, 0.84); color: #fef3c7; border: 1px solid rgba(251, 191, 36, 0.7); border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; pointer-events: none; }
     .auto-test-cat-head { background: #e2e8f0; color: #0f172a; font-weight: 800; font-size: 11px; padding: 4px 8px; border-radius: 6px; margin: 8px 0 4px; }
 
+
+    @keyframes prPulseAlert {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.16); opacity: 0.72; }
+    }
+    @keyframes prPulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.42); }
+      50% { box-shadow: 0 0 0 5px rgba(220, 38, 38, 0); }
+    }
+    @keyframes prDotPulseAmber {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55); transform: scale(1); }
+      50% { box-shadow: 0 0 0 5px rgba(217, 119, 6, 0); transform: scale(1.18); }
+    }
+    @keyframes prDotPulseBlue {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.5); transform: scale(1); }
+      50% { box-shadow: 0 0 0 5px rgba(37, 99, 235, 0); transform: scale(1.15); }
+    }
+    @keyframes prDotPulseRed {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.6); transform: scale(1); }
+      50% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); transform: scale(1.2); }
+    }
+    .pr-pulse-ico { display: inline-block; animation: prPulseAlert 1.25s ease-in-out infinite; }
+    .pr-btn-alert-pulse { border-color: #dc2626 !important; color: #b91c1c !important; background: #fef2f2 !important; animation: prPulseGlow 1.6s ease-in-out infinite; }
+    .pr-tab-alert-count { font-weight: 900; color: #b91c1c; }
+    .badge-status-pending { background: #fffbeb; color: #b45309; border: 1.5px solid #f59e0b; display: inline-flex; align-items: center; gap: 5px; font-weight: 800; }
+    .badge-status-info { background: #eff6ff; color: #1d4ed8; border: 1.5px solid #60a5fa; display: inline-flex; align-items: center; gap: 5px; font-weight: 800; }
+    .badge-status-removal { background: #fef2f2; color: #b91c1c; border: 1.5px solid #f87171; display: inline-flex; align-items: center; gap: 5px; font-weight: 800; }
+    .pr-sdot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .pr-sdot-amber { background: #f59e0b; animation: prDotPulseAmber 1.4s ease-in-out infinite; }
+    .pr-sdot-blue { background: #2563eb; animation: prDotPulseBlue 1.6s ease-in-out infinite; }
+    .pr-sdot-red { background: #dc2626; animation: prDotPulseRed 1.15s ease-in-out infinite; }
+    .pr-card-pending { border-left: 4px solid #f59e0b !important; }
+    .pr-card-info { border-left: 4px solid #2563eb !important; }
+    .pr-card-removal { border-left: 4px solid #dc2626 !important; background: #fffafa !important; }
+    .pr-contact-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 999px; background: #f8fafc; border: 1px solid #cbd5e1; color: #0f172a; font-size: 11.5px; font-weight: 800; }
+    .pr-contact-chip-name { background: #fffbeb; border-color: #fcd34d; color: #78350f; }
+    .pr-kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 10px; }
+    .pr-kpi-box { border-radius: 10px; padding: 7px 10px; text-align: center; border: 1px solid #e2e8f0; }
+    .pr-kpi-box span { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+    .pr-kpi-box strong { display: block; font-size: 15px; font-weight: 900; margin-top: 2px; }
+    .pr-kpi-earned { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .pr-kpi-paid { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+    .pr-kpi-due { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .pr-actions-compact { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; margin-top: 8px; }
+    .pr-actions-compact .btn { width: auto !important; margin: 0 !important; padding: 6px 11px !important; font-size: 12px !important; flex: 0 1 auto; }
+    .pr-impact-box { background: #fff7ed; border: 1.5px solid #fdba74; border-radius: 10px; padding: 8px 10px; margin: 0 0 10px; font-size: 12px; color: #7c2d12; line-height: 1.48; }
+    .pr-impact-box strong { color: #431407; }
+    .pr-impact-warn { color: #b91c1c; font-weight: 800; margin-top: 4px; }
+    .pr-impact-tip { color: #1e40af; font-weight: 700; margin-top: 4px; }
+    .pr-hr-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+    .pr-hr-filter-btn { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; }
+    .pr-hr-filter-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
 </style>
 </head>
 <body>
@@ -1414,7 +1466,7 @@ textarea.field-error {
         <button type="button" id="btnAdminHelpReqs" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;border-color:#3b82f6;color:#1d4ed8;font-weight:700;" onclick="openAdminHelpRequestsModal()">📩 Help Requests</button>
         <button type="button" id="btnAdminShareChecklist" class="btn btn-gold btn-sm" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;" onclick="shareBiodataChecklistWa('')">📋 Send Checklist</button>
         <button type="button" id="btnCoordContactAdmin" class="btn btn-whatsapp btn-sm hidden" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;" onclick="openPublicSupportWa('staff', event)"><svg class="wa-ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.55 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.91-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>Contact Admin</button>
-        <button type="button" id="btnTopBarAutoTest" class="btn btn-gold btn-sm hidden" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;font-weight:800;" onclick="runOneClickAutoTestFromTopBar()">🤖 Auto-Test (42)</button>
+        <button type="button" id="btnTopBarAutoTest" class="btn btn-gold btn-sm hidden" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;font-weight:800;" onclick="runOneClickAutoTestFromTopBar()">🤖 Auto-Test (48)</button>
         <button type="button" id="btnAdminSandboxToggle" class="btn btn-sm hidden" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;font-weight:800;" onclick="toggleSandboxMode()">🧪 Test Mode</button>
         <button type="button" id="btnAdminRefresh" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;" onclick="manualRefreshAdmin()">🔄 Refresh</button>
         <div class="status-legend-bar" aria-label="Status dot meaning">
@@ -1486,6 +1538,12 @@ textarea.field-error {
               <label>Person Name / नाम *</label>
               <input type="text" id="newStaffName" placeholder="उदा. Ramesh Ji" required />
             </div>
+            <div class="form-group">
+              <label>📱 Mobile Number / मोबाइल (10 अंक) *</label>
+              <input type="tel" id="newStaffPhone" maxlength="10" placeholder="उदा. 9876543210" required />
+            </div>
+          </div>
+          <div class="field-row">
             <div class="form-group">
               <label>Assign Password / पासवर्ड *</label>
               <div style="display:flex;gap:6px;align-items:center;"><input type="text" id="newStaffPass" placeholder="उदा. PR4821" required style="flex:1;" /><button type="button" class="btn btn-gold btn-sm" style="width:auto;margin:0;white-space:nowrap;padding:9px 10px;" onclick="generatePrPasswordInto('newStaffPass')">🎲 Generate PR</button></div>
@@ -1589,7 +1647,7 @@ textarea.field-error {
         <div class="card-title" style="font-size:14px;"><span>🤝 Agwa / अगुआ Referral Links</span><span class="badge badge-amber">Auto Track</span></div>
         <p class="helper-note" style="margin-top:0;margin-bottom:8px;">हर अगुआ को उसका अपना अलग WhatsApp लिंक दें। जब भी उस लिंक से कोई पंजीकरण होगा, संदर्भ (Reference) अपने आप जुड़ जाएगा।</p>
         <div id="agwaListContainer"></div>
-<label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#475569;margin:8px 0 6px;cursor:pointer;"><input type="checkbox" id="showDeletedAgwasToggle" onchange="toggleDeletedAgwasView()" style="width:16px;height:16px;margin:0;">Show Inactive Agwas / निष्क्रिय अगुआ भी दिखाएं</label>
+<label style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#475569;margin:8px 0 6px;cursor:pointer;"><input type="checkbox" id="showDeletedAgwasToggle" onchange="toggleDeletedAgwasView()" style="width:16px;height:16px;margin:0;"><span id="showDeletedAgwasLabel">Show Inactive Agwas (0) / निष्क्रिय अगुआ दिखाएं (0)</span></label>
 <div id="deletedAgwaListContainer"></div>
         <form onsubmit="handleAddAgwa(event)" style="margin-top:10px;">
           <div class="field-row">
@@ -1929,7 +1987,14 @@ textarea.field-error {
   <div class="reg-popup-card" style="max-width:410px;width:100%;text-align:left;">
     <div style="font-size:13.5px;font-weight:900;color:#7f1d1d;border-bottom:2px solid #fbbf24;padding-bottom:6px;margin-bottom:10px;">Parivar Rishta : परिवार रिश्ता</div>
     <div id="appDialogTitle" style="font-size:15px;font-weight:800;color:#1e293b;margin-bottom:6px;"></div>
+    <div id="appDialogImpactBox" class="pr-impact-box hidden"></div>
     <p id="appDialogMsg" style="font-size:12.5px;color:#334155;line-height:1.5;margin:0 0 10px;white-space:pre-line;"></p>
+    <label id="appDialogExtraChkWrap" class="hidden" style="display:flex;gap:8px;align-items:flex-start;font-size:12px;font-weight:700;color:#1e3a8a;background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:7px 9px;margin:0 0 10px;cursor:pointer;"><input type="checkbox" id="appDialogExtraChk" style="width:16px;height:16px;margin-top:2px;flex-shrink:0;" checked><span id="appDialogExtraChkLbl"></span></label>
+    <div id="appDialogReasonWrap" class="hidden" style="margin:0 0 10px;">
+      <label id="appDialogReasonLabel" style="display:block;font-size:12px;font-weight:800;color:#1e293b;margin-bottom:4px;">कारण चुनें / Select Reason *</label>
+      <select id="appDialogReasonSelect" onchange="onAppDialogReasonChange()" style="width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff;"></select>
+      <textarea id="appDialogReasonOther" rows="2" class="hidden" placeholder="कृपया स्पष्ट कारण लिखें / Please specify exact reason..." style="width:100%;box-sizing:border-box;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;margin-top:7px;resize:vertical;"></textarea>
+    </div>
     <input id="appDialogInput" type="text" class="hidden" style="width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;margin-bottom:10px;">
     <div class="btn-row" style="margin-top:4px;">
       <button id="appDialogOkBtn" type="button" class="btn btn-primary btn-sm" style="margin:0;" onclick="handleAppDialogOk()">Confirm</button>
@@ -1967,12 +2032,87 @@ textarea.field-error {
 let appDialogOkCallback = null;
 let appDialogMode = 'confirm';
 let appDialogPromiseResolver = null;
+function resetAppDialogExtras() {
+  const imp = document.getElementById('appDialogImpactBox');
+  if (imp) { imp.classList.add('hidden'); imp.innerHTML = ''; }
+  const cw = document.getElementById('appDialogExtraChkWrap');
+  if (cw) cw.classList.add('hidden');
+  const rw = document.getElementById('appDialogReasonWrap');
+  if (rw) rw.classList.add('hidden');
+  const rs = document.getElementById('appDialogReasonSelect');
+  if (rs) { rs.innerHTML = ''; rs.classList.remove('field-error'); }
+  const ro = document.getElementById('appDialogReasonOther');
+  if (ro) { ro.value = ''; ro.classList.add('hidden'); ro.classList.remove('field-error'); }
+}
+function onAppDialogReasonChange() {
+  const rs = document.getElementById('appDialogReasonSelect');
+  const ro = document.getElementById('appDialogReasonOther');
+  if (!rs || !ro) return;
+  rs.classList.remove('field-error');
+  if (rs.value === 'OTHER') {
+    ro.classList.remove('hidden');
+    ro.focus();
+  } else {
+    ro.classList.add('hidden');
+    ro.classList.remove('field-error');
+    ro.value = '';
+  }
+}
+function showAppReasonConfirm(opts) {
+  if (appDialogPromiseResolver) {
+    const prevRes = appDialogPromiseResolver;
+    appDialogPromiseResolver = null;
+    prevRes(null);
+  }
+  resetAppDialogExtras();
+  appDialogMode = 'reason';
+  appDialogOkCallback = (opts && opts.onOk) || null;
+  document.getElementById('appDialogTitle').textContent = (opts && opts.title) || 'पुष्टि / Confirm';
+  document.getElementById('appDialogMsg').textContent = (opts && opts.message) || '';
+  const imp = document.getElementById('appDialogImpactBox');
+  if (imp && opts && opts.impactHtml) {
+    imp.innerHTML = opts.impactHtml;
+    imp.classList.remove('hidden');
+  }
+  const cw = document.getElementById('appDialogExtraChkWrap');
+  const chk = document.getElementById('appDialogExtraChk');
+  const clbl = document.getElementById('appDialogExtraChkLbl');
+  if (cw && chk && clbl && opts && opts.extraCheckLabel) {
+    clbl.textContent = opts.extraCheckLabel;
+    chk.checked = opts.extraCheckDefault !== false;
+    cw.classList.remove('hidden');
+  }
+  const rw = document.getElementById('appDialogReasonWrap');
+  const rs = document.getElementById('appDialogReasonSelect');
+  const rlbl = document.getElementById('appDialogReasonLabel');
+  if (rw && rs) {
+    if (rlbl) rlbl.textContent = (opts && opts.reasonLabel) || 'कारण चुनें / Select Reason *';
+    const reasons = (opts && Array.isArray(opts.reasons)) ? opts.reasons : [];
+    rs.innerHTML = '<option value="">-- कारण चुनें / Select Reason --</option>' +
+      reasons.map(function(r) { return '<option value="' + escapeAttr(r.value) + '">' + escapeAttr(r.label) + '</option>'; }).join('') +
+      '<option value="OTHER">अन्य (कारण लिखें) / Other (Please Specify)</option>';
+    rw.classList.remove('hidden');
+  }
+  const inp = document.getElementById('appDialogInput');
+  if (inp) { inp.classList.add('hidden'); inp.value = ''; }
+  const okBtn = document.getElementById('appDialogOkBtn');
+  okBtn.textContent = (opts && opts.okLabel) || 'Confirm';
+  okBtn.className = 'btn btn-sm ' + (opts && opts.isDanger === false ? 'btn-success' : 'btn-danger');
+  okBtn.style.margin = '0';
+  document.getElementById('appDialogCancelBtn').classList.remove('hidden');
+  document.getElementById('appDialogCancelBtn').textContent = 'Cancel';
+  document.getElementById('appDialogModal').classList.remove('hidden');
+  return new Promise(function(resolve) {
+    appDialogPromiseResolver = resolve;
+  });
+}
 function showAppConfirm(title, message, okLabel, onOk, isDanger) {
   if (appDialogPromiseResolver) {
     const prevRes = appDialogPromiseResolver;
     appDialogPromiseResolver = null;
     prevRes(false);
   }
+  resetAppDialogExtras();
   appDialogMode = 'confirm';
   appDialogOkCallback = onOk || null;
   document.getElementById('appDialogTitle').textContent = title || 'पुष्टि / Confirm';
@@ -1992,6 +2132,7 @@ function showAppConfirm(title, message, okLabel, onOk, isDanger) {
   });
 }
 function showAppInput(title, message, defaultVal, inputType, okLabel, onOk) {
+  resetAppDialogExtras();
   appDialogMode = 'input';
   appDialogOkCallback = onOk || null;
   document.getElementById('appDialogTitle').textContent = title || 'मान दर्ज करें';
@@ -2034,13 +2175,47 @@ function closeAppDialog() {
   if (res) res(false);
 }
 function handleAppDialogOk() {
+  const mode = appDialogMode;
+  if (mode === 'reason') {
+    const rs = document.getElementById('appDialogReasonSelect');
+    const ro = document.getElementById('appDialogReasonOther');
+    const chkWrap = document.getElementById('appDialogExtraChkWrap');
+    const chk = document.getElementById('appDialogExtraChk');
+    const picked = rs ? String(rs.value || '').trim() : '';
+    if (!picked) {
+      if (rs) rs.classList.add('field-error');
+      showToast('⚠️ कृपया पहले कारण चुनें / Please select a reason first.');
+      return;
+    }
+    let finalReason = picked;
+    if (picked === 'OTHER') {
+      const otherTxt = ro ? String(ro.value || '').trim() : '';
+      if (otherTxt.length < 3) {
+        if (ro) ro.classList.add('field-error');
+        showToast('⚠️ कृपया "अन्य / Other" का कारण लिखें / Please enter the reason.');
+        return;
+      }
+      finalReason = 'Other: ' + otherTxt;
+    }
+    const extraChecked = Boolean(chkWrap && !chkWrap.classList.contains('hidden') && chk && chk.checked);
+    const cbR = appDialogOkCallback;
+    const resR = appDialogPromiseResolver;
+    appDialogPromiseResolver = null;
+    appDialogOkCallback = null;
+    document.getElementById('appDialogModal').classList.add('hidden');
+    resetAppDialogExtras();
+    const outObj = { reason: finalReason, extraChecked: extraChecked };
+    if (cbR) cbR(outObj);
+    if (resR) resR(outObj);
+    return;
+  }
   const cb = appDialogOkCallback;
   const res = appDialogPromiseResolver;
-  const mode = appDialogMode;
   const val = document.getElementById('appDialogInput').value;
   appDialogPromiseResolver = null;
   appDialogOkCallback = null;
   document.getElementById('appDialogModal').classList.add('hidden');
+  resetAppDialogExtras();
   if (mode === 'input') {
     if (cb) cb(val);
     if (res) res(val);
@@ -3043,7 +3218,7 @@ function stripParens(val) {
     const t = getUniqueUserTheme(profile.profileId);
     const isBoy = (function(x){ const s = String(x || '').trim().toUpperCase(); return s.startsWith('B') || s.startsWith('DB'); })(profile.profileId);
     const roleTitle = isBoy ? 'वर परिचय पत्र / GROOM BIODATA' : 'वधू परिचय पत्र / BRIDE BIODATA';
-    box.innerHTML = ('' + NL + '      <div class="my-unique-biodata-card" style="background:' + (t.bg) + '; border:2.5px ' + (t.borderStyle) + ' ' + (t.border) + '; font-family:' + (t.fontFamily) + ';">' + NL + '        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid ' + (t.border) + '; padding-bottom:6px; margin-bottom:8px;">' + NL + '          <span class="badge" style="background:' + (t.badgeBg) + '; color:' + (t.badgeColor) + ';">' + (profile.profileId) + '</span>' + NL + '          <strong style="font-size:13px; color:' + (t.accent) + ';">' + (roleTitle) + '</strong>' + NL + '          <span class="badge badge-gray">' + (t.name.split('/')[0].trim()) + '</span>' + NL + '        </div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">नाम / Name:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.fullName) + '</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">पिता का नाम / Father:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.fatherName || profile.contactName || '-') + '</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">उम्र व ऊंचाई / Age & Ht:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.age) + ' वर्ष • ' + (profile.height) + '</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">जाति / Caste:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.caste) + '</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">शिक्षा व कार्य / Edu & Job:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.education) + ' • ' + (profile.occupation) + '</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">परिवार व भाई-बहन:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.familyType) + ' • ' + (profile.brothers || 0) + 'B / ' + (profile.sisters || 0) + 'S</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">पता / Address:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.village) + ', ' + (profile.postOffice || '-') + ', ' + (profile.block || '-') + ', ' + (profile.district) + ', ' + (profile.state || 'Bihar / बिहार') + '</span></div>' + NL + '        <button type="button" class="btn btn-gold btn-sm" onclick="downloadUniqueBiodataFile(' + SQ + 'self' + SQ + ')">' + NL + '          📄 अपना अनोखा A4 PDF बायोडाटा डाउनलोड करें / Download Unique A4 PDF' + NL + '        </button>' + NL + '      </div>' + NL + '    ');
+    box.innerHTML = ('' + NL + '      <div class="my-unique-biodata-card" style="background:' + (t.bg) + '; border:2.5px ' + (t.borderStyle) + ' ' + (t.border) + '; font-family:' + (t.fontFamily) + ';">' + NL + '        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1.5px solid ' + (t.border) + '; padding-bottom:6px; margin-bottom:8px;">' + NL + '          <span class="badge" style="background:' + (t.badgeBg) + '; color:' + (t.badgeColor) + ';">' + (profile.profileId) + '</span>' + NL + '          <strong style="font-size:13px; color:' + (t.accent) + ';">' + (roleTitle) + '</strong>' + NL + '          <span class="badge badge-gray">' + (t.name.split('/')[0].trim()) + '</span>' + NL + '        </div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">नाम / Name:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.fullName) + '</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">पिता का नाम / Father:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.fatherName || profile.contactName || '-') + '</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">उम्र व ऊंचाई / Age & Ht:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.age) + ' वर्ष • ' + (profile.height) + '</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">जाति / Caste:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.caste) + '</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">शिक्षा व कार्य / Edu & Job:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + (profile.education) + ' • ' + (profile.occupation) + '</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">परिवार व भाई-बहन:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + safeVal(profile.familyType, 'संयुक्त / Joint') + ' • ' + (profile.brothers || 0) + 'B / ' + (profile.sisters || 0) + 'S</span></div>' + NL + '        <div class="biodata-line"><span class="biodata-lbl">पता / Address:</span><span class="handwritten-val" style="color:' + (t.accent) + '; font-family:' + (t.fontFamily) + ';">' + formatAddressClean(profile) + '</span></div>' + NL + '        <button type="button" class="btn btn-gold btn-sm" onclick="downloadUniqueBiodataFile(' + SQ + 'self' + SQ + ')">' + NL + '          📄 अपना अनोखा A4 PDF बायोडाटा डाउनलोड करें / Download Unique A4 PDF' + NL + '        </button>' + NL + '      </div>' + NL + '    ');
   }
   async function loadImageForPdfCanvas(src) {
     return new Promise(resolve => {
@@ -3061,14 +3236,35 @@ function stripParens(val) {
       img.src = src;
     });
   }
-  const APP_VERSION = 'v56.5';
+  const APP_VERSION = 'v56.6';
   function isBoyId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('B') || s.startsWith('DB'); }
   function isGirlId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('G') || s.startsWith('DG'); }
   let currentAdminQueue = [];
   let lastAlertedUnlockCount = 0;
   let activeAgwaCreds = null;
+  function safeVal(v, fallback) {
+    const s = (v === undefined || v === null) ? '' : String(v).trim();
+    if (!s || s.toLowerCase() === 'undefined' || s.toLowerCase() === 'null') return (fallback !== undefined ? fallback : '-');
+    return s;
+  }
+  function formatAddressClean(u) {
+    if (!u) return '-';
+    const rawParts = [u.village, u.postOffice, u.block, u.district, u.state || 'Bihar / बिहार'];
+    const out = [];
+    const seen = {};
+    for (let i = 0; i < rawParts.length; i++) {
+      const p = safeVal(rawParts[i], '');
+      if (!p || p === '-') continue;
+      const key = p.toLowerCase();
+      if (!seen[key]) {
+        seen[key] = true;
+        out.push(p);
+      }
+    }
+    return out.length ? out.join(', ') : '-';
+  }
   function bioRow(lbl, val, styleStr) {
-    return '<div class="biodata-line"><span class="biodata-lbl">' + lbl + '</span><span class="handwritten-val"' + (styleStr ? (' style="' + styleStr + '"') : '') + '>' + val + '</span></div>';
+    return '<div class="biodata-line"><span class="biodata-lbl">' + lbl + '</span><span class="handwritten-val"' + (styleStr ? (' style="' + styleStr + '"') : '') + '>' + safeVal(val, '-') + '</span></div>';
   }
   function showStatusModal(title, bodyHtml, isDone, isError) {
     const m = document.getElementById('appStatusModal');
@@ -3136,11 +3332,11 @@ function stripParens(val) {
     const isGirl = clean.indexOf('G') === 0 || clean.indexOf('-G') >= 0;
     const numStr = String((clean) == null ? '' : (clean)).split('').filter(function(c){return c>='0'&&c<='9';}).join('') || '1';
     const baseNum = parseInt(numStr, 10) || 1;
-    const idx768 = (baseNum + (isGirl ? 384 : 0)) % 768;
-    const palIdx = idx768 % 12;
-    const floralIdx = Math.floor(idx768 / 12) % 4;
-    const borderIdx = Math.floor(idx768 / 48) % 4;
-    const texIdx = Math.floor(idx768 / 192) % 4;
+    const idx768 = (baseNum + (isGirl ? 384 : 0)) % 1536;
+    const palIdx = (baseNum + (isGirl ? 5 : 0)) % 12;
+    const floralIdx = (baseNum + (isGirl ? 3 : 0)) % 8;
+    const borderIdx = (baseNum + (isGirl ? 1 : 0)) % 4;
+    const texIdx = (baseNum + (isGirl ? 2 : 0)) % 4;
     const pal = palettes[palIdx];
     return {
       idx768: idx768,
@@ -3202,7 +3398,7 @@ function stripParens(val) {
       }
       ctx.fillStyle = color;
       ctx.beginPath(); ctx.arc(20, 20, 8, 0, Math.PI * 2); ctx.fill();
-    } else {
+    } else if (styleIdx === 3) {
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(4, 114); ctx.lineTo(4, 4); ctx.lineTo(114, 4); ctx.stroke();
       const clusters = [[28, 28, 12], [66, 20, 7], [20, 66, 7], [96, 14, 5], [14, 96, 5]];
@@ -3216,6 +3412,45 @@ function stripParens(val) {
         }
         ctx.fillStyle = '#fffbeb';
         ctx.beginPath(); ctx.arc(cl[0], cl[1], cl[2] * 0.28, 0, Math.PI * 2); ctx.fill();
+      });
+    } else if (styleIdx === 4) {
+      ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(4, 108); ctx.quadraticCurveTo(4, 38, 38, 38); ctx.quadraticCurveTo(38, 4, 108, 4); ctx.stroke();
+      ctx.strokeStyle = accent; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(14, 92); ctx.quadraticCurveTo(14, 48, 48, 48); ctx.quadraticCurveTo(48, 14, 92, 14); ctx.stroke();
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.moveTo(22, 22); ctx.lineTo(36, 12); ctx.lineTo(42, 26); ctx.lineTo(26, 42); ctx.lineTo(12, 36); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(24, 24, 5, 0, Math.PI * 2); ctx.fill();
+    } else if (styleIdx === 5) {
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(4, 104); ctx.lineTo(4, 4); ctx.lineTo(104, 4); ctx.stroke();
+      ctx.strokeStyle = accent; ctx.lineWidth = 2;
+      for (let g = 18; g <= 78; g += 20) {
+        ctx.beginPath(); ctx.moveTo(4, g); ctx.lineTo(g, 4); ctx.stroke();
+      }
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.arc(16, 16, 6, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(46, 16, 4, 0, Math.PI * 2); ctx.arc(16, 46, 4, 0, Math.PI * 2); ctx.fill();
+    } else if (styleIdx === 6) {
+      ctx.lineWidth = 3.4;
+      ctx.beginPath(); ctx.moveTo(4, 118); ctx.bezierCurveTo(10, 44, 44, 10, 118, 4); ctx.stroke();
+      ctx.strokeStyle = accent; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.ellipse(34, 34, 20, 11, Math.PI / 4, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = color;
+      ctx.beginPath(); ctx.ellipse(34, 34, 10, 5.5, Math.PI / 4, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.beginPath(); ctx.arc(34, 34, 3.8, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(6, 110); ctx.lineTo(6, 24); ctx.lineTo(24, 6); ctx.lineTo(110, 6); ctx.stroke();
+      const kPts = [[24, 24, 11], [56, 16, 6], [16, 56, 6], [86, 14, 4.5], [14, 86, 4.5]];
+      kPts.forEach(function(kp) {
+        ctx.fillStyle = accent;
+        ctx.beginPath(); ctx.moveTo(kp[0], kp[1] - kp[2]); ctx.lineTo(kp[0] + kp[2], kp[1]); ctx.lineTo(kp[0], kp[1] + kp[2]); ctx.lineTo(kp[0] - kp[2], kp[1]); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(kp[0], kp[1], kp[2] * 0.36, 0, Math.PI * 2); ctx.fill();
       });
     }
     ctx.restore();
@@ -3288,10 +3523,10 @@ function stripParens(val) {
       ctx.strokeRect(44, H - 78, 34, 34); ctx.strokeRect(W - 78, H - 78, 34, 34);
     }
     ctx.restore();
-    drawCornerFloral(ctx, 74, 74, 1, 1, st.floral, st.outer, st.inner);
-    drawCornerFloral(ctx, W - 74, 74, -1, 1, st.floral, st.outer, st.inner);
-    drawCornerFloral(ctx, 74, H - 74, 1, -1, st.floral, st.outer, st.inner);
-    drawCornerFloral(ctx, W - 74, H - 74, -1, -1, st.floral, st.outer, st.inner);
+    drawCornerFloral(ctx, 60, 60, 1, 1, st.floral, st.outer, st.inner);
+    drawCornerFloral(ctx, W - 60, 60, -1, 1, st.floral, st.outer, st.inner);
+    drawCornerFloral(ctx, 60, H - 60, 1, -1, st.floral, st.outer, st.inner);
+    drawCornerFloral(ctx, W - 60, H - 60, -1, -1, st.floral, st.outer, st.inner);
     const hX = 110;
     const hY = 110;
     const hW = W - 220;
@@ -3570,7 +3805,18 @@ function stripParens(val) {
     const m = document.getElementById('userMatchesCongratsModal');
     if (m) m.classList.add('hidden');
   }
+  function updateMemberPortalTabBadge(matches) {
+    const tab = document.getElementById('uTabPortal');
+    if (!tab) return;
+    const pendingCnt = Array.isArray(matches) ? matches.filter(function(m) { return m && (!m.myResponse || m.myResponse === 'Pending'); }).length : 0;
+    if (currentUserSession && pendingCnt > 0) {
+      tab.innerHTML = '<span class="pr-pulse-ico">💌</span> My Match (<span class="pr-tab-alert-count">' + pendingCnt + '</span>)';
+    } else {
+      tab.textContent = 'My Match / मेरा रिश्ता';
+    }
+  }
   function renderUserMatches(matches) {
+    updateMemberPortalTabBadge(matches);
     const container = document.getElementById('uMatchesContainer');
     if (!matches.length) {
       container.innerHTML = ('' + NL + '        <div class="card" style="text-align:center;">' + NL + '          <div class="card-title" style="justify-content:center;">📭 अभी कोई नया सुझाव नहीं है</div>' + NL + '          <p class="helper-note">एडमिन द्वारा आपके परिवार के अनुकूल रिश्ता चुनते ही वह केवल आपके इस अकाउंट पर दिखाई देगा।</p>' + NL + '        </div>' + NL + '      ');
@@ -3611,29 +3857,48 @@ function stripParens(val) {
       await loadUserPortal(currentUserSession.profileId, currentUserSession.credential, true);
     }
   }
+  const PROFILE_DELETE_REASONS = [
+    { value: 'Marriage Fixed via Parivar Rishta', label: 'परिवार रिश्ता से विवाह तय हो गया / Marriage Fixed via Parivar Rishta' },
+    { value: 'Marriage Fixed Outside', label: 'अन्य माध्यम से विवाह तय हो गया / Marriage Fixed Outside' },
+    { value: 'Family Requested Removal', label: 'परिवार के अनुरोध पर / Family Requested Removal' },
+    { value: 'Duplicate Profile', label: 'डुप्लिकेट प्रोफ़ाइल / Duplicate Profile' },
+    { value: 'Incomplete or Wrong Information', label: 'अधूरी या गलत जानकारी / Incomplete or Wrong Information' },
+    { value: 'Not Looking Right Now', label: 'अभी विवाह की तलाश स्थगित / Not Looking Right Now' },
+    { value: 'Fake or Unverified Contact', label: 'फर्जी या असत्यापित संपर्क / Fake or Unverified Contact' },
+    { value: 'Test or Demo Entry', label: 'टेस्ट या डेमो प्रविष्टि / Test or Demo Entry' }
+  ];
   function handleUserSelfDelete() {
     if (!currentUserSession) return;
-    showAppConfirm('प्रोफ़ाइल हटाने का अनुरोध / Removal Request',
-      'क्या आप अपनी प्रोफ़ाइल हटाने का अनुरोध एडमिन को भेजना चाहते हैं? एडमिन की स्वीकृति के बाद ही प्रोफ़ाइल हटाई जाएगी।',
-      'Send Request', async function() {
     const fullName = (currentUserProfile && currentUserProfile.fullName) ? currentUserProfile.fullName : currentUserSession.profileId;
-    if (IS_LIVE) {
-      const apiRes = await callBackend({
-        action: 'requestProfileRemoval',
-        profileId: currentUserSession.profileId,
-        credential: currentUserSession.credential,
-        fullName
-      });
-      if (!apiRes.ok) {
-        showToast('❌ ' + (apiRes.error || 'अनुरोध भेजने में समस्या आई'));
-        return;
+    showAppReasonConfirm({
+      title: '🗑️ प्रोफ़ाइल हटाने का अनुरोध / Removal Request',
+      impactHtml: '<strong>' + escapeAttr(currentUserSession.profileId) + ' • ' + escapeAttr(fullName) + '</strong><div>एडमिन की स्वीकृति के बाद ही आपकी प्रोफ़ाइल स्थायी रूप से हटाई जाएगी।</div>',
+      message: '',
+      reasonLabel: 'प्रोफ़ाइल हटाने का कारण चुनें / Select Reason *',
+      reasons: PROFILE_DELETE_REASONS.slice(0, 6),
+      okLabel: 'Send Request',
+      isDanger: true,
+      onOk: async function(resObj) {
+        const reason = (resObj && resObj.reason) || '';
+        const apiRes = await callBackend({
+          action: 'requestProfileRemoval',
+          profileId: currentUserSession.profileId,
+          credential: currentUserSession.credential,
+          fullName: fullName,
+          reason: reason
+        });
+        if (!apiRes || !apiRes.ok) {
+          showToast('❌ ' + ((apiRes && apiRes.error) || 'अनुरोध भेजने में समस्या आई'));
+          return;
+        }
+        const stBox = document.getElementById('userRemovalStatus');
+        if (stBox) {
+          stBox.classList.remove('hidden');
+          stBox.innerHTML = '⏳ <strong>आपका अनुरोध एडमिन को भेज दिया गया है।</strong> कारण: ' + escapeAttr(reason);
+        }
+        showToast('📩 प्रोफ़ाइल हटाने का अनुरोध एडमिन को भेजा गया।');
       }
-    }
-    const stBox = document.getElementById('userRemovalStatus');
-    stBox.classList.remove('hidden');
-    stBox.innerHTML = '⏳ <strong>आपका अनुरोध एडमिन को भेज दिया गया है।</strong> एडमिन द्वारा स्वीकृति मिलने पर प्रोफ़ाइल हटा दी जाएगी।';
-    showToast('📩 प्रोफ़ाइल हटाने का अनुरोध एडमिन को भेजा गया।');
-      }, true);
+    });
   }
   async function logoutUser(skipConfirm) {
     if (!skipConfirm && currentUserSession) {
@@ -3644,6 +3909,7 @@ function stripParens(val) {
     currentUserSession = null;
     currentUserProfile = null;
     currentUserMatches = [];
+    updateMemberPortalTabBadge([]);
     congratsPopupShownForSession = false;
     knownUserMatchPairIds = {};
     closeUserMatchesCongratsModal();
@@ -3768,16 +4034,31 @@ function stripParens(val) {
     currentAdminMarriedArchive = Array.isArray(res.marriedArchive) ? res.marriedArchive : [];
     const pendingUnlocks = currentAdminPairsCache.filter(function(pr) { return pr && pr.boyResp === 'Interested' && pr.girlResp === 'Interested' && pr.unlocked !== 'YES'; });
     const qTab = document.getElementById('aTabQueue');
-    if (qTab) qTab.innerHTML = pendingUnlocks.length > 0 ? ('Matches (<span class="unlock-icon-blink">' + pendingUnlocks.length + ' 🔓</span>)') : 'Matches';
+    if (qTab) qTab.innerHTML = pendingUnlocks.length > 0 ? ('Matches (<span class="pr-pulse-ico">🔓</span> <span class="pr-tab-alert-count">' + pendingUnlocks.length + '</span>)') : 'Matches';
     const pendingVerifyCnt = currentAdminProfiles.filter(function(u) { return u && u.status !== 'Verified'; }).length;
     const remCnt = currentAdminRemovalRequests.length;
     const vTab = document.getElementById('aTabVerify');
     if (vTab) {
       const totalAttn = pendingVerifyCnt + remCnt;
-      vTab.innerHTML = totalAttn > 0 ? ('Profiles (' + totalAttn + ')') : 'Profiles';
+      vTab.innerHTML = totalAttn > 0 ? ('Profiles (<span class="pr-pulse-ico">🔔</span> <span class="pr-tab-alert-count">' + totalAttn + '</span>)') : 'Profiles';
     }
+    if (Array.isArray(res.helpRequests)) {
+      currentAdminHelpRequests = res.helpRequests;
+    }
+    const helpNewCnt = (typeof res.helpNewCount === 'number')
+      ? res.helpNewCount
+      : (Array.isArray(currentAdminHelpRequests) ? currentAdminHelpRequests.filter(function(x) { return x && x.status === 'NEW'; }).length : 0);
+    updateAdminHelpReqButtonBadge(helpNewCnt);
     commissionEnabledState = Boolean(res.commissionEnabled);
     lastDeletedAgwas = Array.isArray(res.deletedAgwas) ? res.deletedAgwas : [];
+    const delAgLbl = document.getElementById('showDeletedAgwasLabel');
+    if (delAgLbl) {
+      delAgLbl.textContent = 'Show Inactive Agwas (' + lastDeletedAgwas.length + ') / निष्क्रिय अगुआ दिखाएं (' + lastDeletedAgwas.length + ')';
+    }
+    const delChk = document.getElementById('showDeletedAgwasToggle');
+    if (delChk && delChk.checked) {
+      toggleDeletedAgwasView();
+    }
     if (res.monthlyStats) {
       const msEl = document.getElementById('adminMonthlySnapshot');
       if (msEl) msEl.textContent = '📅 इस महीने / This Month: New ' + (res.monthlyStats.newProfiles || 0) + ' • Verified ' + (res.monthlyStats.verified || 0) + ' • Matches Sent ' + (res.monthlyStats.matchesSent || 0) + ' • Married ' + (res.monthlyStats.married || 0);
@@ -4197,16 +4478,26 @@ function stripParens(val) {
     }
     listEl.innerHTML = '<div class="pr-acc-scope"><div class="pr-acc-toolbar"><button type="button" class="pr-acc-expand-btn" onclick="togglePrExpandAll(this, event)">▼ Expand All</button></div><div>' + filteredProfiles.map(function(u) {
       const gIcon = isGirlProfileObj(u) ? '👧' : '👦';
-      const stCls = u.status === 'Verified' ? 'badge-green' : 'badge-amber';
-      return '<div class="pr-acc-card">' +
+      const hasRemovalReq = (currentAdminRemovalRequests || []).some(function(r) { return String(r.profileId || '').toUpperCase() === String(u.profileId || '').toUpperCase(); });
+      const isVerified = u.status === 'Verified';
+      const isNeedsInfo = u.status === 'Needs Info';
+      const cardStatusCls = hasRemovalReq ? ' pr-card-removal' : (isVerified ? '' : (isNeedsInfo ? ' pr-card-info' : ' pr-card-pending'));
+      const statusBadgeHtml = hasRemovalReq
+        ? '<span class="badge badge-status-removal"><span class="pr-sdot pr-sdot-red"></span>Removal Requested</span>'
+        : (isVerified
+            ? '<span class="badge badge-green">Verified ✅</span>'
+            : (isNeedsInfo
+                ? '<span class="badge badge-status-info"><span class="pr-sdot pr-sdot-blue"></span>Needs Info</span>'
+                : '<span class="badge badge-status-pending"><span class="pr-sdot pr-sdot-amber"></span>' + escapeAttr(u.status || 'Pending Verification') + '</span>'));
+      return '<div class="pr-acc-card' + cardStatusCls + '">' +
         '<div class="pr-acc-head" onclick="togglePrAccordion(this, event)">' +
           '<div class="pr-acc-main">' +
-            '<div class="pr-acc-title-row"><span class="pr-acc-id">' + gIcon + ' ' + escapeAttr(u.profileId) + '</span><span class="pr-acc-name">' + escapeAttr(u.fullName) + '</span></div>' +
+            '<div class="pr-acc-title-row"><span class="pr-acc-id">' + gIcon + ' ' + escapeAttr(u.profileId) + '</span><span class="pr-acc-name">' + escapeAttr(u.fullName) + '</span>' + (u.phone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(u.phone) + '</span>') : '') + '</div>' +
             '<div class="pr-acc-sub">' + escapeAttr(u.age || '-') + ' yrs • ' + escapeAttr(u.height || '-') + ' • ' + escapeAttr(u.caste || '-') + ' • ' + escapeAttr(u.district || '-') + '</div>' +
           '</div>' +
           '<div class="pr-acc-right">' +
             (u.isStale ? '<span class="badge" style="background:#fef3c7;color:#92400e;border:1px solid #f59e0b;">⏰ ' + (u.daysOld || 3) + 'd+</span>' : '') +
-            '<span class="badge ' + stCls + '">' + escapeAttr(u.status) + '</span>' +
+            statusBadgeHtml +
             '<button type="button" class="pr-acc-toggle" aria-expanded="false" onclick="togglePrAccordion(this, event)">▼ Open</button>' +
           '</div>' +
         '</div>' +
@@ -4214,8 +4505,8 @@ function stripParens(val) {
           '<div class="pr-acc-grid">' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Father &amp; Siblings</span><span class="pr-acc-val">' + escapeAttr(u.fatherName || '-') + ' • ' + (u.brothers || 0) + 'B, ' + (u.sisters || 0) + 'S</span></div>' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Education &amp; Job</span><span class="pr-acc-val">' + escapeAttr(u.education || '-') + ' • ' + escapeAttr(u.occupation || '-') + '</span></div>' +
-            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Full Address</span><span class="pr-acc-val">' + escapeAttr(u.village || '-') + ', PO: ' + escapeAttr(u.postOffice || '-') + ', Block: ' + escapeAttr(u.block || '-') + ', ' + escapeAttr(u.district || '-') + ', ' + escapeAttr(u.state || '-') + '</span></div>' +
-            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Family Contact</span><span class="pr-acc-val">' + escapeAttr(u.contactName || u.fullName) + ' (' + escapeAttr(u.filledBy || 'Family') + ') • ' + escapeAttr(u.phone || '-') + '</span></div>' +
+            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Full Address</span><span class="pr-acc-val">' + escapeAttr(formatAddressClean(u)) + '</span></div>' +
+            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Family Contact</span><span class="pr-acc-val"><span class="pr-contact-chip pr-contact-chip-name">👤 ' + escapeAttr(u.contactName || u.fullName) + ' (' + escapeAttr(u.filledBy || 'Family') + ')</span> <span class="pr-contact-chip">📱 ' + escapeAttr(u.phone || '-') + '</span></span></div>' +
           '</div>' +
           (u.refAgwaId
             ? ('<div style="margin:0 0 8px;padding:6px 9px;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;">' +
@@ -4254,7 +4545,7 @@ function stripParens(val) {
     let removalHtml = '';
     const activeRemovals = currentAdminRemovalRequests || [];
     if (activeRemovals.length > 0) {
-      removalHtml = ('' + NL + '        <div class="card" style="border:2px solid #dc2626; background:#fff5f5;">' + NL + '          <div class="card-title" style="color:#b91c1c;">' + NL + '            <span>📩 Profile Removal Requests (' + (activeRemovals.length) + ')</span>' + NL + '            <span class="badge badge-red">Admin Action Needed</span>' + NL + '          </div>' + NL + '          ' + (activeRemovals.map(req => ('' + NL + '            <div style="padding:8px; background:#fff; border:1px solid #fecaca; border-radius:10px; margin-bottom:8px;">' + NL + '              <div style="font-size:12.5px; font-weight:700; color:#111827;">' + (req.profileId) + ' • ' + (req.fullName) + '</div>' + NL + '              <div class="helper-note" style="margin-top:2px;">यूज़र ने प्रोफ़ाइल हटाने का अनुरोध भेजा है। अंतिम डिलीट एडमिन के हाथ में है।</div>' + NL + '              ' + (canDelete
+      removalHtml = ('' + NL + '        <div class="card" style="border:2px solid #dc2626; background:#fff5f5;">' + NL + '          <div class="card-title" style="color:#b91c1c;">' + NL + '            <span><span class="pr-pulse-ico">📩</span> Profile Removal Requests (' + (activeRemovals.length) + ')</span>' + NL + '            <span class="badge badge-status-removal"><span class="pr-sdot pr-sdot-red"></span>Admin Action Needed</span>' + NL + '          </div>' + NL + '          ' + (activeRemovals.map(req => ('' + NL + '            <div style="padding:8px; background:#fff; border:1px solid #fecaca; border-radius:10px; margin-bottom:8px;">' + NL + '              <div style="font-size:12.5px; font-weight:700; color:#111827; display:flex; flex-wrap:wrap; gap:6px; align-items:center;"><span class="pr-contact-chip pr-contact-chip-name">👤 ' + escapeAttr(req.profileId) + ' • ' + escapeAttr(req.fullName) + '</span>' + (req.phone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(req.phone) + '</span>') : '') + '</div>' + NL + '              <div class="helper-note" style="margin-top:3px;">' + (req.reason ? ('<strong>कारण / Reason:</strong> ' + escapeAttr(req.reason)) : 'यूज़र ने प्रोफ़ाइल हटाने का अनुरोध भेजा है। अंतिम डिलीट एडमिन के हाथ में है।') + '</div>' + NL + '              ' + (canDelete
                 ? ('<button class="btn btn-danger btn-sm" onclick="approveAndDeleteRequest(' + SQ + (req.profileId) + SQ + ')">🗑️ Approve & Permanently Delete</button>')
                 : ('<p class="helper-note" style="color:#b45309;">🔒 अंतिम डिलीट केवल Master Admin कर सकते हैं।</p>')) + '' + NL + '            </div>' + NL + '          ')).join('')) + '' + NL + '        </div>' + NL + '      ');
     }
@@ -4306,27 +4597,42 @@ function stripParens(val) {
       : '';
     box.innerHTML = '<div class="pr-acc-scope">' + stToolbar + '<div>' + staff.map(function(st) {
       const icon = st.isMaster ? '👑' : '🛡️';
+      const stPhone = digitsOnly(st.phone || '');
       const badgeHtml = st.isMaster
-        ? '<span class="badge badge-amber">Owner</span>'
-        : ('<span class="badge ' + (st.active ? 'badge-green' : 'badge-red') + '">' + (st.active ? 'Active 🟢' : 'Revoked 🔴') + '</span>');
-      return '<div class="pr-acc-card">' +
+        ? '<span class="badge badge-amber">👑 Owner</span>'
+        : (st.active
+            ? '<span class="badge badge-green">Active 🟢</span>'
+            : '<span class="badge badge-status-removal"><span class="pr-sdot pr-sdot-red"></span>Inactive 🔴</span>');
+      const waStaffUrl = stPhone.length === 10
+        ? buildWaUrl('91' + stPhone, buildWaMessage({ topic: 'स्टाफ समन्वय', greeting: 'नमस्ते *' + String(st.name || 'जी') + '*,', body: 'परिवार रिश्ता एडमिन टीम से संपर्क किया जा रहा है।' }))
+        : '';
+      return '<div class="pr-acc-card' + (!st.isMaster && !st.active ? ' pr-card-removal' : '') + '">' +
         '<div class="pr-acc-head" onclick="togglePrAccordion(this, event)">' +
           '<div class="pr-acc-main">' +
-            '<div class="pr-acc-title-row"><span class="pr-acc-id">' + icon + ' ' + escapeAttr(st.adminId) + '</span><span class="pr-acc-name">' + escapeAttr(st.name) + '</span></div>' +
-            '<div class="pr-acc-sub">' + escapeAttr(st.role || 'Coordinator') + (st.email ? (' • ' + escapeAttr(st.email)) : '') + '</div>' +
+            '<div class="pr-acc-title-row">' +
+              '<span class="pr-acc-id">' + icon + ' ' + escapeAttr(st.adminId) + '</span>' +
+              '<span class="pr-acc-name">👤 ' + escapeAttr(st.name) + '</span>' +
+              (stPhone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(stPhone) + '</span>') : '') +
+            '</div>' +
+            '<div class="pr-acc-sub">' + escapeAttr(st.role || 'Coordinator') + (!st.active && st.revokeReason ? (' • ⚠️ ' + escapeAttr(st.revokeReason)) : '') + '</div>' +
           '</div>' +
           '<div class="pr-acc-right">' + badgeHtml + '<button type="button" class="pr-acc-toggle" aria-expanded="false" onclick="togglePrAccordion(this, event)">▼ Open</button></div>' +
         '</div>' +
         '<div class="pr-acc-body">' +
           '<div class="pr-acc-grid">' +
-            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Staff ID</span><span class="pr-acc-val">' + escapeAttr(st.adminId) + '</span></div>' +
-            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Role</span><span class="pr-acc-val">' + escapeAttr(st.role || '-') + '</span></div>' +
-            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Email</span><span class="pr-acc-val">' + escapeAttr(st.email || '-') + '</span></div>' +
-            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Status</span><span class="pr-acc-val">' + (st.active ? 'Active 🟢' : 'Revoked 🔴') + '</span></div>' +
+            '<div class="pr-acc-cell"><span class="pr-acc-lbl">👤 Full Name / नाम</span><span class="pr-acc-val"><span class="pr-contact-chip pr-contact-chip-name">' + escapeAttr(st.name) + '</span></span></div>' +
+            '<div class="pr-acc-cell"><span class="pr-acc-lbl">📱 Mobile / मोबाइल</span><span class="pr-acc-val">' + (stPhone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(stPhone) + '</span>') : '<span style="color:#64748b;">Not Added</span>') + '</span></div>' +
+            '<div class="pr-acc-cell"><span class="pr-acc-lbl">🛡️ Staff ID &amp; Role</span><span class="pr-acc-val">' + escapeAttr(st.adminId) + ' • ' + escapeAttr(st.role || '-') + '</span></div>' +
+            '<div class="pr-acc-cell"><span class="pr-acc-lbl">📊 Status</span><span class="pr-acc-val">' + (st.active ? 'Active 🟢' : 'Inactive 🔴') + '</span></div>' +
           '</div>' +
+          (!st.active && st.revokeReason ? ('<div style="margin:0 0 8px;padding:6px 9px;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:11.5px;color:#991b1b;font-weight:700;">⚠️ Revoke Reason: ' + escapeAttr(st.revokeReason) + '</div>') : '') +
           (st.isMaster
             ? '<div style="font-size:12px;font-weight:700;color:#92400e;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:7px 10px;">👑 Master Admin (Full Owner Access)</div>'
-            : ('<div class="pr-acc-actions"><button type="button" class="btn btn-sm ' + (st.active ? 'btn-danger' : 'btn-success') + '" onclick="adminToggleStaffAction(' + SQ + (st.adminId) + SQ + ')">' + (st.active ? '⏸️ Revoke Access' : '▶️ Enable Access') + '</button></div>')) +
+            : ('<div class="pr-actions-compact">' +
+                (waStaffUrl ? ('<a href="' + waStaffUrl + '" target="_blank" class="btn btn-whatsapp btn-sm" style="text-decoration:none;">' + WA_ICON_SVG + 'WhatsApp</a>') : '') +
+                '<button type="button" class="btn btn-outline btn-sm" data-sid="' + escapeAttr(st.adminId) + '" data-sname="' + escapeAttr(st.name) + '" data-sphone="' + escapeAttr(stPhone) + '" onclick="openEditStaffModal(this.dataset.sid, this.dataset.sname, this.dataset.sphone)">✏️ Edit</button>' +
+                '<button type="button" class="btn btn-sm ' + (st.active ? 'btn-danger' : 'btn-success') + '" onclick="adminToggleStaffAction(' + SQ + escapeAttr(st.adminId) + SQ + ')">' + (st.active ? '⏸️ Revoke Access' : '♻️ Restore Access') + '</button>' +
+              '</div>')) +
         '</div>' +
       '</div>';
     }).join('') + '</div></div>';
@@ -4573,9 +4879,15 @@ function stripParens(val) {
       return;
     }
     box.innerHTML = lastDeletedAgwas.map(function(ag) {
-      return '<div class="staff-row" style="opacity:0.82;background:#f8fafc;">' +
-        '<div class="staff-info"><strong>' + escapeAttr(ag.name) + ' (' + ag.agwaId + ') [Deleted]</strong>' +
-        '<span>Profiles: <strong>' + (ag.count || 0) + '</strong>' + (commissionEnabledState ? (' • Earned: ₹' + (ag.earnedCommission || 0) + ' • Paid: ₹' + (ag.totalPaid || 0)) : '') + '</span></div>' +
+      return '<div class="staff-row" style="opacity:0.92;background:#fff5f5;border:1px solid #fecaca;border-left:4px solid #dc2626;">' +
+        '<div class="staff-info">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+            '<strong>🤝 ' + escapeAttr(ag.name) + ' (' + escapeAttr(ag.agwaId) + ')</strong>' +
+            (ag.phone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(ag.phone) + '</span>') : '') +
+            '<span class="badge badge-red">Inactive</span>' +
+          '</div>' +
+          '<span>Profiles: <strong>' + (ag.count || 0) + '</strong>' + (commissionEnabledState ? (' • Earned: ₹' + (ag.earnedCommission || 0) + ' • Paid: ₹' + (ag.totalPaid || 0)) : '') + (ag.deactivateReason ? (' • ⚠️ ' + escapeAttr(ag.deactivateReason)) : '') + '</span>' +
+        '</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;flex-shrink:0;">' +
         '<button type="button" class="btn btn-success btn-sm" style="width:auto;margin:0;padding:5px 10px;" onclick="adminRestoreAgwaAction(this.dataset.aid,this.dataset.aname)" data-aid="' + ag.agwaId + '" data-aname="' + escapeAttr(ag.name) + '">♻️ Reactivate</button>' +
         '<button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:5px 10px;" onclick="openAgwaReport(this.dataset.aid,this.dataset.aname)" data-aid="' + ag.agwaId + '" data-aname="' + escapeAttr(ag.name) + '">📄 Report</button>' +
@@ -4765,17 +5077,34 @@ function stripParens(val) {
       });
   }
   function adminDeleteAction(profileId) {
-    showAppConfirm('🗑️ स्थायी डिलीट / Delete Profile',
-      'क्या आप ' + profileId + ' का पूरा डेटा स्थायी रूप से हटाना चाहते हैं?',
-      'Delete', async function() {
-    const res = await callBackend({ action: 'adminDeleteProfile', adminPassword: currentAdminPass, profileId });
-    if (res.ok) {
-      showToast('🗑️ ' + profileId + ' का डेटा स्थायी रूप से हटा दिया गया!');
-      await refreshAdminDashboard();
-    } else {
-      showToast('❌ ' + res.error);
-    }
-      }, true);
+    const u = (currentAdminProfiles || []).find(function(x) { return String(x.profileId || '').toUpperCase() === String(profileId || '').toUpperCase(); }) || {};
+    const activePairs = (currentAdminPairsCache || []).filter(function(pr) {
+      return String(pr.boyId || '').toUpperCase() === String(profileId || '').toUpperCase() || String(pr.girlId || '').toUpperCase() === String(profileId || '').toUpperCase();
+    }).length;
+    const photoCnt = Number(u.photoCount || 0) || 0;
+    let impHtml = '<strong>' + escapeAttr(profileId) + (u.fullName ? (' • ' + escapeAttr(u.fullName)) : '') + (u.status ? (' • ' + escapeAttr(u.status)) : '') + '</strong>';
+    if (activePairs > 0) impHtml += '<div class="pr-impact-warn">⚠️ ' + activePairs + ' active match pair(s) involve this profile.</div>';
+    if (photoCnt > 0) impHtml += '<div class="pr-impact-warn">🖼️ ' + photoCnt + ' private photo(s) will be permanently removed.</div>';
+    if (u.status && u.status !== 'Verified') impHtml += '<div class="pr-impact-tip">💡 Tip: यदि केवल जानकारी या फोटो अधूरी है, तो डिलीट के बजाय "Needs Info" का उपयोग करें।</div>';
+    showAppReasonConfirm({
+      title: '🗑️ स्थायी डिलीट / Delete Profile',
+      impactHtml: impHtml,
+      message: 'यह डेटा स्थायी रूप से हट जाएगा और Audit Log में कारण दर्ज होगा।',
+      reasonLabel: 'डिलीट करने का कारण चुनें / Select Delete Reason *',
+      reasons: PROFILE_DELETE_REASONS,
+      okLabel: '🗑️ Delete Permanently',
+      isDanger: true,
+      onOk: async function(resObj) {
+        const deleteReason = (resObj && resObj.reason) || '';
+        const res = await callBackend({ action: 'adminDeleteProfile', adminPassword: currentAdminPass, profileId: profileId, deleteReason: deleteReason });
+        if (res && res.ok) {
+          showToast('🗑️ ' + profileId + ' का डेटा स्थायी रूप से हटा दिया गया!');
+          await refreshAdminDashboard();
+        } else {
+          showToast('❌ ' + ((res && res.error) || 'Delete failed'));
+        }
+      }
+    });
   }
   async function handleChangeMasterPassword(e) {
     e.preventDefault();
@@ -4805,15 +5134,52 @@ function stripParens(val) {
   async function addStaffCredential(e) {
     e.preventDefault();
     const name = document.getElementById('newStaffName').value.trim();
+    const phoneEl = document.getElementById('newStaffPhone');
+    const phone = digitsOnly(phoneEl ? phoneEl.value : '');
     const newPass = document.getElementById('newStaffPass').value.trim();
     const role = document.getElementById('newStaffRole').value;
-    const res = await callBackend({ action: 'adminAddStaff', adminPassword: currentAdminPass, name, newPass, role });
-    if (res.ok) {
+    if (phone.length !== 10) {
+      if (phoneEl) phoneEl.classList.add('field-error');
+      showToast('⚠️ कृपया सही 10 अंकों का मोबाइल नंबर लिखें / Enter valid 10-digit mobile.');
+      return;
+    }
+    if (phoneEl) phoneEl.classList.remove('field-error');
+    const res = await callBackend({ action: 'adminAddStaff', adminPassword: currentAdminPass, name: name, phone: phone, newPass: newPass, role: role });
+    if (res && res.ok) {
       e.target.reset();
-      showAppConfirm('🔐 Coordinator Added', 'Name: ' + name + NL + 'Password (save & share now): ' + newPass + NL + 'It is encrypted in the Sheet and will not be shown again.', 'OK', null);
+      showAppConfirm('🔐 Coordinator Added', 'Name: ' + name + (res.adminId ? (' (' + res.adminId + ')') : '') + NL + 'Mobile: ' + phone + NL + 'Password (save & share now): ' + newPass + NL + 'It is encrypted in the Sheet and will not be shown again.', 'OK', null);
       await refreshAdminDashboard();
     } else {
-      showToast('❌ ' + res.error);
+      showToast('❌ ' + ((res && res.error) || 'Could not add coordinator'));
+    }
+  }
+  function openEditStaffModal(adminId, name, phone) {
+    const m = document.getElementById('staffEditModal');
+    if (!m) return;
+    document.getElementById('editStaffId').value = adminId || '';
+    document.getElementById('editStaffIdBadge').textContent = adminId || '';
+    document.getElementById('editStaffName').value = name || '';
+    document.getElementById('editStaffPhone').value = digitsOnly(phone || '');
+    m.classList.remove('hidden');
+  }
+  function closeEditStaffModal() {
+    const m = document.getElementById('staffEditModal');
+    if (m) m.classList.add('hidden');
+  }
+  async function handleSaveEditStaff(e) {
+    e.preventDefault();
+    const targetAdminId = document.getElementById('editStaffId').value.trim();
+    const name = document.getElementById('editStaffName').value.trim();
+    const phone = digitsOnly(document.getElementById('editStaffPhone').value);
+    if (!name) { showToast('⚠️ कृपया नाम दर्ज करें।'); return; }
+    if (phone && phone.length !== 10) { showToast('⚠️ कृपया सही 10 अंकों का मोबाइल नंबर लिखें।'); return; }
+    const res = await callBackend({ action: 'adminUpdateStaff', adminPassword: currentAdminPass, targetAdminId: targetAdminId, name: name, phone: phone });
+    if (res && res.ok) {
+      closeEditStaffModal();
+      showToast('✅ Coordinator विवरण अपडेट हो गया!');
+      await refreshAdminDashboard();
+    } else {
+      showToast('❌ ' + ((res && res.error) || 'Update failed'));
     }
   }
   function setCapturedAgwaRef(refVal) {
@@ -4849,31 +5215,50 @@ function stripParens(val) {
       const cleanPhone = digitsOnly(ag.phone || '').slice(-10);
       const waUrl = buildWaUrl(cleanPhone.length === 10 ? cleanPhone : '', waMsg);
       const commOn = Boolean(ag.commissionEnabled);
+      const agPhone = digitsOnly(ag.phone || '');
+      const waDirectAgwaUrl = agPhone.length === 10
+        ? buildWaUrl('91' + agPhone, buildWaMessage({ topic: 'अगुआ संपर्क', greeting: 'नमस्ते *' + String(ag.name || 'जी') + '*,', body: 'परिवार रिश्ता एडमिन की ओर से आपसे संपर्क किया जा रहा है।' }))
+        : '';
       return '<div class="pr-acc-card">' +
         '<div class="pr-acc-head" onclick="togglePrAccordion(this, event)">' +
           '<div class="pr-acc-main">' +
-            '<div class="pr-acc-title-row"><span class="pr-acc-id">🤝 ' + escapeAttr(ag.agwaId) + '</span><span class="pr-acc-name">' + escapeAttr(ag.name) + '</span></div>' +
-            '<div class="pr-acc-sub">कुल पंजीकरण: ' + (ag.count || 0) + (ag.phone ? (' • Ph: ' + escapeAttr(ag.phone)) : '') + ' • Comm: ' + (commOn ? 'ON' : 'OFF') + '</div>' +
+            '<div class="pr-acc-title-row">' +
+              '<span class="pr-acc-id">🤝 ' + escapeAttr(ag.agwaId) + '</span>' +
+              '<span class="pr-acc-name">👤 ' + escapeAttr(ag.name) + '</span>' +
+              (agPhone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(agPhone) + '</span>') : '') +
+            '</div>' +
+            '<div class="pr-acc-sub">📊 कुल पंजीकरण / Referrals: <strong>' + (ag.count || 0) + '</strong> • ' + (commOn ? '💰 Comm: ON' : 'Comm: OFF') + '</div>' +
           '</div>' +
-          '<div class="pr-acc-right"><span class="badge badge-green">Active 🟢</span><button type="button" class="pr-acc-toggle" aria-expanded="false" onclick="togglePrAccordion(this, event)">▼ Open</button></div>' +
+          '<div class="pr-acc-right">' +
+            '<span class="badge badge-green">Active</span>' +
+            (commOn ? ('<span class="badge ' + ((ag.balanceDue || 0) > 0 ? 'badge-amber' : 'badge-green') + '">Due ₹' + (ag.balanceDue || 0) + '</span>') : '') +
+            '<button type="button" class="pr-acc-toggle" aria-expanded="false" onclick="togglePrAccordion(this, event)">▼ Open</button>' +
+          '</div>' +
         '</div>' +
         '<div class="pr-acc-body">' +
-          '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;background:' + (commOn ? '#ecfdf5' : '#f8fafc') + ';border:1px solid ' + (commOn ? '#6ee7b7' : '#cbd5e1') + ';border-radius:8px;padding:6px 8px;margin-bottom:8px;">' +
-            '<span style="font-size:11.5px;font-weight:800;color:' + (commOn ? '#065f46' : '#475569') + ';">💰 Commission: ' + (commOn ? 'ON' : 'OFF') + '</span>' +
-            '<button type="button" class="btn btn-sm ' + (commOn ? 'btn-danger' : 'btn-success') + '" style="width:auto;margin:0;padding:4px 10px;font-size:11px;" onclick="toggleSingleAgwaCommission(' + SQ + ag.agwaId + SQ + ')">' + (commOn ? 'Turn OFF' : 'Turn ON') + '</button>' +
+          '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:7px 10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;">' +
+            '<div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">' +
+              '<span class="pr-contact-chip pr-contact-chip-name">👤 ' + escapeAttr(ag.name) + '</span>' +
+              (agPhone ? ('<span class="pr-contact-chip">📱 ' + escapeAttr(agPhone) + '</span>') : '') +
+            '</div>' +
+            '<div style="display:flex;align-items:center;gap:6px;">' +
+              '<span style="font-size:11.5px;font-weight:800;color:#1e293b;">💰 Comm: ' + (commOn ? 'ON' : 'OFF') + '</span>' +
+              '<button type="button" class="btn btn-sm ' + (commOn ? 'btn-danger' : 'btn-success') + '" style="width:auto;margin:0;padding:4px 10px;font-size:11px;" onclick="toggleSingleAgwaCommission(' + SQ + ag.agwaId + SQ + ')">' + (commOn ? 'Turn OFF' : 'Turn ON') + '</button>' +
+            '</div>' +
           '</div>' +
-          (commOn ? ('<div class="agwa-comm-strip" style="margin-bottom:8px;">' +
-            '<div class="agwa-comm-chip">Earned<strong>₹' + (ag.earnedCommission || 0) + '</strong></div>' +
-            '<div class="agwa-comm-chip">Paid<strong>₹' + (ag.totalPaid || 0) + '</strong></div>' +
-            '<div class="agwa-comm-chip">Due<strong>₹' + (ag.balanceDue || 0) + '</strong></div></div>') : '') +
-          '<div class="pr-acc-actions">' +
+          (commOn ? ('<div class="pr-kpi-strip">' +
+            '<div class="pr-kpi-box pr-kpi-earned"><span>Earned</span><strong>₹' + (ag.earnedCommission || 0) + '</strong></div>' +
+            '<div class="pr-kpi-box pr-kpi-paid"><span>Paid</span><strong>₹' + (ag.totalPaid || 0) + '</strong></div>' +
+            '<div class="pr-kpi-box pr-kpi-due"><span>Due</span><strong>₹' + (ag.balanceDue || 0) + '</strong></div></div>') : '') +
+          '<div class="pr-actions-compact">' +
+            '<a href="' + waUrl + '" target="_blank" class="btn btn-whatsapp btn-sm" style="text-decoration:none;">' + WA_ICON_SVG + 'Share Link</a>' +
+            (waDirectAgwaUrl ? ('<a href="' + waDirectAgwaUrl + '" target="_blank" class="btn btn-outline btn-sm" style="text-decoration:none;border-color:#16a34a;color:#15803d;">' + WA_ICON_SVG + 'Message Agwa</a>') : '') +
             '<button type="button" class="btn btn-outline btn-sm" data-aid="' + ag.agwaId + '" data-aname="' + escapeAttr(ag.name) + '" onclick="openAgwaReport(this.dataset.aid,this.dataset.aname)">📄 Report</button>' +
             '<button type="button" class="btn btn-outline btn-sm" data-aid="' + ag.agwaId + '" data-aname="' + escapeAttr(ag.name) + '" data-link="' + refLink + '" onclick="openAgwaQrModal(this.dataset.aid,this.dataset.aname,this.dataset.link)">📷 QR Code</button>' +
             '<button type="button" class="btn btn-outline btn-sm" data-link="' + refLink + '" onclick="copyAgwaLink(this.dataset.link)">📋 Copy Link</button>' +
             '<button type="button" class="btn btn-outline btn-sm" data-aid="' + ag.agwaId + '" data-aname="' + escapeAttr(ag.name) + '" data-aph="' + escapeAttr(ag.phone || '') + '" onclick="openEditAgwaModal(this.dataset.aid,this.dataset.aname,this.dataset.aph)">✏️ Edit</button>' +
             (commOn ? ('<button type="button" class="btn btn-outline btn-sm" data-aid="' + ag.agwaId + '" data-aname="' + escapeAttr(ag.name) + '" data-paid="' + (ag.totalPaid || 0) + '" data-earned="' + (ag.earnedCommission || 0) + '" onclick="promptUpdateAgwaPaid(this.dataset.aid,this.dataset.aname,this.dataset.paid,this.dataset.earned)">💰 Paid</button>') : '') +
-            '<button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c;border-color:#fca5a5;" onclick="adminDeleteAgwaAction(' + SQ + ag.agwaId + SQ + ')">Deactivate</button>' +
-            '<a href="' + waUrl + '" target="_blank" class="btn btn-whatsapp btn-sm" style="grid-column:span 2;text-decoration:none;">' + WA_ICON_SVG + 'Share on WhatsApp</a>' +
+            '<button type="button" class="btn btn-outline btn-sm" style="color:#b91c1c;border-color:#fca5a5;" data-aid="' + ag.agwaId + '" data-aname="' + escapeAttr(ag.name) + '" onclick="adminDeleteAgwaAction(this.dataset.aid, this.dataset.aname)">⏸️ Deactivate</button>' +
           '</div>' +
         '</div>' +
       '</div>';
@@ -5180,28 +5565,99 @@ function stripParens(val) {
       showToast('❌ ' + (res.error || 'Update failed'));
     }
   }
+  const AGWA_DEACTIVATE_REASONS = [
+    { value: 'Agwa No Longer Active', label: 'अगुआ अब सक्रिय नहीं हैं / Agwa No Longer Active' },
+    { value: 'Agwa Requested Removal', label: 'अगुआ ने स्वयं हटने का अनुरोध किया / Agwa Requested Removal' },
+    { value: 'Duplicate Agwa Account', label: 'डुप्लिकेट अगुआ खाता / Duplicate Agwa Account' },
+    { value: 'Incorrect Info or Complaint', label: 'गलत जानकारी या शिकायत / Incorrect Info or Complaint' },
+    { value: 'Test or Trial Account', label: 'टेस्ट या ट्रायल खाता / Test or Trial Account' }
+  ];
+  const STAFF_REVOKE_REASONS = [
+    { value: 'Temporary Leave or Break', label: 'अस्थायी अवकाश या ब्रेक / Temporary Leave or Break' },
+    { value: 'Role Ended or Changed', label: 'जिम्मेदारी समाप्त या भूमिका बदली / Role Ended or Changed' },
+    { value: 'Security or Password Leak Concern', label: 'सुरक्षा या पासवर्ड लीक की आशंका / Security or Password Leak Concern' },
+    { value: 'Inactive Coordinator', label: 'निष्क्रिय समन्वयक / Inactive Coordinator' },
+    { value: 'Test or Trial Account', label: 'टेस्ट या ट्रायल खाता / Test or Trial Account' }
+  ];
   function adminDeleteAgwaAction(agwaId, agwaName) {
-    showAppConfirm('🗑️ Remove Agwa from List',
-      agwaName + ' (' + agwaId + ') को Admin लिस्ट से हटाएं? इनका पुराना डेटा व रिपोर्ट रिकॉर्ड Google Sheet में सुरक्षित रहेंगे, और ज़रूरत होने पर इन्हें फिर से जोड़ा जा सकेगा।',
-      'Remove / Delete', async function() {
-        const res = await callBackend({ action: 'adminDeleteAgwa', adminPassword: currentAdminPass, agwaId: agwaId });
-        if (res.ok) {
-          showToast('🗑️ ' + agwaName + ' लिस्ट से हट गए (डेटा बैकएंड में सुरक्षित है)');
+    const ag = (currentAdminAgwasCache || []).find(function(x) { return String(x.agwaId || '').toUpperCase() === String(agwaId || '').toUpperCase(); }) || {};
+    const dispName = agwaName || ag.name || agwaId;
+    const dueAmt = Math.max(0, Number(ag.balanceDue || 0) || 0);
+    const openHelp = (currentAdminHelpRequests || []).filter(function(hr) {
+      return String(hr.assignedAgwaId || '').toUpperCase() === String(agwaId || '').toUpperCase() && hr.status !== 'DONE';
+    }).length;
+    let impHtml = '<strong>🤝 ' + escapeAttr(dispName) + ' (' + escapeAttr(agwaId) + ')</strong>' +
+      '<div>• कुल संदर्भ / Total Referrals: <strong>' + (ag.count || 0) + '</strong> (सभी परिवार प्रोफ़ाइल व इतिहास 100% सुरक्षित रहेंगे)</div>';
+    if (dueAmt > 0) impHtml += '<div class="pr-impact-warn">⚠️ Unpaid Commission Due: ₹' + dueAmt + '</div>';
+    if (openHelp > 0) impHtml += '<div class="pr-impact-warn">⚠️ ' + openHelp + ' open Help Request(s) are currently assigned to this Agwa.</div>';
+    showAppReasonConfirm({
+      title: '⏸️ Deactivate Agwa / अगुआ निष्क्रिय करें',
+      impactHtml: impHtml,
+      message: 'निष्क्रिय करने के बाद इन्हें कभी भी "Show Inactive Agwas" से ♻️ Reactivate किया जा सकेगा।',
+      extraCheckLabel: openHelp > 0 ? ('Move ' + openHelp + ' open Help Request(s) back to Admin / General pool automatically') : '',
+      extraCheckDefault: true,
+      reasonLabel: 'निष्क्रिय करने का कारण चुनें / Select Deactivate Reason *',
+      reasons: AGWA_DEACTIVATE_REASONS,
+      okLabel: '⏸️ Deactivate Agwa',
+      isDanger: true,
+      onOk: async function(resObj) {
+        const reason = (resObj && resObj.reason) || '';
+        const unassignHelpRequests = Boolean(resObj && resObj.extraChecked);
+        const res = await callBackend({ action: 'adminDeleteAgwa', adminPassword: currentAdminPass, agwaId: agwaId, reason: reason, unassignHelpRequests: unassignHelpRequests });
+        if (res && res.ok) {
+          showToast('⏸️ ' + dispName + ' निष्क्रिय हो गए (Show Inactive Agwas में सुरक्षित)');
           await refreshAdminDashboard();
         } else {
-          showToast('❌ ' + (res.error || 'Delete failed'));
+          showToast('❌ ' + ((res && res.error) || 'Deactivate failed'));
         }
-      }, true);
+      }
+    });
   }
   async function adminToggleStaffAction(targetAdminId) {
-    const ok = await showAppConfirm('🔐 Coordinator Status / पासवर्ड स्थिति', 'क्या आप ' + targetAdminId + ' का लॉगिन एक्सेस चालू/बंद करना चाहते हैं?');
-    if (!ok) return;
-    const res = await callBackend({ action: 'adminToggleStaff', adminPassword: currentAdminPass, targetAdminId });
-    if (res.ok) {
-      showToast('✅ स्टाफ पासवर्ड स्थिति अपडेट हो गई');
-      await refreshAdminDashboard();
+    const st = (currentAdminStaffCache || []).find(function(x) { return String(x.adminId || '').toUpperCase() === String(targetAdminId || '').toUpperCase(); }) || {};
+    const stName = st.name || targetAdminId;
+    const stRole = st.role || 'Coordinator';
+    const isCurrentlyActive = (st.active !== undefined) ? Boolean(st.active) : true;
+    if (isCurrentlyActive) {
+      const impHtml = '<strong>🛡️ ' + escapeAttr(stName) + ' (' + escapeAttr(targetAdminId) + ') • ' + escapeAttr(stRole) + '</strong>' +
+        '<div>• लॉगिन एक्सेस तुरंत बंद हो जाएगा।</div>' +
+        '<div>• पुराने सत्यापन व Audit Log 100% सुरक्षित रहेंगे, और आप कभी भी एक्सेस पुनः चालू कर सकते हैं।</div>';
+      showAppReasonConfirm({
+        title: '⏸️ Revoke Coordinator Access / समन्वयक एक्सेस बंद करें',
+        impactHtml: impHtml,
+        message: '',
+        reasonLabel: 'एक्सेस बंद करने का कारण चुनें / Select Revoke Reason *',
+        reasons: STAFF_REVOKE_REASONS,
+        okLabel: '⏸️ Revoke Access',
+        isDanger: true,
+        onOk: async function(resObj) {
+          const reason = (resObj && resObj.reason) || '';
+          const res = await callBackend({ action: 'adminToggleStaff', adminPassword: currentAdminPass, targetAdminId: targetAdminId, reason: reason });
+          if (res && res.ok) {
+            showToast('⏸️ ' + stName + ' का एक्सेस बंद कर दिया गया');
+            await refreshAdminDashboard();
+          } else {
+            showToast('❌ ' + ((res && res.error) || 'Revoke failed'));
+          }
+        }
+      });
     } else {
-      showToast('❌ ' + res.error);
+      const prevReason = st.revokeReason ? (NL + 'पिछला कारण / Previous Revoke Reason: ' + st.revokeReason) : '';
+      const ok = await showAppConfirm(
+        '♻️ Restore Coordinator Access / समन्वयक एक्सेस पुनः चालू करें',
+        '🛡️ ' + stName + ' (' + targetAdminId + ') • ' + stRole + NL + 'इनका लॉगिन एक्सेस तुरंत पुनः चालू हो जाएगा और पुराना पासवर्ड फिर से काम करेगा।' + prevReason,
+        '♻️ Restore Access',
+        null,
+        false
+      );
+      if (!ok) return;
+      const res = await callBackend({ action: 'adminToggleStaff', adminPassword: currentAdminPass, targetAdminId: targetAdminId, reason: '' });
+      if (res && res.ok) {
+        showToast('♻️ ' + stName + ' का एक्सेस पुनः चालू हो गया');
+        await refreshAdminDashboard();
+      } else {
+        showToast('❌ ' + ((res && res.error) || 'Restore failed'));
+      }
     }
   }
   function checkMagicLinkParams() {
@@ -6016,12 +6472,12 @@ function stripParens(val) {
     const nowIso = new Date().toISOString();
     const nowIst = new Date().toLocaleString('en-IN') + ' IST';
     const boys = [
-      { profileId: 'DB001', filledBy: 'Self', contactName: 'Ramesh Prasad', fatherName: 'Ramesh Prasad', brothers: '1', sisters: '1', fullName: 'Rohit Kumar', age: '26', height: '5 ft 8 in', caste: 'Yadav', village: 'Shahkund', postOffice: 'Shahkund', block: 'Shahkund', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'B.Tech', occupation: 'Software Engineer', phone: '9000000001', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Rohit Kumar', '#fef3c7')], token: 'sb_tok_db001', status: 'Verified', createdAt: nowIso, religion: 'Hindu', dob: '1999-04-12', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '8-10 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: 'AGW01', refAgwaName: 'Rajesh Agwa', refAgwaPhone: '9000000099', staffNote: '', extraQualifications: 'MBA', verifiedBy: 'ADM01', verifiedAt: nowIso, consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst },
-      { profileId: 'DB002', filledBy: 'Parents', contactName: 'Suresh Singh', fatherName: 'Suresh Singh', brothers: '2', sisters: '0', fullName: 'Ankit Singh', age: '27', height: '5 ft 10 in', caste: 'Rajput', village: 'Sultanganj', postOffice: 'Sultanganj', block: 'Sultanganj', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'B.Com', occupation: 'Bank Officer', phone: '9000000002', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Ankit Singh', '#ffedd5')], token: 'sb_tok_db002', status: 'Pending Verification', createdAt: nowIso, religion: 'Hindu', dob: '1998-09-20', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '6-8 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: 'AGW01', refAgwaName: 'Rajesh Agwa', refAgwaPhone: '9000000099', staffNote: '', extraQualifications: 'Tally', verifiedBy: '', verifiedAt: '', consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst }
+      { profileId: 'DB001', filledBy: 'Self', contactName: 'Ramesh Prasad', fatherName: 'Ramesh Prasad', brothers: '1', sisters: '1', familyType: 'संयुक्त परिवार / Joint', fullName: 'Rohit Kumar', age: '26', height: '5 ft 8 in', caste: 'Yadav', village: 'Dariyapur', postOffice: 'Shahkund', block: 'Shahkund', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'B.Tech', occupation: 'Software Engineer', phone: '9000000001', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Rohit Kumar', '#fef3c7')], token: 'sb_tok_db001', status: 'Verified', createdAt: nowIso, religion: 'Hindu', dob: '1999-04-12', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '8-10 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: 'AGW01', refAgwaName: 'Rajesh Agwa', refAgwaPhone: '9000000099', staffNote: '', extraQualifications: 'MBA', verifiedBy: 'ADM01', verifiedAt: nowIso, consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst },
+      { profileId: 'DB002', filledBy: 'Parents', contactName: 'Suresh Singh', fatherName: 'Suresh Singh', brothers: '2', sisters: '0', familyType: 'एकल परिवार / Nuclear', fullName: 'Ankit Singh', age: '27', height: '5 ft 10 in', caste: 'Rajput', village: 'Mirhatti', postOffice: 'Sultanganj', block: 'Sultanganj', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'B.Com', occupation: 'Bank Officer', phone: '9000000002', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Ankit Singh', '#ffedd5')], token: 'sb_tok_db002', status: 'Pending Verification', createdAt: nowIso, religion: 'Hindu', dob: '1998-09-20', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '6-8 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: 'AGW01', refAgwaName: 'Rajesh Agwa', refAgwaPhone: '9000000099', staffNote: '', extraQualifications: 'Tally', verifiedBy: '', verifiedAt: '', consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst }
     ];
     const girls = [
-      { profileId: 'DG001', filledBy: 'Parents', contactName: 'Ashok Yadav', fatherName: 'Ashok Yadav', brothers: '1', sisters: '1', fullName: 'Priya Kumari', age: '23', height: '5 ft 3 in', caste: 'Yadav', village: 'Nathnagar', postOffice: 'Nathnagar', block: 'Nathnagar', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'M.A.', occupation: 'Government Teacher', phone: '9000000011', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Priya Kumari', '#fce7f3')], token: 'sb_tok_dg001', status: 'Verified', createdAt: nowIso, religion: 'Hindu', dob: '2002-05-15', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '4-6 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: 'AGW01', refAgwaName: 'Rajesh Agwa', refAgwaPhone: '9000000099', staffNote: '', extraQualifications: 'B.Ed', verifiedBy: 'ADM01', verifiedAt: nowIso, consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst },
-      { profileId: 'DG002', filledBy: 'Parents', contactName: 'Rajendra Singh', fatherName: 'Rajendra Singh', brothers: '1', sisters: '0', fullName: 'Pooja Singh', age: '24', height: '5 ft 4 in', caste: 'Rajput', village: 'Kahalgaon', postOffice: 'Kahalgaon', block: 'Kahalgaon', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'B.Sc', occupation: 'Bank Executive', phone: '9000000012', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Pooja Singh', '#ede9fe')], token: 'sb_tok_dg002', status: 'Pending Verification', createdAt: nowIso, religion: 'Hindu', dob: '2001-08-24', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '4-5 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: '', refAgwaName: '', refAgwaPhone: '', staffNote: '', extraQualifications: 'DCA', verifiedBy: '', verifiedAt: '', consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst }
+      { profileId: 'DG001', filledBy: 'Parents', contactName: 'Ashok Yadav', fatherName: 'Ashok Yadav', brothers: '1', sisters: '1', familyType: 'संयुक्त परिवार / Joint', fullName: 'Priya Kumari', age: '23', height: '5 ft 3 in', caste: 'Yadav', village: 'Champaknagar', postOffice: 'Nathnagar', block: 'Nathnagar', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'M.A.', occupation: 'Government Teacher', phone: '9000000011', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Priya Kumari', '#fce7f3')], token: 'sb_tok_dg001', status: 'Verified', createdAt: nowIso, religion: 'Hindu', dob: '2002-05-15', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '4-6 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: 'AGW01', refAgwaName: 'Rajesh Agwa', refAgwaPhone: '9000000099', staffNote: '', extraQualifications: 'B.Ed', verifiedBy: 'ADM01', verifiedAt: nowIso, consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst },
+      { profileId: 'DG002', filledBy: 'Parents', contactName: 'Rajendra Singh', fatherName: 'Rajendra Singh', brothers: '1', sisters: '0', familyType: 'एकल परिवार / Nuclear', fullName: 'Pooja Singh', age: '24', height: '5 ft 4 in', caste: 'Rajput', village: 'Ekchari', postOffice: 'Kahalgaon', block: 'Kahalgaon', district: 'Bhagalpur', state: 'Bihar / बिहार', education: 'B.Sc', occupation: 'Bank Executive', phone: '9000000012', pin: '1111', photoCount: 1, photos: [makeSandboxSamplePhotoDataUrl('Pooja Singh', '#ede9fe')], token: 'sb_tok_dg002', status: 'Pending Verification', createdAt: nowIso, religion: 'Hindu', dob: '2001-08-24', maritalStatus: 'Unmarried / अविवाहित', annualIncome: '4-5 Lakh', preferredLocation: 'Same State / एक ही राज्य', refAgwaId: '', refAgwaName: '', refAgwaPhone: '', staffNote: '', extraQualifications: 'DCA', verifiedBy: '', verifiedAt: '', consentStatus: 'ACCEPTED', consentVersion: LEGAL_CONSENT_VERSION, consentTimestampIst: nowIst }
     ];
     const pairs = [
       { pairId: 'TRN-M1001', boyId: 'DB001', girlId: 'DG001', score: '92', ageGap: '3', regionTag: 'Same District', pushedBoy: 'YES', pushedGirl: 'YES', boyResp: 'Pending', girlResp: 'Pending', unlocked: 'NO', updatedAt: nowIso, notes: 'Sandbox Demo Pair' }
@@ -6035,11 +6491,11 @@ function stripParens(val) {
       ],
       removals: [],
       staff: [
-        { adminId: 'ADM01', name: 'Master Admin (Sandbox)', password: 'admin123', role: 'Master Owner', active: true, isMaster: true, email: SUPPORT_EMAIL },
-        { adminId: 'COORD01', name: 'Coordinator-1 (Sandbox)', password: 'coord111', role: 'Verification Coordinator', active: true, isMaster: false, email: SUPPORT_EMAIL }
+        { adminId: 'ADM01', name: 'Master Admin (Sandbox)', password: 'admin123', role: 'Master Owner', active: true, isMaster: true, email: SUPPORT_EMAIL, phone: '9000000000', revokeReason: '' },
+        { adminId: 'COORD01', name: 'Coordinator-1 (Sandbox)', password: 'coord111', role: 'Verification Coordinator', active: true, isMaster: false, email: SUPPORT_EMAIL, phone: '9000000091', revokeReason: '' }
       ],
       agwas: [
-        { agwaId: 'AGW01', name: 'Rajesh Agwa', phone: '9000000099', village: 'Shahkund', district: 'Bhagalpur', active: true, deleted: false, commissionEnabled: true, paidAmount: 0 }
+        { agwaId: 'AGW01', name: 'Rajesh Agwa', phone: '9000000099', village: 'Shahkund', district: 'Bhagalpur', active: true, deleted: false, commissionEnabled: true, totalPaid: 0, paidAmount: 0, deactivateReason: '' }
       ],
       audit: [
         { timestamp: nowIso, actor: 'SANDBOX', action: 'INIT', details: 'Isolated Training Sandbox started — zero writes to live Google Sheet.' }
@@ -6266,7 +6722,18 @@ function stripParens(val) {
         marriedArchive: st.isMaster ? SANDBOX_DB.archive : [],
         removalRequests: SANDBOX_DB.removals,
         staff: st.isMaster ? SANDBOX_DB.staff : [],
-        agwas: st.isMaster ? SANDBOX_DB.agwas.filter(function(a) { return !a.deleted; }) : [],
+        agwas: st.isMaster ? SANDBOX_DB.agwas.filter(function(a) { return !a.deleted; }).map(function(a) {
+          const cnt = all.filter(function(u) { return String(u.refAgwaId || '').toUpperCase() === a.agwaId; }).length;
+          const earned = SANDBOX_DB.archive.reduce(function(acc, ar) { return acc + (String(ar.boyRefAgwaId || '').toUpperCase() === a.agwaId ? (Number(ar.boyCommission || 0) || 0) : 0) + (String(ar.girlRefAgwaId || '').toUpperCase() === a.agwaId ? (Number(ar.girlCommission || 0) || 0) : 0); }, 0);
+          const paid = Number(a.totalPaid || a.paidAmount || 0) || 0;
+          return Object.assign({}, a, { count: cnt, earnedCommission: earned, totalPaid: paid, balanceDue: Math.max(0, earned - paid) });
+        }) : [],
+        deletedAgwas: st.isMaster ? SANDBOX_DB.agwas.filter(function(a) { return a.deleted; }).map(function(a) {
+          const cnt = all.filter(function(u) { return String(u.refAgwaId || '').toUpperCase() === a.agwaId; }).length;
+          return Object.assign({}, a, { count: cnt });
+        }) : [],
+        helpNewCount: (SANDBOX_DB.helpRequests || []).filter(function(hr) { return hr.status === 'NEW'; }).length,
+        helpRequests: (SANDBOX_DB.helpRequests || []).slice(),
         commissionEnabled: SANDBOX_DB.commissionEnabled
       };
     }
@@ -6453,13 +6920,188 @@ function stripParens(val) {
     if (act === 'adminRefreshAutoMatches') {
       return { ok: true, created: 0, totalPairs: SANDBOX_DB.pairs.length };
     }
-    if (act === 'adminToggleAgwaCommission' || act === 'adminSetAgwaPaid' || act === 'adminUpdateAgwa' || act === 'adminDeleteAgwa' || act === 'adminRestoreAgwa') {
-      return { ok: true, commissionEnabled: true, agwaId: String(payload.agwaId || 'AGW01') };
+    if (act === 'adminAddStaff') {
+      const nm = String(payload.name || '').trim();
+      const np = String(payload.newPass || '').trim();
+      const ph = digitsOnly(payload.phone || '');
+      const rl = String(payload.role || 'Verify & Push Only').trim();
+      if (!nm || !np) return { ok: false, error: 'नाम और पासवर्ड दोनों अनिवार्य हैं।' };
+      if (SANDBOX_DB.staff.some(function(s) { return s.password === np; })) return { ok: false, error: 'यह पासवर्ड पहले से उपयोग में है।' };
+      const maxN = SANDBOX_DB.staff.reduce(function(mx, s) {
+        const idU = String(s.adminId || '').toUpperCase(); const numP = idU.indexOf('COORD') === 0 ? parseInt(digitsOnly(idU), 10) : 0;
+        return Math.max(mx, isNaN(numP) ? 0 : numP);
+      }, 0);
+      const newId = 'COORD' + String(maxN + 1).padStart(2, '0');
+      SANDBOX_DB.staff.push({ adminId: newId, name: nm, password: np, role: rl, active: true, isMaster: false, email: '', phone: ph, revokeReason: '' });
+      SANDBOX_DB.audit.unshift({ timestamp: new Date().toISOString(), actor: 'ADM01', action: 'adminAddStaff', details: newId + ' ' + nm });
+      return { ok: true, adminId: newId, phone: ph };
+    }
+    if (act === 'adminUpdateStaff') {
+      const tid = String(payload.targetAdminId || '').trim().toUpperCase();
+      const hit = SANDBOX_DB.staff.find(function(s) { return String(s.adminId || '').toUpperCase() === tid; });
+      if (!hit) return { ok: false, error: 'Staff not found.' };
+      if (payload.name) hit.name = String(payload.name).trim();
+      hit.phone = digitsOnly(payload.phone || '');
+      SANDBOX_DB.audit.unshift({ timestamp: new Date().toISOString(), actor: 'ADM01', action: 'adminUpdateStaff', details: tid + ' -> ' + hit.name });
+      return { ok: true, adminId: tid, name: hit.name, phone: hit.phone };
+    }
+    if (act === 'adminToggleStaff') {
+      const tid = String(payload.targetAdminId || '').trim().toUpperCase();
+      const hit = SANDBOX_DB.staff.find(function(s) { return String(s.adminId || '').toUpperCase() === tid; });
+      if (!hit) return { ok: false, error: 'Staff not found.' };
+      if (hit.isMaster) return { ok: false, error: 'Master Admin को बंद नहीं किया जा सकता।' };
+      hit.active = !hit.active;
+      hit.revokeReason = hit.active ? '' : String(payload.reason || '').trim();
+      SANDBOX_DB.audit.unshift({ timestamp: new Date().toISOString(), actor: 'ADM01', action: hit.active ? 'RESTORE_STAFF' : 'REVOKE_STAFF', details: tid + (hit.revokeReason ? (' | Reason: ' + hit.revokeReason) : '') });
+      return { ok: true, adminId: tid, active: hit.active, revokeReason: hit.revokeReason };
+    }
+    if (act === 'adminChangeMasterPassword') {
+      const np = String(payload.newPass || '').trim();
+      if (np.length < 4) return { ok: false, error: 'नया पासवर्ड कम से कम 4 अक्षरों का होना चाहिए।' };
+      const mAdm = SANDBOX_DB.staff.find(function(s) { return s.isMaster; });
+      if (mAdm) mAdm.password = np;
+      return { ok: true };
+    }
+    if (act === 'adminAddAgwa') {
+      const nm = String(payload.name || '').trim();
+      const ph = digitsOnly(payload.phone || '');
+      if (!nm) return { ok: false, error: 'कृपया अगुआ (Agwa) का नाम लिखें।' };
+      const maxA = SANDBOX_DB.agwas.reduce(function(mx, a) {
+        const idU = String(a.agwaId || '').toUpperCase(); const numP = idU.indexOf('AGW') === 0 ? parseInt(digitsOnly(idU), 10) : 0;
+        return Math.max(mx, isNaN(numP) ? 0 : numP);
+      }, 0);
+      const aid = 'AGW' + String(maxA + 1).padStart(2, '0');
+      SANDBOX_DB.agwas.push({ agwaId: aid, name: nm, phone: ph, active: true, deleted: false, commissionEnabled: SANDBOX_DB.commissionEnabled, totalPaid: 0, paidAmount: 0, deactivateReason: '' });
+      SANDBOX_DB.audit.unshift({ timestamp: new Date().toISOString(), actor: 'ADM01', action: 'adminAddAgwa', details: aid + ' ' + nm });
+      return { ok: true, agwaId: aid, name: nm, phone: ph };
+    }
+    if (act === 'adminUpdateAgwa') {
+      const aid = String(payload.agwaId || '').trim().toUpperCase();
+      const hit = SANDBOX_DB.agwas.find(function(a) { return String(a.agwaId || '').toUpperCase() === aid; });
+      if (!hit) return { ok: false, error: 'Agwa not found.' };
+      if (payload.name) hit.name = String(payload.name).trim();
+      if (payload.phone !== undefined) hit.phone = digitsOnly(payload.phone);
+      return { ok: true, agwaId: aid, name: hit.name, phone: hit.phone };
+    }
+    if (act === 'adminToggleAgwa') {
+      const aid = String(payload.agwaId || '').trim().toUpperCase();
+      const hit = SANDBOX_DB.agwas.find(function(a) { return String(a.agwaId || '').toUpperCase() === aid; });
+      if (!hit) return { ok: false, error: 'Agwa not found.' };
+      hit.active = !hit.active;
+      return { ok: true, agwaId: aid, active: hit.active };
+    }
+    if (act === 'adminToggleAgwaCommission') {
+      const aid = String(payload.agwaId || '').trim().toUpperCase();
+      const hit = SANDBOX_DB.agwas.find(function(a) { return String(a.agwaId || '').toUpperCase() === aid; });
+      if (hit) hit.commissionEnabled = (payload.enabled !== undefined) ? Boolean(payload.enabled) : !hit.commissionEnabled;
+      return { ok: true, agwaId: aid, commissionEnabled: Boolean(hit && hit.commissionEnabled) };
+    }
+    if (act === 'adminToggleCommission') {
+      SANDBOX_DB.commissionEnabled = Boolean(payload.enabled);
+      return { ok: true, commissionEnabled: SANDBOX_DB.commissionEnabled };
+    }
+    if (act === 'adminSetAgwaPaid') {
+      const aid = String(payload.agwaId || '').trim().toUpperCase();
+      const hit = SANDBOX_DB.agwas.find(function(a) { return String(a.agwaId || '').toUpperCase() === aid; });
+      const amt = Math.max(0, Math.round(Number(payload.totalPaid || 0) || 0));
+      if (hit) { hit.totalPaid = amt; hit.paidAmount = amt; }
+      return { ok: true, agwaId: aid, totalPaid: amt };
+    }
+    if (act === 'adminDeleteAgwa') {
+      const aid = String(payload.agwaId || '').trim().toUpperCase();
+      const hit = SANDBOX_DB.agwas.find(function(a) { return String(a.agwaId || '').toUpperCase() === aid; });
+      if (!hit) return { ok: false, error: 'Agwa not found.' };
+      hit.active = false;
+      hit.deleted = true;
+      hit.deactivateReason = String(payload.reason || '').trim();
+      let unCnt = 0;
+      if (payload.unassignHelpRequests) {
+        (SANDBOX_DB.helpRequests || []).forEach(function(hr) {
+          if (String(hr.assignedAgwaId || '').toUpperCase() === aid && hr.status !== 'DONE') {
+            hr.assignedAgwaId = '';
+            hr.assignedAgwaName = '';
+            unCnt++;
+          }
+        });
+      }
+      SANDBOX_DB.audit.unshift({ timestamp: new Date().toISOString(), actor: 'ADM01', action: 'DEACTIVATE_AGWA', details: aid + (hit.deactivateReason ? (' | Reason: ' + hit.deactivateReason) : '') });
+      return { ok: true, agwaId: aid, reason: hit.deactivateReason, unassignedHelpCount: unCnt };
+    }
+    if (act === 'adminRestoreAgwa') {
+      const aid = String(payload.agwaId || '').trim().toUpperCase();
+      const hit = SANDBOX_DB.agwas.find(function(a) { return String(a.agwaId || '').toUpperCase() === aid; });
+      if (!hit) return { ok: false, error: 'Agwa not found.' };
+      hit.deleted = false;
+      hit.active = true;
+      hit.deactivateReason = '';
+      SANDBOX_DB.audit.unshift({ timestamp: new Date().toISOString(), actor: 'ADM01', action: 'REACTIVATE_AGWA', details: aid });
+      return { ok: true, agwaId: aid };
+    }
+    if (act === 'adminDeleteProfile') {
+      const pid = String(payload.profileId || '').trim().toUpperCase();
+      const rsn = String(payload.deleteReason || '').trim();
+      SANDBOX_DB.boys = SANDBOX_DB.boys.filter(function(x) { return String(x.profileId || '').toUpperCase() !== pid; });
+      SANDBOX_DB.girls = SANDBOX_DB.girls.filter(function(x) { return String(x.profileId || '').toUpperCase() !== pid; });
+      SANDBOX_DB.pairs = SANDBOX_DB.pairs.filter(function(pr) { return String(pr.boyId || '').toUpperCase() !== pid && String(pr.girlId || '').toUpperCase() !== pid; });
+      SANDBOX_DB.removals = SANDBOX_DB.removals.filter(function(r) { return String(r.profileId || '').toUpperCase() !== pid; });
+      SANDBOX_DB.audit.unshift({ timestamp: new Date().toISOString(), actor: 'ADM01', action: 'DELETE_PROFILE', details: pid + (rsn ? (' | Reason: ' + rsn) : '') });
+      return { ok: true, profileId: pid, deleteReason: rsn };
+    }
+    if (act === 'adminMarkMarried') {
+      const prId = String(payload.pairId || '').trim();
+      const pr = SANDBOX_DB.pairs.find(function(x) { return x.pairId === prId; });
+      if (pr) {
+        const b = SANDBOX_DB.boys.find(function(x) { return x.profileId === pr.boyId; }) || {};
+        const g = SANDBOX_DB.girls.find(function(x) { return x.profileId === pr.girlId; }) || {};
+        SANDBOX_DB.archive.unshift({ pairId: prId, boyId: pr.boyId, boyName: b.fullName || pr.boyId, boyPhone: b.phone || '', girlId: pr.girlId, girlName: g.fullName || pr.girlId, girlPhone: g.phone || '', archivedAt: new Date().toISOString(), archivedBy: 'ADM01', boyRefAgwaId: b.refAgwaId || '', boyRefAgwaName: b.refAgwaName || '', girlRefAgwaId: g.refAgwaId || '', girlRefAgwaName: g.refAgwaName || '', boyCommission: '1000', girlCommission: '0' });
+        SANDBOX_DB.pairs = SANDBOX_DB.pairs.filter(function(x) { return x.pairId !== prId; });
+      }
+      return { ok: true, pairId: prId };
+    }
+    if (act === 'adminAssignHelpRequest') {
+      const rid = String(payload.requestId || '').trim();
+      const aid = String(payload.agwaId || '').trim().toUpperCase();
+      const hr = (SANDBOX_DB.helpRequests || []).find(function(x) { return x.requestId === rid; });
+      if (!hr) return { ok: false, error: 'Help request not found.' };
+      if (aid) {
+        const ag = SANDBOX_DB.agwas.find(function(a) { return String(a.agwaId || '').toUpperCase() === aid && a.active && !a.deleted; });
+        if (!ag) return { ok: false, error: 'Active Agwa not found.' };
+        hr.assignedAgwaId = ag.agwaId;
+        hr.assignedAgwaName = ag.name;
+      } else {
+        hr.assignedAgwaId = '';
+        hr.assignedAgwaName = '';
+      }
+      SANDBOX_DB.audit.unshift({ timestamp: new Date().toISOString(), actor: 'ADM01', action: 'ASSIGN_HELP_REQUEST', details: rid + ' -> ' + (hr.assignedAgwaId || 'UNASSIGNED') });
+      return { ok: true, requestId: rid, assignedAgwaId: hr.assignedAgwaId, assignedAgwaName: hr.assignedAgwaName };
+    }
+    if (act === 'userUpdateNeedsInfoProfile') {
+      const pid = String(payload.profileId || '').trim().toUpperCase();
+      const hit = SANDBOX_DB.boys.concat(SANDBOX_DB.girls).find(function(x) { return String(x.profileId || '').toUpperCase() === pid; });
+      if (!hit) return { ok: false, error: 'Profile not found.' };
+      ['fullName', 'fatherName', 'education', 'extraQualifications', 'occupation', 'annualIncome', 'village', 'district'].forEach(function(k) {
+        if (payload[k] !== undefined && String(payload[k]).trim()) hit[k] = String(payload[k]).trim();
+      });
+      hit.status = 'Pending Verification';
+      hit.staffNote = '';
+      return { ok: true, profileId: pid };
+    }
+    if (act === 'getQrDataUrl') {
+      const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="220" height="220"><rect width="220" height="220" fill="#fff"/><rect x="14" y="14" width="56" height="56" fill="#1e293b"/><rect x="24" y="24" width="36" height="36" fill="#fff"/><rect x="32" y="32" width="20" height="20" fill="#7f1d1d"/><rect x="150" y="14" width="56" height="56" fill="#1e293b"/><rect x="160" y="24" width="36" height="36" fill="#fff"/><rect x="168" y="32" width="20" height="20" fill="#7f1d1d"/><rect x="14" y="150" width="56" height="56" fill="#1e293b"/><rect x="24" y="160" width="36" height="36" fill="#fff"/><rect x="32" y="168" width="20" height="20" fill="#7f1d1d"/><text x="110" y="118" text-anchor="middle" font-size="13" font-weight="bold" fill="#7f1d1d">SANDBOX QR</text></svg>';
+      return { ok: true, dataUrl: 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg) };
     }
     if (act === 'adminGetAgwaReport') {
-      return { ok: true, agwa: { agwaId: 'AGW01', name: 'Rajesh Agwa' }, summary: { total: 2, pending: 0, active: 2, married: 0, rejected: 0 }, rows: [] };
+      const aid = String(payload.agwaId || 'AGW01').trim().toUpperCase();
+      const ag = SANDBOX_DB.agwas.find(function(a) { return String(a.agwaId || '').toUpperCase() === aid; }) || { agwaId: aid, name: 'Agwa' };
+      const allU = SANDBOX_DB.boys.concat(SANDBOX_DB.girls).filter(function(u) { return String(u.refAgwaId || '').toUpperCase() === aid; });
+      return { ok: true, agwa: ag, summary: { total: allU.length, pending: allU.filter(function(u){return u.status !== 'Verified';}).length, active: allU.filter(function(u){return u.status === 'Verified';}).length, married: 0, rejected: 0 }, rows: allU };
     }
     if (act === 'requestProfileRemoval') {
+      const pid = String(payload.profileId || '').trim().toUpperCase();
+      const u = SANDBOX_DB.boys.concat(SANDBOX_DB.girls).find(function(x) { return String(x.profileId || '').toUpperCase() === pid; }) || {};
+      if (!SANDBOX_DB.removals.some(function(r) { return String(r.profileId || '').toUpperCase() === pid; })) {
+        SANDBOX_DB.removals.push({ profileId: pid, fullName: payload.fullName || u.fullName || pid, phone: u.phone || '', requestedAt: new Date().toISOString(), status: 'Pending', reason: String(payload.reason || '').trim() });
+      }
       return { ok: true, status: 'REMOVAL_REQUESTED' };
     }
     if (act === 'recoverProfileId') {
@@ -7268,18 +7910,30 @@ function stripParens(val) {
       return '<div class="pr-acc-card' + (isDone ? ' done' : '') + '">' +
         '<div class="pr-acc-head" onclick="togglePrAccordion(this, event)">' +
           '<div class="pr-acc-main">' +
-            '<div class="pr-acc-title-row"><span class="pr-acc-id">' + gIcon + ' ' + escapeAttr(hr.requestId || 'REQ') + '</span><span class="pr-acc-name">' + escapeAttr(hr.name) + '</span></div>' +
-            '<div class="pr-acc-sub">📱 ' + escapeAttr(hr.phone) + (hr.villageDistrict ? (' • 📍 ' + escapeAttr(hr.villageDistrict)) : '') + (isAdminView ? (' • ' + assignedText) : '') + '</div>' +
+            '<div class="pr-acc-title-row"><span class="pr-acc-id">' + gIcon + ' ' + escapeAttr(hr.requestId || 'REQ') + '</span><span class="pr-acc-name">👤 ' + escapeAttr(hr.name) + '</span><span class="pr-contact-chip">📱 ' + escapeAttr(hr.phone || '-') + '</span></div>' +
+            '<div class="pr-acc-sub">' + (hr.villageDistrict ? ('📍 ' + escapeAttr(hr.villageDistrict) + ' • ') : '') + (isAdminView ? assignedText : (hr.createdAt || '')) + '</div>' +
           '</div>' +
           '<div class="pr-acc-right"><span class="help-req-badge ' + badgeCls + '">' + escapeAttr(hr.status || 'NEW') + '</span><button type="button" class="pr-acc-toggle" aria-expanded="false" onclick="togglePrAccordion(this, event)">▼ Open</button></div>' +
         '</div>' +
         '<div class="pr-acc-body">' +
           '<div class="pr-acc-grid">' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Registration For</span><span class="pr-acc-val">' + gBadge + '</span></div>' +
-            '<div class="pr-acc-cell"><span class="pr-acc-lbl">Phone &amp; Time</span><span class="pr-acc-val">' + escapeAttr(hr.phone || '-') + ' • ' + escapeAttr(hr.createdAt || '') + '</span></div>' +
+            '<div class="pr-acc-cell"><span class="pr-acc-lbl">👤 Contact &amp; Time</span><span class="pr-acc-val"><span class="pr-contact-chip">📱 ' + escapeAttr(hr.phone || '-') + '</span> • ' + escapeAttr(hr.createdAt || '') + '</span></div>' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Village / District</span><span class="pr-acc-val">' + escapeAttr(hr.villageDistrict || '-') + '</span></div>' +
             '<div class="pr-acc-cell"><span class="pr-acc-lbl">Routed To</span><span class="pr-acc-val">' + assignedText + '</span></div>' +
           '</div>' +
+          (isAdminView && Array.isArray(currentAdminAgwasCache) && currentAdminAgwasCache.length
+            ? ('<div style="display:flex;gap:6px;align-items:center;margin:0 0 8px;padding:6px 8px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;">' +
+                '<span style="font-size:11.5px;font-weight:800;color:#1e3a8a;white-space:nowrap;">🤝 Assign Agwa:</span>' +
+                '<select style="flex:1;padding:5px 7px;border-radius:6px;border:1px solid #cbd5e1;font-size:12px;" onchange="assignHelpRequestToAgwa(' + SQ + escapeAttr(hr.requestId) + SQ + ', this.value)">' +
+                  '<option value="">-- Unassigned / General Help Desk --</option>' +
+                  currentAdminAgwasCache.map(function(ag) {
+                    const sel = String(hr.assignedAgwaId || '').toUpperCase() === String(ag.agwaId || '').toUpperCase() ? ' selected' : '';
+                    return '<option value="' + escapeAttr(ag.agwaId) + '"' + sel + '>' + escapeAttr(ag.agwaId) + ' • ' + escapeAttr(ag.name) + (ag.phone ? (' (' + escapeAttr(ag.phone) + ')') : '') + '</option>';
+                  }).join('') +
+                '</select>' +
+              '</div>')
+            : '') +
           '<div class="pr-acc-actions">' +
             '<button type="button" class="btn btn-gold btn-sm" data-rid="' + escapeAttr(hr.requestId) + '" data-wa="' + escapeAttr(waChecklistUrl) + '" onclick="sendChecklistToHelpReq(this.dataset.rid,this.dataset.wa)">📋 Send Checklist</button>' +
             '<button type="button" class="btn btn-primary btn-sm" data-name="' + escapeAttr(hr.name) + '" data-phone="' + escapeAttr(hr.phone) + '" data-gender="' + escapeAttr(hr.gender) + '" data-loc="' + escapeAttr(hr.villageDistrict || '') + '" data-aid="' + escapeAttr(agwaId || hr.assignedAgwaId || '') + '" data-aname="' + escapeAttr(agwaName || hr.assignedAgwaName || '') + '" onclick="openRegisterFromHelpReq(this.dataset)">➕ Register</button>' +
@@ -7297,8 +7951,8 @@ function stripParens(val) {
     }
     return '<div class="help-req-box">' +
       '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#1e3a8a;">' +
-      '<span>📩 सहायता अनुरोध / Help Requests (' + reqs.length + ')</span>' +
-      (newCnt > 0 ? ('<span class="help-req-badge help-req-badge-new">' + newCnt + ' NEW</span>') : '') +
+      '<span>' + (newCnt > 0 ? '<span class="pr-pulse-ico">📩</span>' : '📩') + ' सहायता अनुरोध / Help Requests (' + (newCnt > 0 ? newCnt : reqs.length) + ')</span>' +
+      (newCnt > 0 ? ('<span class="badge badge-status-removal"><span class="pr-sdot pr-sdot-red"></span>' + newCnt + ' NEW</span>') : '<span class="badge badge-green">All Handled</span>') +
       '</div>' +
       renderHelpRequestCardsHtml(reqs, myLink, agwaId, agwaName, false) +
       '</div>';
@@ -7367,6 +8021,57 @@ function stripParens(val) {
     if (m) m.classList.add('hidden');
   }
 
+  let adminHelpReqFilter = 'ALL';
+  function updateAdminHelpReqButtonBadge(newCnt) {
+    const btn = document.getElementById('btnAdminHelpReqs');
+    if (!btn) return;
+    const n = Math.max(0, Number(newCnt || 0) || 0);
+    if (n > 0) {
+      btn.classList.add('pr-btn-alert-pulse');
+      btn.innerHTML = '<span class="pr-pulse-ico">📩</span> Help Requests (' + n + ')';
+    } else {
+      btn.classList.remove('pr-btn-alert-pulse');
+      btn.textContent = '📩 Help Requests';
+    }
+  }
+  function setAdminHelpReqFilter(f) {
+    adminHelpReqFilter = f || 'ALL';
+    renderAdminHelpRequestsModalBody();
+  }
+  function renderAdminHelpRequestsModalBody() {
+    const box = document.getElementById('adminHelpRequestsList');
+    if (!box) return;
+    const all = Array.isArray(currentAdminHelpRequests) ? currentAdminHelpRequests : [];
+    const newCnt = all.filter(function(x) { return x.status === 'NEW'; }).length;
+    const unCnt = all.filter(function(x) { return !x.assignedAgwaId && x.status !== 'DONE'; }).length;
+    const sentCnt = all.filter(function(x) { return x.status === 'CHECKLIST_SENT'; }).length;
+    const doneCnt = all.filter(function(x) { return x.status === 'DONE'; }).length;
+    updateAdminHelpReqButtonBadge(newCnt);
+    const filtered = all.filter(function(x) {
+      if (adminHelpReqFilter === 'NEW') return x.status === 'NEW';
+      if (adminHelpReqFilter === 'UNASSIGNED') return !x.assignedAgwaId && x.status !== 'DONE';
+      if (adminHelpReqFilter === 'SENT') return x.status === 'CHECKLIST_SENT';
+      if (adminHelpReqFilter === 'DONE') return x.status === 'DONE';
+      return true;
+    });
+    const fBar = '<div class="pr-hr-filter-bar">' +
+      '<button type="button" class="pr-hr-filter-btn' + (adminHelpReqFilter === 'ALL' ? ' active' : '') + '" onclick="setAdminHelpReqFilter(' + SQ + 'ALL' + SQ + ')">All (' + all.length + ')</button>' +
+      '<button type="button" class="pr-hr-filter-btn' + (adminHelpReqFilter === 'NEW' ? ' active' : '') + '" onclick="setAdminHelpReqFilter(' + SQ + 'NEW' + SQ + ')">New (' + newCnt + ')</button>' +
+      '<button type="button" class="pr-hr-filter-btn' + (adminHelpReqFilter === 'UNASSIGNED' ? ' active' : '') + '" onclick="setAdminHelpReqFilter(' + SQ + 'UNASSIGNED' + SQ + ')">Unassigned (' + unCnt + ')</button>' +
+      '<button type="button" class="pr-hr-filter-btn' + (adminHelpReqFilter === 'SENT' ? ' active' : '') + '" onclick="setAdminHelpReqFilter(' + SQ + 'SENT' + SQ + ')">Checklist Sent (' + sentCnt + ')</button>' +
+      '<button type="button" class="pr-hr-filter-btn' + (adminHelpReqFilter === 'DONE' ? ' active' : '') + '" onclick="setAdminHelpReqFilter(' + SQ + 'DONE' + SQ + ')">Done (' + doneCnt + ')</button>' +
+      '</div>';
+    box.innerHTML = fBar + renderHelpRequestCardsHtml(filtered, '', '', '', true);
+  }
+  async function assignHelpRequestToAgwa(requestId, agwaId) {
+    const res = await callBackend({ action: 'adminAssignHelpRequest', adminPassword: currentAdminPass, requestId: requestId, agwaId: agwaId });
+    if (res && res.ok) {
+      showToast(agwaId ? ('🤝 ' + requestId + ' को ' + agwaId + ' को सौंपा गया!') : ('ℹ️ ' + requestId + ' को General Pool में किया गया।'));
+      await loadAdminHelpRequestsList();
+    } else {
+      showToast('❌ ' + ((res && res.error) || 'Assign failed'));
+    }
+  }
   async function loadAdminHelpRequestsList() {
     const box = document.getElementById('adminHelpRequestsList');
     if (!box || !currentAdminPass) return;
@@ -7376,7 +8081,7 @@ function stripParens(val) {
       return;
     }
     currentAdminHelpRequests = Array.isArray(res.helpRequests) ? res.helpRequests : [];
-    box.innerHTML = renderHelpRequestCardsHtml(currentAdminHelpRequests, '', '', '', true);
+    renderAdminHelpRequestsModalBody();
   }
 
   // ==================== v56 HELPERS: IST DDMMYY & 1-CLICK SANDBOX AUTO-TEST ====================
@@ -7574,7 +8279,7 @@ function stripParens(val) {
       const popZ = popEl ? Number(window.getComputedStyle(popEl).zIndex || 0) : 0;
       rec('D. UI, Modals & Handlers', '19. Global z-index Layering (.toast > all modals)', toastZ >= 100500 && popZ >= 10090, '.toast=' + toastZ + ', #regPopupModal=' + popZ);
 
-      const modalIds = ['adminPhotoModal','adminResetOtpModal','agwaEditModal','agwaQrModal','agwaRegModal','agwaReportModal','appDialogModal','appStatusModal','helpRequestsModal','laptopWebcamModal','legalInfoModal','markMarriedModal','marriedArchiveModal','mutualMatchAlertModal','needsInfoAlertModal','regChoiceModal','regPopupModal','regPreviewModal','staffVerifyModal','userEditNeedsInfoModal','userMatchesCongratsModal','waActionModal'];
+      const modalIds = ['adminPhotoModal','adminResetOtpModal','agwaEditModal','agwaQrModal','agwaRegModal','agwaReportModal','appDialogModal','appStatusModal','helpRequestsModal','laptopWebcamModal','legalInfoModal','markMarriedModal','marriedArchiveModal','mutualMatchAlertModal','needsInfoAlertModal','regChoiceModal','regPopupModal','regPreviewModal','staffVerifyModal','staffEditModal','userEditNeedsInfoModal','userMatchesCongratsModal','waActionModal'];
       const missingModals = modalIds.filter(function(id) { return !document.getElementById(id); });
       rec('D. UI, Modals & Handlers', '20. All 22 Modals Present in DOM', missingModals.length === 0, '22/22 modals verified');
 
@@ -7671,6 +8376,32 @@ function stripParens(val) {
       const bakRes = await callBackend({ action: 'adminCreateBackup', adminPassword: 'admin123' });
       const phRes = regGirl && regGirl.ok ? await callBackend({ action: 'adminGetProfilePhotos', adminPassword: 'admin123', profileId: regGirl.profileId }) : null;
       rec('G. Recovery, Ads & Admin Ops', '42. Audit Log, Backup Export & Photo Viewer API', Boolean(audRes && audRes.ok && bakRes && bakRes.ok && phRes && phRes.ok), 'Audit + Backup + Photos OK');
+
+
+      const addSt = await callBackend({ action: 'adminAddStaff', adminPassword: 'admin123', name: 'Test Coord 2', phone: '9111199999', newPass: 'coord222', role: 'Verify & Push Only' });
+      const loginSt2 = await callBackend({ action: 'adminLogin', adminPassword: 'coord222' });
+      const revSt = await callBackend({ action: 'adminToggleStaff', adminPassword: 'admin123', targetAdminId: addSt.adminId, reason: 'Test Revoke' });
+      const resSt = await callBackend({ action: 'adminToggleStaff', adminPassword: 'admin123', targetAdminId: addSt.adminId, reason: '' });
+      rec('H. v56.6 Smart Popups & Sync', '43. Coordinator Add + Instant Login + Revoke/Restore', Boolean(addSt && addSt.ok && loginSt2 && loginSt2.ok && revSt && revSt.ok && revSt.active === false && resSt && resSt.ok && resSt.active === true), (addSt && addSt.adminId) || 'fail');
+
+      const addAg = await callBackend({ action: 'adminAddAgwa', adminPassword: 'admin123', name: 'Test Agwa 2', phone: '9111188888' });
+      const deactAg = await callBackend({ action: 'adminDeleteAgwa', adminPassword: 'admin123', agwaId: addAg.agwaId, reason: 'Test Deactivate', unassignHelpRequests: true });
+      const reactAg = await callBackend({ action: 'adminRestoreAgwa', adminPassword: 'admin123', agwaId: addAg.agwaId });
+      rec('H. v56.6 Smart Popups & Sync', '44. Agwa Add + Deactivate(Reason) + Reactivate', Boolean(addAg && addAg.ok && deactAg && deactAg.ok && reactAg && reactAg.ok), (addAg && addAg.agwaId) || 'fail');
+
+      const assignHr = await callBackend({ action: 'adminAssignHelpRequest', adminPassword: 'admin123', requestId: hrGirl.requestId, agwaId: 'AGW01' });
+      rec('H. v56.6 Smart Popups & Sync', '45. Assign Unassigned Help Request to Agwa', Boolean(assignHr && assignHr.ok && assignHr.assignedAgwaId === 'AGW01'), (assignHr && assignHr.assignedAgwaId) || 'fail');
+
+      const t1 = pickBiodataTheme('B001');
+      const t2 = pickBiodataTheme('B002');
+      const t3 = pickBiodataTheme('B003');
+      rec('H. v56.6 Smart Popups & Sync', '46. Per-Profile Distinct Palette + 8 PDF Corner Motifs', Boolean(t1.outer !== t2.outer && t1.floral !== t2.floral && t2.floral !== t3.floral), 'Motifs:' + t1.floral + '/' + t2.floral + '/' + t3.floral);
+
+      const cleanAddr = formatAddressClean({ village: 'Shahkund', postOffice: 'Shahkund', block: 'Shahkund', district: 'Bhagalpur', state: 'Bihar / बिहार' });
+      rec('H. v56.6 Smart Popups & Sync', '47. Zero-Undefined & Address Deduplication Guard', Boolean(safeVal(undefined, '-') === '-' && cleanAddr === 'Shahkund, Bhagalpur, Bihar / बिहार'), cleanAddr);
+
+      const hasReasonDom = Boolean(document.getElementById('appDialogReasonSelect') && document.getElementById('appDialogReasonOther') && document.getElementById('appDialogImpactBox'));
+      rec('H. v56.6 Smart Popups & Sync', '48. Smart Dialog Impact Box + Mandatory Reason DOM', hasReasonDom, hasReasonDom ? 'DOM OK' : 'Missing');
 
       initSandboxDb();
     } catch (err) {
@@ -7881,6 +8612,31 @@ function stripParens(val) {
     </div>
     <p class="helper-note" style="margin-top:0;margin-bottom:8px;">यहाँ उन परिवारों की सूची है जिन्होंने <strong>With Help of Agwa</strong> से सहायता मांगी है (सीधे परिवार को Checklist भेजें या उनका 4-Step फॉर्म भरें)।</p>
     <div id="adminHelpRequestsList"></div>
+  </div>
+</div>
+
+<div id="staffEditModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeEditStaffModal()">
+  <div class="modal-card" style="max-width:420px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong style="color:#7f1d1d;font-size:15px;">✏️ Edit Coordinator / समन्वयक संपादित करें</strong>
+      <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeEditStaffModal()">✖</button>
+    </div>
+    <form onsubmit="handleSaveEditStaff(event)">
+      <input type="hidden" id="editStaffId" value="" />
+      <div style="margin-bottom:8px;font-size:12px;font-weight:800;color:#1e3a8a;">Staff ID: <span id="editStaffIdBadge"></span></div>
+      <div class="form-group">
+        <label>Person Name / नाम *</label>
+        <input type="text" id="editStaffName" required />
+      </div>
+      <div class="form-group">
+        <label>📱 Mobile Number / मोबाइल (10 अंक)</label>
+        <input type="tel" id="editStaffPhone" maxlength="10" placeholder="10 अंकों का नंबर" />
+      </div>
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary btn-sm" style="margin:0;">💾 Save Changes</button>
+        <button type="button" class="btn btn-outline btn-sm" style="margin:0;" onclick="closeEditStaffModal()">Cancel</button>
+      </div>
+    </form>
   </div>
 </div>
 </body>
