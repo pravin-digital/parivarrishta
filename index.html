@@ -439,6 +439,36 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
 .ad-preset-chip { padding: 4px 10px; border-radius: 999px; border: 1px solid #d97706; background: #fffbeb; color: #78350f; font-size: 11px; font-weight: 700; cursor: pointer; }
 .ad-preset-chip:hover { background: #fde68a; }
 
+
+/* === v54.2 Upgrades: 4-Step Registration Wizard & Agwa Registration Pop-up Modal === */
+.reg-stepper-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
+.reg-step-pill { padding: 7px 5px; border-radius: 9px; border: 1.5px solid #eadcd0; background: #fffdf9; color: #78350f; font-size: 11px; font-weight: 700; text-align: center; cursor: pointer; transition: all 0.2s ease; line-height: 1.25; }
+.reg-step-pill.active { background: #7f1d1d; color: #fef3c7; border-color: #7f1d1d; box-shadow: 0 3px 10px rgba(127, 29, 29, 0.25); }
+.reg-step-pill.done { background: #dcfce7; color: #166534; border-color: #86efac; }
+.reg-step-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed #eadcd0; }
+.reg-step-nav .btn { margin: 0; flex: 1; }
+.agwa-reg-modal-card { max-width: 660px !important; width: 96% !important; max-height: 92vh !important; overflow-y: auto !important; padding: 14px !important; }
+.agwa-reg-modal-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1.5px solid #fcd34d; position: sticky; top: -14px; background: #ffffff; z-index: 5; padding-top: 6px; }
+@media (max-width: 520px) { .reg-stepper-bar { grid-template-columns: repeat(2, 1fr); } }
+
+
+/* === v54.3 Critical Fix: Modal Backdrop & Card Styling for #regChoiceModal & #agwaRegModal === */
+.modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.78); z-index: 9500; display: flex; align-items: center; justify-content: center; padding: 12px; backdrop-filter: blur(2px); }
+.modal-card { background: #ffffff; border: 2px solid #fbbf24; border-radius: 16px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45); position: relative; box-sizing: border-box; }
+
+
+/* === v55 Upgrades: 2-Way Family <-> Agwa Help Requests Notification Box === */
+.help-req-box { margin: 8px 0 10px 0; padding: 9px; border-radius: 11px; background: #eff6ff; border: 1.5px solid #3b82f6; text-align: left; }
+.help-req-card { background: #ffffff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 8px 9px; margin-top: 7px; }
+.help-req-card.done { opacity: 0.7; background: #f8fafc; border-color: #cbd5e1; }
+.help-req-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+.help-req-badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 999px; }
+.help-req-badge-new { background: #fee2e2; color: #b91c1c; }
+.help-req-badge-sent { background: #fef3c7; color: #92400e; }
+.help-req-badge-done { background: #dcfce7; color: #166534; }
+.help-req-actions { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.help-req-actions .btn { flex: 1; min-width: 90px; margin: 0; padding: 5px 7px; font-size: 11px; }
+
 </style>
 </head>
 <body>
@@ -590,13 +620,18 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
           </p>
         </div>
       </div>
-      <div class="card card-royal" style="background:linear-gradient(180deg, #fffcf7 0%, #fdf2e4 100%);">
-        <div class="card-title">📝 नया पंजीकरण / New Registration</div>
+      <div id="regFormCardHost"><div id="regFormCard" class="card card-royal" style="background:linear-gradient(180deg, #fffcf7 0%, #fdf2e4 100%);">
+        <div class="card-title" id="regFormMainTitle">📝 नया पंजीकरण / New Registration</div>
 <div id="agwaRefNotice" class="hidden" style="margin-bottom:9px;padding:6px 10px;border-radius:8px;background:#fef3c7;border:1px solid #f59e0b;color:#78350f;font-size:12px;font-weight:700;"></div>
         <div id="inactiveRefBanner" class="hidden" style="background:#fef3c7;border:1.5px solid #f59e0b;border-radius:10px;padding:8px 11px;margin-bottom:10px;font-size:12px;color:#92400e;font-weight:700;">ℹ️ यह संदर्भ कोड (Referral Code) अब सक्रिय नहीं है, लेकिन आप सामान्य रूप से अपना पंजीकरण पूरा कर सकते हैं। / This referral code is no longer active, but you can still complete your registration normally.</div>
         <form onsubmit="handleUserRegister(event)">
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;padding:8px 10px;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;font-size:11.5px;font-weight:800;color:#7f1d1d;justify-content:space-between;"><span>1. प्रत्याशी / Candidate</span><span>→ 2. परिवार / Family</span><span>→ 3. पता / Location</span><span>→ 4. संपर्क / Contact</span></div>
-          <div class="form-shell-box">
+        <div class="reg-stepper-bar" id="regStepperBar">
+          <button type="button" class="reg-step-pill active" id="regPill1" onclick="jumpRegStep(1)">1️⃣ प्रत्याशी<br/>Candidate</button>
+          <button type="button" class="reg-step-pill" id="regPill2" onclick="jumpRegStep(2)">2️⃣ शिक्षा व परिवार<br/>Background</button>
+          <button type="button" class="reg-step-pill" id="regPill3" onclick="jumpRegStep(3)">3️⃣ पता विवरण<br/>Location</button>
+          <button type="button" class="reg-step-pill" id="regPill4" onclick="jumpRegStep(4)">4️⃣ संपर्क व जमा<br/>Contact</button>
+        </div>
+          <div id="regStepBox1" class="form-shell-box">
             <div class="section-subhead">
               <span>1️⃣ वर या वधू की जानकारी / Candidate Details</span>
               <span class="badge badge-royal">प्रार्थी</span>
@@ -706,8 +741,12 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
                 </div>
               </div>
             </div>
+            <div class="reg-step-nav">
+              <span class="helper-note" style="margin:0;font-weight:700;">Step 1 / 4</span>
+              <button type="button" class="btn btn-primary" onclick="nextRegStep()">अगला / Next (2️⃣ Background) ➡️</button>
+            </div>
           </div>
-          <div class="form-shell-box">
+          <div id="regStepBox2" class="form-shell-box hidden">
             <div class="section-subhead">
               <span>2️⃣ समाज, शिक्षा, कार्य व परिवार / Background</span>
               <span class="badge badge-amber">विवरण</span>
@@ -810,8 +849,12 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
                 </select>
               </div>
             </div>
+            <div class="reg-step-nav">
+              <button type="button" class="btn btn-outline" onclick="prevRegStep()">⬅️ पिछला / Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextRegStep()">अगला / Next (3️⃣ Location) ➡️</button>
+            </div>
           </div>
-          <div class="form-shell-box">
+          <div id="regStepBox3" class="form-shell-box hidden">
             <div class="section-subhead">
               <span>3️⃣ पता विवरण / Address Details</span>
               <span class="badge badge-gray">क्रमबद्ध</span>
@@ -847,7 +890,12 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
               <label>अन्य राज्य लिखें / Specify Other State *</label>
               <input type="text" id="regCustomState" placeholder="अपना राज्य यहाँ लिखें (अनिवार्य)" />
             </div>
+            <div class="reg-step-nav">
+              <button type="button" class="btn btn-outline" onclick="prevRegStep()">⬅️ पिछला / Back</button>
+              <button type="button" class="btn btn-primary" onclick="nextRegStep()">अगला / Next (4️⃣ Contact) ➡️</button>
+            </div>
           </div>
+          <div id="regStepBox4" class="hidden">
           <div class="form-shell-box">
             <div class="section-subhead">
               <span>4️⃣ संपर्क एवं फॉर्म भरने वाले की जानकारी / Contact</span>
@@ -884,10 +932,14 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
             </label>
           </div>
           <div id="regReviewStrip" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;margin:10px 0;font-size:12px;color:#334155;line-height:1.5;"><strong>📋 एक बार जाँच लें / Quick Check:</strong> कृपया जमा करने से पहले अपनी सभी जानकारी एक बार जाँच लें।</div>
-<button type="submit" id="btnRegSubmit" class="btn btn-primary">✅ Submit Safely / सुरक्षित जमा करें</button>
+<div class="reg-step-nav" style="margin-bottom:8px;">
+            <button type="button" class="btn btn-outline" onclick="prevRegStep()">⬅️ पिछला / Back</button>
+            <button type="submit" id="btnRegSubmit" class="btn btn-primary">✅ Submit Safely / सुरक्षित जमा करें</button>
+          </div>
 <a href="https://wa.me/919661783517?text=%F0%9F%99%8F%20%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%9C%E0%A5%80%2C%0AParivar%20Rishta%20%3A%20%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B0%20%E0%A4%B0%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%A4%E0%A4%BE%20%E0%A4%B8%E0%A5%87%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%AA%E0%A4%82%E0%A4%9C%E0%A5%80%E0%A4%95%E0%A4%B0%E0%A4%A3%20%2F%20%E0%A4%B2%E0%A5%89%E0%A4%97%E0%A4%BF%E0%A4%A8%20%E0%A4%AE%E0%A5%87%E0%A4%82%20%E0%A4%B8%E0%A4%B9%E0%A4%BE%E0%A4%AF%E0%A4%A4%E0%A4%BE%20%E0%A4%9A%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%8F%E0%A5%A4%0A%E0%A4%95%E0%A5%83%E0%A4%AA%E0%A4%AF%E0%A4%BE%20%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%20%E0%A4%95%E0%A4%B0%E0%A5%87%E0%A4%82%E0%A5%A4%0A%E0%A4%A7%E0%A4%A8%E0%A5%8D%E0%A4%AF%E0%A4%B5%E0%A4%BE%E0%A4%A6%E0%A5%A4" target="_blank" class="btn btn-whatsapp btn-sm" style="text-decoration:none; margin-top:8px;">📲 मदद चाहिए? / WhatsApp Admin</a>
+          </div>
         </form>
-      </div>
+      </div></div>
     </div>
     <div id="userPortal" class="hidden">
       <div id="newRegReceipt" class="cred-receipt hidden"></div>
@@ -1026,6 +1078,7 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
         <span id="loggedRoleSub" style="color:#6b7280; display:block; font-size:11px;">Full Access</span>
       </div>
       <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+        <button type="button" id="btnAdminHelpReqs" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;border-color:#3b82f6;color:#1d4ed8;font-weight:700;" onclick="openAdminHelpRequestsModal()">📩 Help Requests</button>
         <button type="button" id="btnAdminShareChecklist" class="btn btn-gold btn-sm" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;" onclick="shareBiodataChecklistWa('')">📋 Send Checklist</button>
         <button type="button" id="btnAdminSandboxToggle" class="btn btn-sm hidden" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;background:#fef3c7;color:#78350f;border:1px solid #f59e0b;font-weight:800;" onclick="toggleSandboxMode()">🧪 Test Mode</button>
         <button type="button" id="btnAdminRefresh" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;font-size:11.5px;" onclick="manualRefreshAdmin()">🔄 Refresh</button>
@@ -1598,7 +1651,13 @@ button:active:not(:disabled), .btn:active:not(:disabled), .tab-btn:active:not(:d
 <script>
 let appDialogOkCallback = null;
 let appDialogMode = 'confirm';
+let appDialogPromiseResolver = null;
 function showAppConfirm(title, message, okLabel, onOk, isDanger) {
+  if (appDialogPromiseResolver) {
+    const prevRes = appDialogPromiseResolver;
+    appDialogPromiseResolver = null;
+    prevRes(false);
+  }
   appDialogMode = 'confirm';
   appDialogOkCallback = onOk || null;
   document.getElementById('appDialogTitle').textContent = title || 'पुष्टि / Confirm';
@@ -1613,6 +1672,9 @@ function showAppConfirm(title, message, okLabel, onOk, isDanger) {
   document.getElementById('appDialogCancelBtn').classList.remove('hidden');
   document.getElementById('appDialogCancelBtn').textContent = 'Cancel';
   document.getElementById('appDialogModal').classList.remove('hidden');
+  return new Promise(function(resolve) {
+    appDialogPromiseResolver = resolve;
+  });
 }
 function showAppInput(title, message, defaultVal, inputType, okLabel, onOk) {
   appDialogMode = 'input';
@@ -1650,16 +1712,29 @@ function showAppCopyLink(linkText) {
   setTimeout(function() { if (inp && inp.select) inp.select(); }, 60);
 }
 function closeAppDialog() {
+  const res = appDialogPromiseResolver;
+  appDialogPromiseResolver = null;
   appDialogOkCallback = null;
   document.getElementById('appDialogModal').classList.add('hidden');
+  if (res) res(false);
 }
 function handleAppDialogOk() {
   const cb = appDialogOkCallback;
+  const res = appDialogPromiseResolver;
   const mode = appDialogMode;
   const val = document.getElementById('appDialogInput').value;
-  closeAppDialog();
-  if (mode === 'input' && cb) cb(val);
-  else if (mode === 'confirm' && cb) cb();
+  appDialogPromiseResolver = null;
+  appDialogOkCallback = null;
+  document.getElementById('appDialogModal').classList.add('hidden');
+  if (mode === 'input') {
+    if (cb) cb(val);
+    if (res) res(val);
+  } else if (mode === 'confirm') {
+    if (cb) cb();
+    if (res) res(true);
+  } else {
+    if (res) res(true);
+  }
 }
 const SQ = String.fromCharCode(39);
 const DQ = String.fromCharCode(34);
@@ -2374,9 +2449,16 @@ function stripParens(val) {
     document.getElementById('loginProfileId').value = res.profileId;
     document.getElementById('loginUserPin').value = res.pin;
     try { localStorage.setItem('pr_last_pid', res.profileId); } catch (err) {}
+    setRegWizardStep(1);
     openRegPopupModal(res.profileId, res.pin, payload.phone);
-    showUserTab('portal');
-    showToast('✅ पंजीकरण पूरा हुआ! ID: ' + res.profileId);
+    if (isAgwaRegModalOpen) {
+      closeAgwaRegModal(true);
+      if (typeof manualRefreshAgwa === 'function') { manualRefreshAgwa(); }
+      showToast('✅ परिवार का पंजीकरण पूरा हुआ! ID: ' + res.profileId + ' (Agwa रिपोर्ट अपडेट हो रही है)');
+    } else {
+      showUserTab('portal');
+      showToast('✅ पंजीकरण पूरा हुआ! ID: ' + res.profileId);
+    }
   }
   async function handleUserLogin(e) {
     e.preventDefault();
@@ -2517,7 +2599,7 @@ function stripParens(val) {
       img.src = src;
     });
   }
-  const APP_VERSION = 'v54.1';
+  const APP_VERSION = 'v55';
   function isBoyId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('B') || s.startsWith('DB'); }
   function isGirlId(id) { const s = String(id || '').trim().toUpperCase(); return s.startsWith('G') || s.startsWith('DG'); }
   let currentAdminQueue = [];
@@ -4786,8 +4868,13 @@ function stripParens(val) {
     const phEl = document.getElementById('agwaSelfPhone');
     if (idEl) idEl.value = '';
     if (phEl) phEl.value = '';
+    if (typeof closeAgwaRegModal === 'function') closeAgwaRegModal(true);
     updateQuickLogoutVisibility();
-    if (!silent) showToast('🚪 Agwa Logged out');
+    if (!silent) {
+      switchRole('admin');
+      switchLoginGateTab('agwa');
+      showToast('🚪 Agwa Logged out');
+    }
   }
   async function logoutAgwaSelf(skipConfirm) {
     if (!skipConfirm && activeAgwaCreds) {
@@ -4818,7 +4905,7 @@ function stripParens(val) {
       let html = '<div style="background:#fffbeb;border:1.5px solid #d97706;border-radius:12px;padding:10px;">' +
         '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">' +
         '<div style="font-weight:800;color:#7f1d1d;font-size:14px;">🙏 ' + escapeAttr(ag.name) + ' (' + escapeAttr(ag.agwaId) + ')</div>' +
-        '<span style="display:flex;gap:5px;align-items:center;"><button type="button" id="btnAgwaRefresh" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 9px;font-size:11.5px;" onclick="manualRefreshAgwa()">🔄 Refresh</button><button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;color:#b91c1c;border-color:#fca5a5;" onclick="logoutAgwaSelf()">🔒 Logout</button></span></div>' +
+        '<span style="display:flex;gap:5px;align-items:center;"><button type="button" id="btnAgwaRefresh" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 9px;font-size:11.5px;" onclick="manualRefreshAgwa()">🔄 Refresh</button></span></div>' +
         '<div style="display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center;font-size:10.5px;margin-bottom:8px;">' +
         '<div style="' + cAll + '" onclick="filterAgwaSelfTable(this.dataset.k)" data-k="all"><strong>' + Number(s.total || 0) + '</strong><br/>Total</div>' +
         '<div style="' + cPend + '" onclick="filterAgwaSelfTable(this.dataset.k)" data-k="pending"><strong>' + Number(s.pending || 0) + '</strong><br/>Pending</div>' +
@@ -4830,6 +4917,7 @@ function stripParens(val) {
       }
       html += '<div class="btn-row" style="margin-bottom:6px;"><button type="button" class="btn btn-primary btn-sm" style="margin:0;" data-aid="' + escapeAttr(ag.agwaId) + '" data-aname="' + escapeAttr(ag.name) + '" onclick="openRegisterAsAgwa(this.dataset.aid,this.dataset.aname)">➕ नया पंजीकरण / Register Family</button><button type="button" class="btn btn-gold btn-sm" style="margin:0;" data-link="' + escapeAttr(myLink) + '" onclick="shareBiodataChecklistWa(this.dataset.link)">📋 Send Checklist (WA)</button></div>';
       html += '<div class="btn-row" style="margin-bottom:8px;"><button type="button" class="btn btn-outline btn-sm" style="margin:0;" data-link="' + escapeAttr(myLink) + '" onclick="copyAgwaLink(this.dataset.link)">🔗 Copy Link</button><button type="button" class="btn btn-outline btn-sm" style="margin:0;" data-aid="' + escapeAttr(ag.agwaId) + '" data-aname="' + escapeAttr(ag.name) + '" data-link="' + escapeAttr(myLink) + '" onclick="openAgwaQrModal(this.dataset.aid,this.dataset.aname,this.dataset.link)">📷 My QR Code</button></div>';
+      html += buildAgwaHelpRequestsHtml(Array.isArray(res.helpRequests) ? res.helpRequests : [], myLink, ag.agwaId, ag.name);
       const allRows = Array.isArray(res.rows) ? res.rows : [];
       const filtered = allRows.filter(function(r) {
         const st = String((r && r.status) || '').trim();
@@ -5166,6 +5254,10 @@ function stripParens(val) {
       nextGirlSeq: 1001,
       nextPairSeq: 1002,
       commissionEnabled: true,
+      helpRequests: [
+        { requestId: 'SBHR01', name: 'मोहन यादव', phone: '9000000066', gender: 'Boy', villageDistrict: 'अमरपुर, बांका', assignedAgwaId: 'AGW01', assignedAgwaName: 'Rajesh Agwa', status: 'NEW', createdAt: nowIst, updatedAt: nowIst, note: '' },
+        { requestId: 'SBHR02', name: 'सीमा कुमारी', phone: '9000000055', gender: 'Girl', villageDistrict: 'शाहकुंड, भागलपुर', assignedAgwaId: '', assignedAgwaName: '', status: 'NEW', createdAt: nowIst, updatedAt: nowIst, note: '' }
+      ],
       ads: [
         { adId: 'SBAD01', title: 'शुभम टेंट हाउस एवं कैटरिंग / Shubham Tent & Catering', subtitle: 'विवाह, तिलक व रिसेप्शन के लिए संपूर्ण सजावट एवं शुद्ध शाकाहारी भोजन व्यवस्था।', category: 'Tent & Catering', ctaLabel: 'WhatsApp Inquiry', whatsappNumber: '9000000088', websiteUrl: '', imageData: '', startDate: '2026-01-01', expiryDate: '2027-12-31', status: 'ACTIVE', createdBy: 'ADM01', createdAt: nowIso, updatedAt: nowIso },
         { adId: 'SBAD02', title: 'माँ दुर्गा ज्वेलर्स / Maa Durga Jewellers', subtitle: 'हॉलमार्क सोने-चांदी के पारंपरिक व आधुनिक वैवाहिक आभूषण।', category: 'Jewellery', ctaLabel: 'WhatsApp Inquiry', whatsappNumber: '9000000077', websiteUrl: 'https://maps.google.com', imageData: '', startDate: '2026-01-01', expiryDate: '2027-12-31', status: 'ACTIVE', createdBy: 'ADM01', createdAt: nowIso, updatedAt: nowIso }
@@ -5447,10 +5539,14 @@ function stripParens(val) {
       const rows = refs.map(function(u) {
         return { profileId: u.profileId, fullName: u.fullName, gender: String(u.profileId || '').indexOf('G') >= 0 ? 'Girl' : 'Boy', status: u.status, createdAt: u.createdAt, staffNote: u.staffNote || '' };
       });
+      const agwaReqs = (SANDBOX_DB.helpRequests || []).filter(function(hr) { return String(hr.assignedAgwaId || '').toUpperCase() === ag.agwaId; });
+      const newReqCnt = agwaReqs.filter(function(hr) { return hr.status === 'NEW'; }).length;
       return {
         ok: true,
         agwa: ag,
         summary: { total: refs.length, pending: pend, active: actv, rejected: rej, married: 1 },
+        helpRequests: agwaReqs,
+        helpNewCount: newReqCnt,
         commissionEnabled: Boolean(ag.commissionEnabled),
         commission: { earned: 1000, paid: Number(ag.paidAmount || 0), balanceDue: Math.max(0, 1000 - Number(ag.paidAmount || 0)) },
         rows: rows
@@ -5503,6 +5599,37 @@ function stripParens(val) {
       SANDBOX_DB.ads = (SANDBOX_DB.ads || []).filter(function(x) { return x.adId !== payload.adId; });
       return { ok: true, ads: SANDBOX_DB.ads };
     }
+    if (act === 'submitHelpRequest') {
+      const nm = String(payload.name || '').trim();
+      const ph = String(payload.phone || '').replace(/[^0-9]/g, '').slice(-10);
+      if (!nm || ph.length !== 10) return { ok: false, error: 'Please enter name and 10-digit WhatsApp number.' };
+      const reqId = 'SBHR' + String(Date.now()).slice(-4);
+      const refId = String(payload.assignedAgwaId || '').trim().toUpperCase();
+      const hit = SANDBOX_DB.agwas.find(function(a) { return a.agwaId === refId && a.active && !a.deleted; });
+      const targetWa = hit ? ('91' + hit.phone) : '917739138938';
+      const nowStr = new Date().toLocaleString('en-IN') + ' IST';
+      if (!SANDBOX_DB.helpRequests) SANDBOX_DB.helpRequests = [];
+      SANDBOX_DB.helpRequests.unshift({
+        requestId: reqId, name: nm, phone: ph, gender: payload.gender === 'Girl' ? 'Girl' : 'Boy',
+        villageDistrict: String(payload.villageDistrict || '').trim(),
+        assignedAgwaId: hit ? hit.agwaId : '', assignedAgwaName: hit ? hit.name : '',
+        status: 'NEW', createdAt: nowStr, updatedAt: nowStr, note: ''
+      });
+      return { ok: true, requestId: reqId, assignedAgwaId: hit ? hit.agwaId : '', assignedAgwaName: hit ? hit.name : '', targetWhatsapp: targetWa, createdAt: nowStr };
+    }
+    if (act === 'adminListHelpRequests') {
+      const adm = sandboxFindStaffByPass(payload.adminPassword);
+      if (!adm) return { ok: false, error: 'Admin or Coordinator login required.' };
+      const list = SANDBOX_DB.helpRequests || [];
+      return { ok: true, helpRequests: list, newCount: list.filter(function(x){return x.status==='NEW';}).length };
+    }
+    if (act === 'updateHelpRequestStatus') {
+      const hit = (SANDBOX_DB.helpRequests || []).find(function(x) { return x.requestId === payload.requestId; });
+      if (!hit) return { ok: false, error: 'Help request not found.' };
+      hit.status = String(payload.status || 'DONE').toUpperCase();
+      hit.updatedAt = new Date().toLocaleString('en-IN') + ' IST';
+      return { ok: true, requestId: hit.requestId, status: hit.status, updatedAt: hit.updatedAt };
+    }
     return { ok: true, message: 'Sandbox action simulated: ' + act };
   }
   // ==================== v54.1 NEW FEATURES (ZERO BACKTICKS / ZERO BACKSLASHES) ====================
@@ -5540,35 +5667,41 @@ function stripParens(val) {
     });
   }
 
-  function buildBiodataChecklistText(extraLink) {
+  function buildBiodataChecklistText(extraLink, senderRole) {
     const lb = String.fromCharCode(10);
-    const lines = [
-      '🙏 नमस्ते जी! मुझे Parivar Rishta : परिवार रिश्ता पर नया पंजीकरण करवाना है।',
-      'कृपया नीचे दिए गए विवरण भरकर भेजें (ताकि अगुवा आपका फॉर्म एक बार में पूरा भर सकें):',
-      '',
-      '1. लड़का या लड़की (Boy / Girl): ',
-      '2. पूरा नाम (Full Name): ',
-      '3. जन्म तिथि (DOB - DD/MM/YYYY): ',
-      '4. ऊंचाई (Height - जैसे 5 ft 6 in): ',
-      '5. वैवाहिक स्थिति (Unmarried / Divorced / Widowed): ',
-      '6. धर्म व जाति (Religion & Caste): ',
-      '7. शिक्षा (Education): ',
-      '8. नौकरी / व्यवसाय व वार्षिक आय (Job & Income): ',
-      '9. पिता का नाम (Father Name): ',
-      '10. भाई-बहन संख्या (Brothers / Sisters): ',
-      '11. पूरा पता (Village, Post, Block, District, State): ',
-      '12. संपर्क नंबर / WhatsApp नंबर: ',
-      '13. 1 या 2 साफ फोटो (साथ में भेजें)'
-    ];
+    const isFamily = senderRole === 'family';
+    const lines = isFamily
+      ? [
+          '*परिवार रिश्ता — नया पंजीकरण अनुरोध*',
+          '_नमस्ते जी! मुझे परिवार रिश्ता पर नया पंजीकरण करवाना है। मेरी जानकारी नीचे है:_'
+        ]
+      : [
+          '*परिवार रिश्ता — नया पंजीकरण विवरण*',
+          '_नमस्ते जी! 100% गोपनीय पारिवारिक पंजीकरण के लिए कृपया नीचे दी गई जानकारी भरकर वापस भेज दें:_'
+        ];
+    lines.push('');
+    lines.push('*1. लड़का या लड़की:* ');
+    lines.push('*2. पूरा नाम:* ');
+    lines.push('*3. पिता का नाम:* ');
+    lines.push('*4. जन्म तिथि (DD/MM/YYYY):* ');
+    lines.push('*5. ऊंचाई (जैसे 5 ft 6 in):* ');
+    lines.push('*6. वैवाहिक स्थिति:* ');
+    lines.push('*7. धर्म व जाति:* ');
+    lines.push('*8. शिक्षा:* ');
+    lines.push('*9. नौकरी / व्यवसाय व वार्षिक आय:* ');
+    lines.push('*10. भाई-बहन संख्या:* ');
+    lines.push('*11. पूरा पता (गाँव, पोस्ट, प्रखंड, जिला, राज्य):* ');
+    lines.push('*12. संपर्क / WhatsApp नंबर:* ');
+    lines.push('*13. 1 या 2 साफ फोटो:* _(साथ में भेजें)_');
     if (extraLink) {
       lines.push('');
-      lines.push('🔗 स्वयं ऑनलाइन भरने का लिंक: ' + extraLink);
+      lines.push('_स्वयं ऑनलाइन फॉर्म भरने का लिंक:_ ' + extraLink);
     }
     return lines.join(lb);
   }
 
   function shareBiodataChecklistWa(extraLink) {
-    const txt = buildBiodataChecklistText(extraLink || '');
+    const txt = buildBiodataChecklistText(extraLink || '', 'agwa');
     const url = 'https://wa.me/?text=' + encodeURIComponent(txt);
     window.open(url, '_blank', 'noopener,noreferrer');
   }
@@ -5604,16 +5737,18 @@ function stripParens(val) {
 
   function proceedSelfRegistration() {
     closeRegChoiceModal();
+    setRegWizardStep(1);
     showUserTab('register');
   }
 
   function prepareAgwaHelpWaLink() {
+    if (typeof updatePrepareHelpHint === 'function') updatePrepareHelpHint();
     const btn = document.getElementById('regChoiceAgwaWaBtn');
     const note = document.getElementById('regChoiceAgwaRouteNote');
     const refPhone = digitsOnly(window.ACTIVE_REF_AGWA_PHONE || '');
     const refName = String(window.ACTIVE_REF_AGWA_NAME || '').trim();
     const targetDigits = (refPhone.length === 10) ? ('91' + refPhone) : AGWA_HELP_WHATSAPP_NUMBER;
-    const msg = buildBiodataChecklistText('');
+    const msg = buildBiodataChecklistText('', 'family');
     const waUrl = 'https://wa.me/' + targetDigits + '?text=' + encodeURIComponent(msg);
     if (btn) btn.setAttribute('href', waUrl);
     if (note) {
@@ -5623,6 +5758,107 @@ function stripParens(val) {
         note.textContent = '📲 व्हाट्सएप पर सभी आवश्यक विवरण की सूची तैयार मिलेगी — बस भरकर अगुवा सहायता नंबर पर भेज दें।';
       }
     }
+  }
+
+  let currentRegStep = 1;
+  let isAgwaRegModalOpen = false;
+
+  function setRegWizardStep(stepNum) {
+    const s = Math.max(1, Math.min(4, Number(stepNum || 1)));
+    currentRegStep = s;
+    for (let i = 1; i <= 4; i++) {
+      const box = document.getElementById('regStepBox' + i);
+      const pill = document.getElementById('regPill' + i);
+      if (box) box.classList.toggle('hidden', i !== s);
+      if (pill) {
+        pill.classList.toggle('active', i === s);
+        pill.classList.toggle('done', i < s);
+      }
+    }
+    if (isAgwaRegModalOpen) {
+      const mc = document.querySelector('#agwaRegModal .agwa-reg-modal-card');
+      if (mc && typeof mc.scrollTop === 'number') mc.scrollTop = 0;
+    } else {
+      const card = document.getElementById('regFormCard');
+      if (card && card.scrollIntoView) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function validateRegStep(stepNum) {
+    const box = document.getElementById('regStepBox' + stepNum);
+    if (!box) return true;
+    if (stepNum === 1) {
+      const nameVal = (document.getElementById('regName') ? document.getElementById('regName').value : '').trim();
+      const fatherVal = (document.getElementById('regFatherName') ? document.getElementById('regFatherName').value : '').trim();
+      const dobVal = (document.getElementById('regDob') ? document.getElementById('regDob').value : '').trim();
+      if (!nameVal) { showToast('⚠️ कृपया प्रत्याशी का पूरा नाम लिखें / Please enter Full Name'); return false; }
+      if (!fatherVal) { showToast('⚠️ कृपया पिता का नाम लिखें / Please enter Father Name'); return false; }
+      if (!dobVal) { showToast('⚠️ कृपया जन्म तिथि चुनें / Please select Date of Birth'); return false; }
+      const age = calculateAgeFromDob(dobVal);
+      const minAge = getMinLegalAgeForGender();
+      if (age < minAge) {
+        showToast('⚠️ कानूनी न्यूनतम आयु ' + minAge + '+ वर्ष आवश्यक है / Minimum legal age is ' + minAge + '+ years');
+        return false;
+      }
+      const relSel = document.getElementById('regReligion') ? document.getElementById('regReligion').value : '';
+      const relCustom = (document.getElementById('regCustomReligion') ? document.getElementById('regCustomReligion').value : '').trim();
+      if (relSel.indexOf('Other') === 0 && !relCustom) { showToast('⚠️ कृपया अपना धर्म लिखें / Please specify Religion'); return false; }
+      return true;
+    }
+    if (stepNum === 2) {
+      const cSel = document.getElementById('regCaste') ? document.getElementById('regCaste').value : '';
+      const cCustom = (document.getElementById('regCustomCaste') ? document.getElementById('regCustomCaste').value : '').trim();
+      if (cSel.indexOf('Other') === 0 && !cCustom) { showToast('⚠️ कृपया अपनी जाति लिखें / Please specify Caste'); return false; }
+      const jSel = document.getElementById('regJob') ? document.getElementById('regJob').value : '';
+      const jPost = (document.getElementById('regGovtJobPost') ? document.getElementById('regGovtJobPost').value : '').trim();
+      if (jSel.indexOf('Government Job') === 0 && !jPost) { showToast('⚠️ कृपया सरकारी नौकरी का पद लिखें / Please enter Govt Job post'); return false; }
+      return true;
+    }
+    if (stepNum === 3) {
+      const checks = [
+        ['regVillage', 'मूल गाँव / Village'],
+        ['regPostOffice', 'पोस्ट ऑफिस / Post Office'],
+        ['regBlock', 'प्रखंड / Block'],
+        ['regDistrict', 'जिला / District']
+      ];
+      for (let i = 0; i < checks.length; i++) {
+        const el = document.getElementById(checks[i][0]);
+        if (!el || !String(el.value || '').trim()) {
+          showToast('⚠️ कृपया ' + checks[i][1] + ' भरें');
+          if (el && el.focus) el.focus();
+          return false;
+        }
+      }
+      const sSel = document.getElementById('regState') ? document.getElementById('regState').value : '';
+      const sCustom = (document.getElementById('regCustomState') ? document.getElementById('regCustomState').value : '').trim();
+      if (sSel.indexOf('Other') === 0 && !sCustom) { showToast('⚠️ कृपया अपना राज्य लिखें / Please specify State'); return false; }
+      return true;
+    }
+    return true;
+  }
+
+  function nextRegStep() {
+    if (!validateRegStep(currentRegStep)) return;
+    setRegWizardStep(currentRegStep + 1);
+  }
+
+  function prevRegStep() {
+    setRegWizardStep(currentRegStep - 1);
+  }
+
+  function jumpRegStep(targetStep) {
+    const t = Number(targetStep || 1);
+    if (t <= currentRegStep) {
+      setRegWizardStep(t);
+      return;
+    }
+    for (let s = currentRegStep; s < t; s++) {
+      if (!validateRegStep(s)) {
+        setRegWizardStep(s);
+        return;
+      }
+    }
+    setRegWizardStep(t);
   }
 
   function openRegisterAsAgwa(agwaId, agwaName) {
@@ -5637,11 +5873,38 @@ function stripParens(val) {
       notice.textContent = '🤝 Agwa Reference Active: ' + (aname ? (aname + ' (' + aid + ')') : aid) + ' — यह पंजीकरण स्वतः आपकी रिपोर्ट में जुड़ेगा।';
       notice.classList.remove('hidden');
     }
-    document.getElementById('adminLoginGate').classList.add('hidden');
-    document.getElementById('adminSection').classList.add('hidden');
-    document.getElementById('userSection').classList.remove('hidden');
-    showUserTab('register');
-    showToast('📝 Agwa (' + aid + ') के लिंक से नया पंजीकरण फॉर्म खुल गया है।');
+    const modal = document.getElementById('agwaRegModal');
+    const body = document.getElementById('agwaRegModalBody');
+    const titleEl = document.getElementById('agwaRegModalTitle');
+    const card = document.getElementById('regFormCard');
+    if (titleEl) {
+      titleEl.textContent = '🤝 नया पंजीकरण (Agwa: ' + (aname ? (aname + ' • ' + aid) : aid) + ')';
+    }
+    if (body && card) {
+      body.appendChild(card);
+    }
+    isAgwaRegModalOpen = true;
+    setRegWizardStep(1);
+    if (modal) modal.classList.remove('hidden');
+  }
+
+  async function closeAgwaRegModal(forceSkipConfirm) {
+    if (!isAgwaRegModalOpen) return;
+    if (!forceSkipConfirm) {
+      const nm = document.getElementById('regName') ? String(document.getElementById('regName').value || '').trim() : '';
+      if (nm) {
+        const ok = await showAppConfirm('⬅️ वापस जाएं? / Back to Agwa Portal', 'क्या आप पंजीकरण फॉर्म बंद करके Agwa पोर्टल पर वापस जाना चाहते हैं?');
+        if (!ok) return;
+      }
+    }
+    const host = document.getElementById('regFormCardHost');
+    const card = document.getElementById('regFormCard');
+    const modal = document.getElementById('agwaRegModal');
+    if (host && card) {
+      host.appendChild(card);
+    }
+    if (modal) modal.classList.add('hidden');
+    isAgwaRegModalOpen = false;
   }
 
   function updateSponsoredAdsVisibility() {
@@ -5875,6 +6138,208 @@ function stripParens(val) {
     } catch (err) {}
   })();
 
+  // ==================== v55 2-WAY FAMILY <-> AGWA HELP REQUEST CYCLE ====================
+  let currentAdminHelpRequests = [];
+
+  function buildShortFamilyHelpMsg(name, gender, phone, villageDistrict) {
+    const lb = String.fromCharCode(10);
+    const gLabel = gender === 'Girl' ? 'लड़की (Bride)' : 'लड़का (Groom)';
+    const lines = [
+      '*परिवार रिश्ता — पंजीकरण सहायता अनुरोध*',
+      '_नमस्ते जी! मुझे पंजीकरण में सहायता चाहिए। कृपया संपर्क करें:_',
+      '',
+      '*नाम:* ' + String(name || ''),
+      '*प्रोफ़ाइल:* ' + gLabel,
+      '*मोबाइल:* ' + String(phone || '')
+    ];
+    if (villageDistrict) {
+      lines.push('*पता:* ' + String(villageDistrict));
+    }
+    return lines.join(lb);
+  }
+
+  function updatePrepareHelpHint() {
+    const note = document.getElementById('regChoiceAgwaRouteNote');
+    const refPhone = digitsOnly(window.ACTIVE_REF_AGWA_PHONE || '');
+    const refName = String(window.ACTIVE_REF_AGWA_NAME || '').trim();
+    if (note) {
+      if (refPhone.length === 10 && refName) {
+        note.textContent = '📲 यह अनुरोध सीधे आपके अगुवा (' + refName + ') के लॉगिन व WhatsApp पर जाएगा।';
+      } else {
+        note.textContent = '📲 केवल नाम व मोबाइल नंबर दें — सहायता टीम के लॉगिन में सूचना जाएगी और WhatsApp भी खुल जाएगा।';
+      }
+    }
+  }
+
+  async function submitFamilyHelpRequest() {
+    const genderEl = document.getElementById('helpReqGender');
+    const nameEl = document.getElementById('helpReqName');
+    const phoneEl = document.getElementById('helpReqPhone');
+    const locEl = document.getElementById('helpReqLoc');
+    const btn = document.getElementById('btnSubmitHelpReq');
+    const resBox = document.getElementById('helpReqResultBox');
+
+    const gender = genderEl ? genderEl.value : 'Boy';
+    const name = nameEl ? String(nameEl.value || '').trim() : '';
+    const phone = digitsOnly(phoneEl ? phoneEl.value : '');
+    const loc = locEl ? String(locEl.value || '').trim() : '';
+
+    if (!name) {
+      showToast('⚠️ कृपया अपना नाम लिखें / Please enter your name');
+      if (nameEl && nameEl.focus) nameEl.focus();
+      return;
+    }
+    if (phone.length !== 10) {
+      showToast('⚠️ कृपया सही 10 अंकों का WhatsApp नंबर लिखें');
+      if (phoneEl && phoneEl.focus) phoneEl.focus();
+      return;
+    }
+
+    if (btn) btn.disabled = true;
+    const res = await callBackend({
+      action: 'submitHelpRequest',
+      name: name,
+      phone: phone,
+      gender: gender,
+      villageDistrict: loc,
+      assignedAgwaId: (typeof currentRefAgwaId !== 'undefined' && currentRefAgwaId) ? currentRefAgwaId : ''
+    });
+    if (btn) btn.disabled = false;
+
+    if (!res || !res.ok) {
+      showToast('❌ ' + ((res && res.error) || 'Could not send help request'));
+      return;
+    }
+
+    const targetDigits = digitsOnly(res.targetWhatsapp || '') || AGWA_HELP_WHATSAPP_NUMBER;
+    const shortMsg = buildShortFamilyHelpMsg(name, gender, phone, loc);
+    const waUrl = 'https://wa.me/' + targetDigits + '?text=' + encodeURIComponent(shortMsg);
+
+    if (resBox) {
+      resBox.classList.remove('hidden');
+      resBox.innerHTML = '✅ अनुरोध दर्ज हो गया (ID: <strong>' + escapeAttr(res.requestId) + '</strong>)। अब नीचे से WhatsApp पर भेज दें:<br/>' +
+        '<a href="' + escapeAttr(waUrl) + '" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="background:#15803d;border-color:#15803d;text-decoration:none;display:block;text-align:center;margin-top:6px;">📲 Open WhatsApp Now / व्हाट्सएप खोलें</a>';
+    }
+    showToast('✅ सहायता अनुरोध दर्ज हो गया (' + res.requestId + ')!');
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
+  }
+
+  function renderHelpRequestCardsHtml(reqs, extraLink, agwaId, agwaName, isAdminView) {
+    if (!Array.isArray(reqs) || !reqs.length) {
+      return '<div class="helper-note" style="margin:4px 0;">अभी कोई नया सहायता अनुरोध नहीं है।</div>';
+    }
+    return reqs.map(function(hr) {
+      const isDone = hr.status === 'DONE';
+      const badgeCls = hr.status === 'NEW' ? 'help-req-badge-new' : (hr.status === 'CHECKLIST_SENT' ? 'help-req-badge-sent' : 'help-req-badge-done');
+      const gBadge = hr.gender === 'Girl' ? '👧 लड़की' : '👦 लड़का';
+      const waDigits = '91' + digitsOnly(hr.phone || '');
+      const checklistTxt = buildBiodataChecklistText(extraLink || '', 'agwa');
+      const waChecklistUrl = 'https://wa.me/' + waDigits + '?text=' + encodeURIComponent(checklistTxt);
+      const assignedTag = isAdminView
+        ? (' • ' + (hr.assignedAgwaId ? ('Agwa: ' + escapeAttr(hr.assignedAgwaId)) : 'Direct (+91 7739138938)'))
+        : '';
+      return '<div class="help-req-card' + (isDone ? ' done' : '') + '">' +
+        '<div class="help-req-head">' +
+        '<strong style="color:#1e3a8a;font-size:12.5px;">' + escapeAttr(hr.name) + ' (' + gBadge + ')</strong>' +
+        '<span class="help-req-badge ' + badgeCls + '">' + escapeAttr(hr.status || 'NEW') + '</span></div>' +
+        '<div class="helper-note" style="margin:3px 0;">📱 ' + escapeAttr(hr.phone) + (hr.villageDistrict ? (' • 📍 ' + escapeAttr(hr.villageDistrict)) : '') + assignedTag + ' • 🕒 ' + escapeAttr(hr.createdAt || '') + '</div>' +
+        '<div class="help-req-actions">' +
+        '<button type="button" class="btn btn-gold btn-sm" data-rid="' + escapeAttr(hr.requestId) + '" data-wa="' + escapeAttr(waChecklistUrl) + '" onclick="sendChecklistToHelpReq(this.dataset.rid,this.dataset.wa)">📋 Send Checklist</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-name="' + escapeAttr(hr.name) + '" data-phone="' + escapeAttr(hr.phone) + '" data-gender="' + escapeAttr(hr.gender) + '" data-loc="' + escapeAttr(hr.villageDistrict || '') + '" data-aid="' + escapeAttr(agwaId || hr.assignedAgwaId || '') + '" data-aname="' + escapeAttr(agwaName || hr.assignedAgwaName || '') + '" onclick="openRegisterFromHelpReq(this.dataset)">➕ Register</button>' +
+        (!isDone ? ('<button type="button" class="btn btn-outline btn-sm" style="color:#166534;border-color:#86efac;" data-rid="' + escapeAttr(hr.requestId) + '" data-status="DONE" onclick="markHelpReqStatus(this.dataset.rid, this.dataset.status)">✅ Done</button>') : '') +
+        '</div></div>';
+    }).join('');
+  }
+
+  function buildAgwaHelpRequestsHtml(reqs, myLink, agwaId, agwaName) {
+    const newCnt = reqs.filter(function(x) { return x.status === 'NEW'; }).length;
+    if (!reqs.length) {
+      return '';
+    }
+    return '<div class="help-req-box">' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:#1e3a8a;">' +
+      '<span>📩 सहायता अनुरोध / Help Requests (' + reqs.length + ')</span>' +
+      (newCnt > 0 ? ('<span class="help-req-badge help-req-badge-new">' + newCnt + ' NEW</span>') : '') +
+      '</div>' +
+      renderHelpRequestCardsHtml(reqs, myLink, agwaId, agwaName, false) +
+      '</div>';
+  }
+
+  async function sendChecklistToHelpReq(requestId, waUrl) {
+    if (waUrl) {
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+    }
+    await markHelpReqStatus(requestId, 'CHECKLIST_SENT', true);
+  }
+
+  async function markHelpReqStatus(requestId, status, silentToast) {
+    const payload = { action: 'updateHelpRequestStatus', requestId: requestId, status: status || 'DONE' };
+    if (currentAdminPass) {
+      payload.adminPassword = currentAdminPass;
+    } else if (activeAgwaCreds) {
+      payload.agwaId = activeAgwaCreds.agwaId;
+      payload.agwaPhone = activeAgwaCreds.phone;
+    }
+    const res = await callBackend(payload);
+    if (res && res.ok) {
+      if (!silentToast) showToast('✅ Help Request marked ' + status);
+      if (activeAgwaCreds && activeAgwaSelfData && Array.isArray(activeAgwaSelfData.helpRequests)) {
+        const hit = activeAgwaSelfData.helpRequests.find(function(x) { return x.requestId === requestId; });
+        if (hit) hit.status = status;
+        renderAgwaSelfReport();
+      }
+      const hm = document.getElementById('helpRequestsModal');
+      if (hm && !hm.classList.contains('hidden')) {
+        loadAdminHelpRequestsList();
+      }
+    } else if (!silentToast) {
+      showToast('❌ ' + ((res && res.error) || 'Update failed'));
+    }
+  }
+
+  function openRegisterFromHelpReq(ds) {
+    if (!ds) return;
+    const hm = document.getElementById('helpRequestsModal');
+    if (hm) hm.classList.add('hidden');
+    openRegisterAsAgwa(ds.aid || '', ds.aname || '');
+    const gEl = document.getElementById('regGender');
+    if (gEl && (ds.gender === 'Boy' || ds.gender === 'Girl')) {
+      gEl.value = ds.gender;
+      updateCandidateLabels();
+    }
+    const nEl = document.getElementById('regName'); if (nEl && ds.name) nEl.value = ds.name;
+    const pEl = document.getElementById('regPhone'); if (pEl && ds.phone) pEl.value = digitsOnly(ds.phone);
+    if (ds.loc) {
+      const parts = String(ds.loc).split(',');
+      const vEl = document.getElementById('regVillage'); if (vEl && parts[0]) vEl.value = parts[0].trim();
+      const dEl = document.getElementById('regDistrict'); if (dEl && parts[1]) dEl.value = parts[1].trim();
+    }
+    showToast('📝 विवरण पहले से भर दिए गए हैं — बाकी जानकारी जोड़कर जमा करें।');
+  }
+
+  function openAdminHelpRequestsModal() {
+    const m = document.getElementById('helpRequestsModal');
+    if (m) m.classList.remove('hidden');
+    loadAdminHelpRequestsList();
+  }
+
+  function closeAdminHelpRequestsModal() {
+    const m = document.getElementById('helpRequestsModal');
+    if (m) m.classList.add('hidden');
+  }
+
+  async function loadAdminHelpRequestsList() {
+    const box = document.getElementById('adminHelpRequestsList');
+    if (!box || !currentAdminPass) return;
+    const res = await callBackend({ action: 'adminListHelpRequests', adminPassword: currentAdminPass });
+    if (!res || !res.ok) {
+      box.innerHTML = '<div class="helper-note" style="color:#b91c1c;">❌ ' + escapeAttr((res && res.error) || 'Could not load requests') + '</div>';
+      return;
+    }
+    currentAdminHelpRequests = Array.isArray(res.helpRequests) ? res.helpRequests : [];
+    box.innerHTML = renderHelpRequestCardsHtml(currentAdminHelpRequests, '', '', '', true);
+  }
+
 </script>
 <div id="adminPhotoModal" class="hidden" role="dialog" aria-label="Candidate Photos" style="position:fixed;inset:0;background:rgba(15,23,42,0.8);z-index:10060;display:flex;align-items:center;justify-content:center;padding:12px;"><div style="background:#fff;border-radius:16px;padding:14px;width:100%;max-width:460px;max-height:90vh;overflow-y:auto;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;"><strong id="apModalTitle" style="color:#7f1d1d;font-size:14px;">📷 Candidate Photos</strong><button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeAdminPhotoModal()">✕ Close</button></div><div id="apModalBody" style="display:flex;flex-direction:column;gap:10px;text-align:center;"></div></div></div>
 <div id="userEditNeedsInfoModal" class="hidden" role="dialog" aria-label="Edit Profile" style="position:fixed;inset:0;background:rgba(15,23,42,0.78);z-index:9999;display:flex;align-items:center;justify-content:center;padding:12px;"><div style="background:#fff;border-radius:16px;padding:14px;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong style="color:#7f1d1d;font-size:14.5px;">✏️ जानकारी सुधारें / Update Profile</strong><button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeUserEditModal()">✕</button></div><div id="ueNoteText" style="background:#fef3c7;border:1px solid #f59e0b;border-radius:8px;padding:7px 9px;font-size:12px;color:#92400e;margin-bottom:10px;"></div><div class="form-group"><label>नाम / Full Name</label><input type="text" id="ueFullName" /></div><div class="form-group"><label>पिता का नाम / Father Name</label><input type="text" id="ueFatherName" /></div><div class="form-group"><label>ऊंचाई / Height</label><input type="text" id="ueHeight" /></div><div class="form-group"><label>शिक्षा / Education</label><input type="text" id="ueEducation" /></div><div class="form-group"><label>अतिरिक्त योग्यता / Extra Qualifications (separated by |)</label><input type="text" id="ueExtraQuals" placeholder="उदा. B.Ed | ITI | Computer" /></div><div class="form-group"><label>कार्य / Occupation</label><input type="text" id="ueOccupation" /></div><div class="form-group"><label>वार्षिक आय / Annual Income</label><input type="text" id="ueIncome" /></div><div class="form-group"><label>गाँव / Village</label><input type="text" id="ueVillage" /></div><div class="form-group"><label>जिला / District</label><input type="text" id="ueDistrict" /></div><div class="form-group"><label>नया फोटो 1 अपलोड करें (वैकल्पिक) / Replace Photo 1 (Optional)</label><input type="file" id="uePhoto1" accept="image/*" /></div><div class="form-group"><label>नया फोटो 2 अपलोड करें (वैकल्पिक) / Replace Photo 2 (Optional)</label><input type="file" id="uePhoto2" accept="image/*" /></div><button type="button" id="ueSaveBtn" class="btn btn-primary" onclick="submitUserNeedsInfoUpdate()">✅ अपडेट कर पुनः जांच के लिए भेजें / Save &amp; Resubmit</button></div></div>
@@ -5995,10 +6460,58 @@ function stripParens(val) {
     <div id="regChoiceSelfAction" style="margin-top:10px;">
       <button type="button" class="btn btn-primary" onclick="proceedSelfRegistration()">➡️ फॉर्म खोलें / Open Registration Form</button>
     </div>
-    <div id="regChoiceAgwaAction" class="hidden" style="margin-top:10px;padding:10px;border-radius:10px;background:#f0fdf4;border:1.5px solid #22c55e;">
-      <div id="regChoiceAgwaRouteNote" style="font-size:11.5px;color:#166534;margin-bottom:8px;font-weight:700;">📲 व्हाट्सएप पर पहले से तैयार सूची खुलेगी — बस अपनी जानकारी भरकर भेज दें।</div>
-      <a id="regChoiceAgwaWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="background:#15803d;border-color:#15803d;text-decoration:none;display:block;text-align:center;" onclick="prepareAgwaHelpWaLink()">📲 व्हाट्सएप पर अगुवा को विवरण भेजें / Send Details on WhatsApp</a>
+    <div id="regChoiceAgwaAction" class="hidden" style="margin-top:10px;padding:11px;border-radius:10px;background:#f0fdf4;border:1.5px solid #22c55e;text-align:left;">
+      <div id="regChoiceAgwaRouteNote" style="font-size:11.5px;color:#166534;margin-bottom:8px;font-weight:700;">📲 केवल नाम व मोबाइल नंबर दें — अगुवा के लॉगिन में सूचना चली जाएगी और व्हाट्सएप भी खुल जाएगा।</div>
+      <div class="field-row" style="margin-bottom:6px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label style="font-size:11.5px;">लड़का या लड़की *</label>
+          <select id="helpReqGender" style="padding:7px;font-size:12.5px;">
+            <option value="Boy">लड़का (Groom)</option>
+            <option value="Girl">लड़की (Bride)</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label style="font-size:11.5px;">नाम / Name *</label>
+          <input type="text" id="helpReqName" maxlength="80" placeholder="आपका नाम लिखें" style="padding:7px;font-size:12.5px;" />
+        </div>
+      </div>
+      <div class="field-row" style="margin-bottom:8px;">
+        <div class="form-group" style="margin-bottom:0;">
+          <label style="font-size:11.5px;">WhatsApp नंबर (10 अंक) *</label>
+          <input type="tel" id="helpReqPhone" maxlength="10" inputmode="numeric" placeholder="उदा. 9876543210" style="padding:7px;font-size:12.5px;" />
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label style="font-size:11.5px;">गाँव / जिला (Optional)</label>
+          <input type="text" id="helpReqLoc" maxlength="120" placeholder="उदा. अमरपुर, बांका" style="padding:7px;font-size:12.5px;" />
+        </div>
+      </div>
+      <button type="button" id="btnSubmitHelpReq" class="btn btn-primary" style="background:#15803d;border-color:#15803d;margin:0;" onclick="submitFamilyHelpRequest()">📲 अगुवा से सहायता मांगें / Request Agwa Help</button>
+      <div id="helpReqResultBox" class="hidden" style="margin-top:8px;padding:8px;border-radius:8px;background:#dcfce7;border:1px solid #86efac;color:#14532d;font-size:11.5px;"></div>
     </div>
+  </div>
+</div>
+
+<div id="agwaRegModal" class="modal-backdrop hidden">
+  <div class="modal-card agwa-reg-modal-card">
+    <div class="agwa-reg-modal-head">
+      <strong id="agwaRegModalTitle" style="color:#7f1d1d;font-size:15px;">🤝 नया पंजीकरण / Register Family</strong>
+      <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:5px 12px;font-weight:700;" onclick="closeAgwaRegModal()">⬅️ Back to Agwa Portal</button>
+    </div>
+    <div id="agwaRegModalBody"></div>
+  </div>
+</div>
+
+<div id="helpRequestsModal" class="modal-backdrop hidden" onclick="if(event.target===this)closeAdminHelpRequestsModal()">
+  <div class="modal-card" style="max-width:560px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;">
+      <strong style="color:#1e3a8a;font-size:15px;">📩 सहायता अनुरोध / Family Help Requests</strong>
+      <div style="display:flex;gap:6px;">
+        <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="loadAdminHelpRequestsList()">🔄 Refresh</button>
+        <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin:0;padding:4px 10px;" onclick="closeAdminHelpRequestsModal()">✖</button>
+      </div>
+    </div>
+    <p class="helper-note" style="margin-top:0;margin-bottom:8px;">यहाँ उन परिवारों की सूची है जिन्होंने <strong>With Help of Agwa</strong> से सहायता मांगी है (सीधे परिवार को Checklist भेजें या उनका 4-Step फॉर्म भरें)।</p>
+    <div id="adminHelpRequestsList"></div>
   </div>
 </div>
 </body>
