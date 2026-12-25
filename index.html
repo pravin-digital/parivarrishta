@@ -190,9 +190,9 @@ radial-gradient(circle at 50% 48%, rgba(245, 197, 24, 0.92) 0%, rgba(217, 158, 1
 .photo-slots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .photo-slot-card { background: #fff; border: 1px solid #eadcd0; border-radius: 10px; padding: 8px; text-align: center; }
 .photo-slot-label { font-size: 11px; font-weight: 800; color: #7f1d1d; margin-bottom: 5px; }
-.photo-preview-full { width: 100%; height: 118px; border-radius: 8px; object-fit: contain; background: #fff8ee; border: 1.5px solid #d97706; margin-top: 6px; }
+.photo-preview-full { width: 100%; height: 190px; border-radius: 8px; object-fit: contain; background: #fff8ee; border: 1.5px solid #d97706; margin-top: 6px; }
 .unlocked-photos-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; width: 100%; }
-.photo-real-full { width: 100%; max-height: 170px; border-radius: 10px; object-fit: contain; background: #fff8ee; border: 2px solid #15803d; display: block; }
+.photo-real-full { width: 100%; max-height: 240px; border-radius: 10px; object-fit: contain; background: #fff8ee; border: 2px solid #15803d; display: block; }
 .biodata-sheet { background:
 linear-gradient(180deg, rgba(255,252,245,0.96) 0%, rgba(253,244,225,0.98) 100%),
 repeating-linear-gradient(
@@ -894,7 +894,7 @@ textarea.field-error {
     .pr-hr-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
     .pr-hr-filter-btn { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; }
     .pr-hr-filter-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-    /* v56.10 Upgrades: Option A Royal Ribbon, Style A Avatars, Copy ID, Stacked Contact/Time, Sync Banner, Step Badges, Gender Cards */
+    /* v56.11 Upgrades: Option A Royal Ribbon, Style A Avatars, Copy ID, Stacked Contact/Time, Sync Banner, Step Badges, Gender Cards */
     .header-box-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; border-top: none !important; }
     .hdr-brand-part { white-space: nowrap; }
     .hdr-brand-sep { color: #fde68a; font-weight: 900; }
@@ -1204,6 +1204,8 @@ textarea.field-error {
                     <div id="regPhoto1PreviewBox" class="hidden">
                       <img id="regPhoto1PreviewImg" src="" alt="Full Length Photo 1" class="photo-preview-full" />
                       <div id="regPhoto1MetaText" style="font-size:10px; font-weight:700; color:#15803d; margin-top:3px;"></div>
+                      <div id="regPhoto1RatioWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ फोटो थोड़ी संकरी या कटी हुई लग रही है। बेहतर मिलान के लिए चेहरा व पूरा शरीर साफ़ दिखने वाली फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Photo looks narrow/cropped. For better matches, use a clear full-frame photo (or continue as-is).</span></div>
+                      <div style="font-size:10px; color:#475569; margin-top:3px; line-height:1.35;">👀 कृपया ऊपर फोटो देख लें — चेहरा साफ़ है और कटा नहीं है तो आगे बढ़ें / Please check above: if face is clear &amp; uncropped, proceed.</div>
                       <button type="button" class="btn btn-danger btn-sm" style="padding:4px 6px; font-size:10.5px; margin-top:4px;" onclick="clearSelectedPhoto(1)">
                         ✕ Remove 1
                       </button>
@@ -1222,6 +1224,8 @@ textarea.field-error {
                     <div id="regPhoto2PreviewBox" class="hidden">
                       <img id="regPhoto2PreviewImg" src="" alt="Full Length Photo 2" class="photo-preview-full" />
                       <div id="regPhoto2MetaText" style="font-size:10px; font-weight:700; color:#15803d; margin-top:3px;"></div>
+                      <div id="regPhoto2RatioWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ फोटो थोड़ी संकरी या कटी हुई लग रही है। बेहतर मिलान के लिए चेहरा व पूरा शरीर साफ़ दिखने वाली फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Photo looks narrow/cropped. For better matches, use a clear full-frame photo (or continue as-is).</span></div>
+                      <div style="font-size:10px; color:#475569; margin-top:3px; line-height:1.35;">👀 कृपया ऊपर फोटो देख लें — चेहरा साफ़ है और कटा नहीं है तो आगे बढ़ें / Please check above: if face is clear &amp; uncropped, proceed.</div>
                       <button type="button" class="btn btn-danger btn-sm" style="padding:4px 6px; font-size:10.5px; margin-top:4px;" onclick="clearSelectedPhoto(2)">
                         ✕ Remove 2
                       </button>
@@ -1273,7 +1277,12 @@ textarea.field-error {
                 <option value="Post-Graduate (M.A. / M.Sc. / M.Com) / स्नातकोत्तर">Post-Graduate (M.A. / M.Sc. / M.Com) / स्नातकोत्तर</option>
                 <option value="B.Tech / Engineering / Medical / इंजीनियरिंग-मेडिकल">B.Tech / Engineering / Medical / इंजीनियरिंग-मेडिकल</option>
                 <option value="Informal / Home Educated / अनौपचारिक शिक्षा">Informal / Home Educated / अनौपचारिक शिक्षा</option>
+                <option value="Other / अन्य">Others / अन्य (स्वयं लिखें)</option>
               </select>
+              <div class="form-group hidden" id="customEduGroup" style="margin-top:8px; margin-bottom:6px;">
+                <label>अन्य शिक्षा लिखें / Specify Other Education *</label>
+                <input type="text" id="regCustomEdu" placeholder="अपनी शिक्षा यहाँ लिखें (अनिवार्य)" />
+              </div>
               <div id="extraQualsWrap" style="margin-top:6px;"></div>
               <button type="button" class="btn btn-outline btn-sm" style="width:auto;margin-top:6px;padding:6px 12px;font-size:12px;" onclick="addExtraQualRow()">➕ अतिरिक्त योग्यता जोड़ें / Add Extra Qualification</button>
             </div>
@@ -1291,6 +1300,7 @@ textarea.field-error {
                 <option value="Competitive Exam Preparation / प्रतियोगी परीक्षा की तैयारी">Competitive Exam Preparation / प्रतियोगी परीक्षा की तैयारी</option>
                 <option value="Homemaker / Domestic Work / गृहकार्य">Homemaker / Domestic Work / गृहकार्य</option>
                 <option value="Currently Seeking Work / रोजगार की तलाश में">Currently Seeking Work / रोजगार की तलाश में</option>
+                <option value="Other / अन्य">Others / अन्य (स्वयं लिखें)</option>
               </select>
               <p class="helper-note hidden" id="eduLockNote" style="color:#b91c1c; font-weight:600;">
                 ⚠️ मैट्रिक (10वीं) से कम योग्यता होने पर 'सरकारी नौकरी' विकल्प स्वतः बंद कर दिया गया है ताकि गलत चयन न हो।
@@ -1299,6 +1309,10 @@ textarea.field-error {
             <div class="form-group hidden" id="govtJobDetailGroup">
               <label>सरकारी नौकरी का पद / विभाग लिखें / Specify Govt. Post or Department *</label>
               <input type="text" id="regGovtJobPost" placeholder="उदा. Railway Station Master, Railway ALP, Bihar Teacher..." />
+            </div>
+            <div class="form-group hidden" id="customJobGroup">
+              <label>अन्य व्यवसाय लिखें / Specify Other Occupation *</label>
+              <input type="text" id="regCustomJob" placeholder="अपना व्यवसाय या काम यहाँ लिखें (अनिवार्य)" />
             </div>
             <div class="form-group">
               <label>वार्षिक आय / Annual Income Range *</label>
@@ -1406,8 +1420,13 @@ textarea.field-error {
                 <option value="Self / स्वयं">Self / स्वयं (वर या वधू खुद)</option>
                 <option value="Brother / Sister / भाई-बहन">Brother / Sister / भाई-बहन</option>
                 <option value="Relative / रिश्तेदार">Relative / रिश्तेदार</option>
+                <option value="Other / अन्य">Others / अन्य (स्वयं लिखें)</option>
                 <option id="optFilledByAgwa" value="Agwa / अगुआ (परिवार की ओर से)" class="hidden" disabled>Agwa / अगुआ (परिवार की ओर से)</option>
               </select>
+            </div>
+            <div class="form-group hidden" id="customFilledByGroup" style="margin-bottom:9px;">
+              <label>अन्य संबंध लिखें / Specify Who is Filling Form *</label>
+              <input type="text" id="regCustomFilledBy" placeholder="उदा. चाचा, मामा, दादा, मित्र आदि लिखें (अनिवार्य)" />
             </div>
             <div id="agwaContactWarnBox" class="hidden" style="background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:8px 11px;margin-bottom:9px;font-size:11.5px;color:#92400e;line-height:1.5;">
               <strong>⚠️ अगुआ ध्यान दें / Agwa Note:</strong> यहाँ अगुआ अपना नाम या अपना नंबर न लिखें — केवल <strong>वर/वधू के माता-पिता या अभिभावक का नाम</strong> और <strong>परिवार का WhatsApp नंबर</strong> ही भरें।<br/>
@@ -1431,7 +1450,8 @@ textarea.field-error {
           <div class="consent-box" style="background:#fffdf9; border-color:#d97706; color:#1f2937;">
             <input type="checkbox" id="regConsent" required />
             <label for="regConsent" style="font-weight:500; margin:0; cursor:pointer; font-size:11.5px; line-height:1.55;">
-              <strong>कानूनी घोषणा एवं सहमति (Legal Declaration &amp; Consent — TC-PP-v1.1):</strong> मैं/हम पुष्टि करते हैं कि दी गई जानकारी व फोटो सत्य एवं परिवार की पूर्ण सहमति से हैं, वर (21+) / वधू (18+) की कानूनी आयु पूर्ण है, तथा मैं/हम <button type="button" class="legal-inline-link" onclick="openLegalModal('terms')">नियम व शर्तें (Terms &amp; Conditions)</button>, <button type="button" class="legal-inline-link" onclick="openLegalModal('privacy')">गोपनीयता नीति (Privacy Policy)</button> और <button type="button" class="legal-inline-link" onclick="openLegalModal('laws')">कानूनी सूचना व भारतीय कानून (Legal Disclaimer &amp; Laws)</button> को पढ़कर सहमत हूँ। मैं/हम समझते हैं कि स्वतंत्र पारिवारिक सत्यापन व समय-समय पर संशोधित प्रचलित केंद्रीय/राज्य कानूनों का पालन करना पंजीकरणकर्ता परिवार का स्वयं का दायित्व है।
+              <strong>घोषणा व सहमति (Consent — TC-PP-v1.1):</strong> मैंने दी गई जानकारी व फोटो परिवार की सहमति से सही भरी है, वर (21+) / वधू (18+) की कानूनी उम्र पूरी है, और मैंने <button type="button" class="legal-inline-link" onclick="openLegalModal('terms')">नियम व शर्तें</button>, <button type="button" class="legal-inline-link" onclick="openLegalModal('privacy')">प्राइवेसी नियम</button> व <button type="button" class="legal-inline-link" onclick="openLegalModal('laws')">जरूरी भारतीय कानून</button> देख व समझ लिए हैं और इनसे सहमत हूँ।
+              <span style="display:block; margin-top:4px; color:#475569; font-size:11px; line-height:1.45;">I confirm all details &amp; photos are genuine with family consent, legal marriage age (21+ Groom / 18+ Bride) is met, and I have reviewed &amp; agree to the Terms, Privacy Rules &amp; applicable Indian Laws (independent family verification applies).</span>
             </label>
           </div>
 <div class="reg-step-nav" style="margin-bottom:8px;">
@@ -1695,7 +1715,7 @@ textarea.field-error {
               </div>
               <div class="form-group">
                 <label>श्रेणी / Category</label>
-                <select id="adCategory">
+                <select id="adCategory" onchange="toggleCustomAdCategoryField()">
                 <option value="" selected disabled>-- श्रेणी चुनें / Select Category --</option>
                   <option value="Tent &amp; Catering">🎪 Tent &amp; Catering</option>
                   <option value="Jewellery">💍 Jewellery</option>
@@ -1703,8 +1723,13 @@ textarea.field-error {
                   <option value="Marriage Hall / Venue">🏛️ Marriage Hall / Venue</option>
                   <option value="Wedding Clothing">👘 Wedding Clothing</option>
                   <option value="Local Sponsor">📢 Local Sponsor</option>
+                  <option value="Other / अन्य">Others / अन्य (स्वयं लिखें)</option>
                 </select>
               </div>
+            </div>
+            <div class="form-group hidden" id="customAdCategoryGroup">
+              <label>अन्य श्रेणी लिखें / Specify Other Category *</label>
+              <input type="text" id="adCustomCategory" maxlength="60" placeholder="उदा. Band &amp; DJ, Caterer, Pandit Ji (अनिवार्य)" />
             </div>
             <div class="form-group">
               <label>विवरण / Offer Details</label>
@@ -2651,7 +2676,7 @@ function stripParens(val) {
       showToast('❌ कैमरा तैयार नहीं है, कृपया 1 सेकंड प्रतीक्षा करें।');
       return;
     }
-    const maxSide = 720;
+    const maxSide = 1080;
     let w = vid.videoWidth;
     let h = vid.videoHeight;
     if (w > maxSide || h > maxSide) {
@@ -2684,15 +2709,14 @@ function stripParens(val) {
         return;
       }
     }
-    const compressed = canvas.toDataURL('image/jpeg', 0.65);
+    const compressed = canvas.toDataURL('image/jpeg', 0.78);
     const slotNum = activeWebcamSlot;
     pendingCompressedPhotos[slotNum - 1] = compressed;
     const approxKb = Math.round((compressed.length * 3) / 4 / 1024);
     const box = document.getElementById('regPhoto' + slotNum + 'PreviewBox');
     const prevImg = document.getElementById('regPhoto' + slotNum + 'PreviewImg');
-    const meta = document.getElementById('regPhoto' + slotNum + 'MetaText');
     if (prevImg) prevImg.src = compressed;
-    if (meta) meta.textContent = '✅ Full ' + w + '×' + h + 'px (~' + approxKb + ' KB)';
+    updateRegPhotoPreviewStatus(slotNum, w, h, approxKb);
     if (box) box.classList.remove('hidden');
     closeLaptopWebcamModal();
     showToast('📷 फोटो ' + slotNum + ' (Webcam) तैयार हो गया!');
@@ -2711,6 +2735,15 @@ function stripParens(val) {
       inp.click();
     }
   }
+  function updateRegPhotoPreviewStatus(slotNum, w, h, approxKb) {
+    const meta = document.getElementById('regPhoto' + slotNum + 'MetaText');
+    const warn = document.getElementById('regPhoto' + slotNum + 'RatioWarn');
+    if (meta) meta.textContent = '✅ साफ़ फोटो / Clear Photo (' + w + '×' + h + 'px • ~' + approxKb + ' KB)';
+    if (warn) {
+      const ratio = (h > 0) ? (w / h) : 1;
+      warn.classList.toggle('hidden', !(ratio < 0.50));
+    }
+  }
   function clearSelectedPhoto(slotNum) {
     const slotsToClear = slotNum ? [slotNum] : [1, 2];
     slotsToClear.forEach(num => {
@@ -2722,9 +2755,11 @@ function stripParens(val) {
       const box = document.getElementById(('regPhoto' + (num) + 'PreviewBox'));
       const img = document.getElementById(('regPhoto' + (num) + 'PreviewImg'));
       const meta = document.getElementById(('regPhoto' + (num) + 'MetaText'));
+      const warn = document.getElementById(('regPhoto' + (num) + 'RatioWarn'));
       if (box) box.classList.add('hidden');
       if (img) img.src = '';
       if (meta) meta.textContent = '';
+      if (warn) warn.classList.add('hidden');
     });
   }
   function handlePhotoFileSelected(e, slotNum) {
@@ -2738,7 +2773,7 @@ function stripParens(val) {
     reader.onload = function(ev) {
       const img = new Image();
       img.onload = async function() {
-        const maxSide = 720;
+        const maxSide = 1080;
         let w = img.width;
         let h = img.height;
         if (w > maxSide || h > maxSide) {
@@ -2765,16 +2800,15 @@ function stripParens(val) {
           const keep = await showAppConfirm('⚠️ फोटो गुणवत्ता सुझाव / Photo Quality Tip', qRes.reason + ' — बेहतर परिणाम के लिए Cancel दबाकर दूसरी साफ़ फोटो चुनें, या यही रखने के लिए Confirm दबाएँ।');
           if (!keep) { clearSelectedPhoto(slotNum); return; }
         }
-        const compressed = canvas.toDataURL('image/jpeg', 0.65);
+        const compressed = canvas.toDataURL('image/jpeg', 0.78);
         pendingCompressedPhotos[slotNum - 1] = compressed;
         const approxKb = Math.round((compressed.length * 3) / 4 / 1024);
         const box = document.getElementById(('regPhoto' + (slotNum) + 'PreviewBox'));
         const prevImg = document.getElementById(('regPhoto' + (slotNum) + 'PreviewImg'));
-        const meta = document.getElementById(('regPhoto' + (slotNum) + 'MetaText'));
         if (prevImg) prevImg.src = compressed;
-        if (meta) meta.textContent = ('✅ Full ' + (w) + '×' + (h) + 'px (~' + (approxKb) + ' KB)');
+        updateRegPhotoPreviewStatus(slotNum, w, h, approxKb);
         if (box) box.classList.remove('hidden');
-        showToast(('📷 फोटो ' + (slotNum) + ' (Full Length) तैयार हो गया!'));
+        showToast(('📷 फोटो ' + (slotNum) + ' तैयार हो गया!'));
       };
       img.src = ev.target.result;
     };
@@ -3087,25 +3121,35 @@ function stripParens(val) {
   let regPreviewConfirmed = false;
   let pendingRegEvent = null;
   function gv(id) { const el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
+  function formatOtherSelectVal(selVal, customVal) {
+    const s = String(selVal || '').trim();
+    const c = String(customVal || '').trim();
+    if (s === 'Other / अन्य' && c) return 'Other (' + c + ') / अन्य';
+    return s;
+  }
   function openRegPreviewModal() {
+    const pJobRaw = gv('regJob');
+    const pJobPost = gv('regGovtJobPost');
+    const pJobDisp = pJobRaw === 'Government Job (State / Central) / सरकारी नौकरी' && pJobPost ? (pJobRaw + ' (' + pJobPost + ')') : formatOtherSelectVal(pJobRaw, gv('regCustomJob'));
     const rows = [
       ['वर / वधू / Profile For', gv('regGender')],
       ['पूरा नाम / Full Name', gv('regName')],
       ['पिता का नाम / Father', gv('regFatherName')],
-      ['धर्म / Religion', gv('regReligion')],
+      ['धर्म / Religion', formatOtherSelectVal(gv('regReligion'), gv('regCustomReligion'))],
       ['वैवाहिक स्थिति / Status', gv('regMarital')],
       ['जन्म तिथि / DOB', gv('regDob')],
       ['ऊंचाई / Height', gv('regHeight')],
-      ['जाति / Caste', gv('regCaste')],
+      ['जाति / Caste', formatOtherSelectVal(gv('regCaste'), gv('regCustomCaste'))],
       ['अतिरिक्त योग्यता / Extra Quals', collectExtraQuals().join(' | ') || '-'],
-      ['शिक्षा / Education', gv('regEdu')],
-      ['व्यवसाय / Occupation', gv('regJob')],
+      ['शिक्षा / Education', formatOtherSelectVal(gv('regEdu'), gv('regCustomEdu'))],
+      ['व्यवसाय / Occupation', pJobDisp],
       ['वार्षिक आय / Income', gv('regIncome')],
       ['गाँव / Village', gv('regVillage')],
       ['डाकघर / Post Office', gv('regPostOffice')],
       ['प्रखंड / Block', gv('regBlock')],
       ['ज़िला / District', gv('regDistrict')],
-      ['राज्य / State', gv('regState')],
+      ['राज्य / State', formatOtherSelectVal(gv('regState'), gv('regCustomState'))],
+      ['फॉर्म भरने वाले / Filled By', formatOtherSelectVal(gv('regFilledBy'), gv('regCustomFilledBy'))],
       ['WhatsApp No.', gv('regPhone')],
       ['4-Digit PIN', gv('regPin')]
     ].filter(function(pair) { return pair[1]; });
@@ -3163,11 +3207,28 @@ function stripParens(val) {
         showToast('❌ कृपया अन्य राज्य का नाम लिखें (अनिवार्य है)।');
         throw new Error('Custom state required');
       }
+      const eSel = document.getElementById('regEdu').value;
+      const eTxt = (document.getElementById('regCustomEdu') ? document.getElementById('regCustomEdu').value : '').trim();
+      if (eSel === 'Other / अन्य' && !eTxt) {
+        showToast('❌ कृपया अन्य शिक्षा लिखें (अनिवार्य है)।');
+        throw new Error('Custom education required');
+      }
       const jSel = document.getElementById('regJob').value;
       const postTxt = document.getElementById('regGovtJobPost').value.trim();
+      const jTxt = (document.getElementById('regCustomJob') ? document.getElementById('regCustomJob').value : '').trim();
       if (jSel === 'Government Job (State / Central) / सरकारी नौकरी' && !postTxt) {
         showToast('❌ कृपया सरकारी नौकरी का पद या विभाग लिखें (उदा. Railway Station Master / ALP)।');
         throw new Error('Govt job post required');
+      }
+      if (jSel === 'Other / अन्य' && !jTxt) {
+        showToast('❌ कृपया अन्य व्यवसाय लिखें (अनिवार्य है)।');
+        throw new Error('Custom occupation required');
+      }
+      const fbSel = document.getElementById('regFilledBy').value;
+      const fbTxt = (document.getElementById('regCustomFilledBy') ? document.getElementById('regCustomFilledBy').value : '').trim();
+      if (fbSel === 'Other / अन्य' && !fbTxt) {
+        showToast('❌ कृपया लिखें कि फॉर्म कौन भर रहा है (अनिवार्य है)।');
+        throw new Error('Custom filledBy required');
       }
       const phoneVal = String((document.getElementById('regPhone').value) == null ? '' : (document.getElementById('regPhone').value)).split('').filter(function(c){return c>='0'&&c<='9';}).join('');
       if (phoneVal.length !== 10) {
@@ -3196,7 +3257,7 @@ function stripParens(val) {
       }
       const consentEl = document.getElementById('regConsent');
       if (!consentEl || !consentEl.checked) {
-        showToast('❌ कृपया पहले नियम व शर्तें और गोपनीयता नीति के चेकबॉक्स पर टिक करें।');
+        showToast('❌ कृपया पहले नियम व शर्तें और प्राइवेसी नियम के चेकबॉक्स पर टिक करें।');
         throw new Error('Consent required');
       }
       if (pinVal.length !== 4) {
@@ -3206,7 +3267,7 @@ function stripParens(val) {
       payload = {
         action: 'registerUser',
         gender: document.getElementById('regGender').value,
-        filledBy: document.getElementById('regFilledBy').value,
+        filledBy: formatOtherSelectVal(fbSel, fbTxt),
         contactName: document.getElementById('regContactName').value.trim() || document.getElementById('regName').value.trim(),
         fatherName: document.getElementById('regFatherName').value.trim(),
         brothers: document.getElementById('regBrothers').value,
@@ -3230,8 +3291,8 @@ function stripParens(val) {
         block: document.getElementById('regBlock').value.trim(),
         district: document.getElementById('regDistrict').value.trim(),
         state: sSel === 'Other / अन्य' ? ('Other (' + sTxt + ') / अन्य') : sSel,
-        education: document.getElementById('regEdu').value,
-        occupation: jSel === 'Government Job (State / Central) / सरकारी नौकरी' ? ((jSel) + ' (' + (postTxt) + ')') : jSel,
+        education: formatOtherSelectVal(eSel, eTxt),
+        occupation: jSel === 'Government Job (State / Central) / सरकारी नौकरी' ? ((jSel) + ' (' + (postTxt) + ')') : formatOtherSelectVal(jSel, jTxt),
         familyType: '',
         phone: phoneVal,
         pin: pinVal,
@@ -3417,8 +3478,8 @@ function stripParens(val) {
       img.src = src;
     });
   }
-  const APP_VERSION = 'v56.10';
-  // ==================== v56.10 SVG ICONS, COPY ID, IST UPPER, GENDER CARDS & SMART AUTO-REFRESH ====================
+  const APP_VERSION = 'v56.11';
+  // ==================== v56.11 SVG ICONS, COPY ID, IST UPPER, GENDER CARDS & SMART AUTO-REFRESH ====================
   function boySvg(cls) {
     const c = cls || 'pr-avatar-svg';
     return '<svg class="' + c + '" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
@@ -6227,6 +6288,14 @@ function stripParens(val) {
     const grp = document.getElementById('contactPersonGroup');
     const inp = document.getElementById('regContactName');
     const warn = document.getElementById('agwaContactWarnBox');
+    const cFbGrp = document.getElementById('customFilledByGroup');
+    const cFbInp = document.getElementById('regCustomFilledBy');
+    if (cFbGrp && cFbInp) {
+      const isOtherFb = fb === 'Other / अन्य';
+      cFbGrp.classList.toggle('hidden', !isOtherFb);
+      cFbInp.required = isOtherFb;
+      if (!isOtherFb) cFbInp.value = '';
+    }
     if (warn) {
       warn.classList.toggle('hidden', !(fb.indexOf('Agwa') === 0 || isAgwaRegModalOpen));
     }
@@ -6321,16 +6390,33 @@ function stripParens(val) {
       inp.value = '';
     }
   }
+  function toggleCustomEduField() {
+    const sel = document.getElementById('regEdu');
+    const grp = document.getElementById('customEduGroup');
+    const inp = document.getElementById('regCustomEdu');
+    if (!sel || !grp || !inp) return;
+    const isOther = sel.value === 'Other / अन्य';
+    grp.classList.toggle('hidden', !isOther);
+    inp.required = isOther;
+    if (!isOther) inp.value = '';
+  }
   function toggleGovtJobDetailField() {
     const jobSel = document.getElementById('regJob');
     const grp = document.getElementById('govtJobDetailGroup');
     const inp = document.getElementById('regGovtJobPost');
-    if (!jobSel || !grp || !inp) return;
-    const isGovt = jobSel.value === 'Government Job (State / Central) / सरकारी नौकरी';
-    grp.classList.toggle('hidden', !isGovt);
-    inp.required = isGovt;
-    if (!isGovt) {
-      inp.value = '';
+    if (jobSel && grp && inp) {
+      const isGovt = jobSel.value === 'Government Job (State / Central) / सरकारी नौकरी';
+      grp.classList.toggle('hidden', !isGovt);
+      inp.required = isGovt;
+      if (!isGovt) inp.value = '';
+    }
+    const cGrp = document.getElementById('customJobGroup');
+    const cInp = document.getElementById('regCustomJob');
+    if (jobSel && cGrp && cInp) {
+      const isOtherJob = jobSel.value === 'Other / अन्य';
+      cGrp.classList.toggle('hidden', !isOtherJob);
+      cInp.required = isOtherJob;
+      if (!isOtherJob) cInp.value = '';
     }
   }
   function handleEducationChange() {
@@ -6344,6 +6430,7 @@ function stripParens(val) {
     if (isBelowMatric && jobSel.value === govtOpt.value) {
       jobSel.value = 'Agriculture & Farming / खेती-किसानी एवं जमीन';
     }
+    toggleCustomEduField();
     toggleGovtJobDetailField();
   }
   populateHeights();
@@ -8009,8 +8096,10 @@ function stripParens(val) {
       const cSel = document.getElementById('regCaste') ? document.getElementById('regCaste').value : '';
       const cCustom = (document.getElementById('regCustomCaste') ? document.getElementById('regCustomCaste').value : '').trim();
       const eSel = document.getElementById('regEdu') ? document.getElementById('regEdu').value : '';
+      const eCustom = (document.getElementById('regCustomEdu') ? document.getElementById('regCustomEdu').value : '').trim();
       const jSel = document.getElementById('regJob') ? document.getElementById('regJob').value : '';
       const jPost = (document.getElementById('regGovtJobPost') ? document.getElementById('regGovtJobPost').value : '').trim();
+      const jCustom = (document.getElementById('regCustomJob') ? document.getElementById('regCustomJob').value : '').trim();
       const incSel = document.getElementById('regIncome') ? document.getElementById('regIncome').value : '';
       const locSel = document.getElementById('regPrefLoc') ? document.getElementById('regPrefLoc').value : '';
       const broSel = document.getElementById('regBrothers') ? document.getElementById('regBrothers').value : '';
@@ -8018,8 +8107,10 @@ function stripParens(val) {
       if (!cSel) flagMissing('regCaste', '⚠️ कृपया जाति चुनें / Please select Caste');
       if (cSel.indexOf('Other') === 0 && !cCustom) { unhideConditionalGroup('customCasteGroup'); flagMissing('regCustomCaste', '⚠️ कृपया अपनी जाति लिखें / Please specify Caste'); }
       if (!eSel) flagMissing('regEdu', '⚠️ कृपया शिक्षा चुनें / Please select Education');
+      if (eSel.indexOf('Other') === 0 && !eCustom) { unhideConditionalGroup('customEduGroup'); flagMissing('regCustomEdu', '⚠️ कृपया अपनी शिक्षा लिखें / Please specify Education'); }
       if (!jSel) flagMissing('regJob', '⚠️ कृपया व्यवसाय चुनें / Please select Occupation');
       if (jSel.indexOf('Government Job') === 0 && !jPost) { unhideConditionalGroup('govtJobDetailGroup'); flagMissing('regGovtJobPost', '⚠️ कृपया सरकारी नौकरी का पद लिखें / Please enter Govt Job post'); }
+      if (jSel.indexOf('Other') === 0 && !jCustom) { unhideConditionalGroup('customJobGroup'); flagMissing('regCustomJob', '⚠️ कृपया अपना व्यवसाय लिखें / Please specify Occupation'); }
       if (!incSel) flagMissing('regIncome', '⚠️ कृपया वार्षिक आय चुनें / Please select Annual Income');
       if (!locSel) flagMissing('regPrefLoc', '⚠️ कृपया पसंदीदा दूरी चुनें / Please select Preferred Location');
       if (broSel === '') flagMissing('regBrothers', '⚠️ कृपया भाइयों की संख्या चुनें / Please select No. of Brothers');
@@ -8055,10 +8146,12 @@ function stripParens(val) {
     }
     if (stepNum === 4) {
       const filledBy = document.getElementById('regFilledBy') ? document.getElementById('regFilledBy').value : '';
+      const fbCustom = (document.getElementById('regCustomFilledBy') ? document.getElementById('regCustomFilledBy').value : '').trim();
       const cName = (document.getElementById('regContactName') ? document.getElementById('regContactName').value : '').trim();
       const ph = digitsOnly(document.getElementById('regPhone') ? document.getElementById('regPhone').value : '');
       const pin = String(document.getElementById('regPin') ? document.getElementById('regPin').value : '').trim();
       if (!filledBy) flagMissing('regFilledBy', '⚠️ कृपया चुनें कि फॉर्म कौन भर रहा है / Please select Filled By');
+      if (filledBy.indexOf('Other') === 0 && !fbCustom) { unhideConditionalGroup('customFilledByGroup'); flagMissing('regCustomFilledBy', '⚠️ कृपया लिखें कि फॉर्म कौन भर रहा है / Please specify Filled By'); }
       if (filledBy && filledBy.indexOf('Self') !== 0 && !isValidPersonName(cName)) flagMissing('regContactName', '⚠️ कृपया अभिभावक का सही पूरा नाम लिखें (कम से कम 2 अक्षर) / Please enter a valid Guardian Name');
       if (ph.length !== 10) flagMissing('regPhone', '⚠️ कृपया 10 अंकों का सही WhatsApp नंबर लिखें');
       if (pin.length !== 4) flagMissing('regPin', '⚠️ कृपया 4 अंकों का गुप्त PIN बनाएं');
@@ -8259,11 +8352,23 @@ function stripParens(val) {
     reader.readAsDataURL(file);
   }
 
+  function toggleCustomAdCategoryField() {
+    const sel = document.getElementById('adCategory');
+    const grp = document.getElementById('customAdCategoryGroup');
+    const inp = document.getElementById('adCustomCategory');
+    if (!sel || !grp || !inp) return;
+    const isOther = sel.value === 'Other / अन्य';
+    grp.classList.toggle('hidden', !isOther);
+    inp.required = isOther;
+    if (!isOther) inp.value = '';
+  }
   function resetAdForm() {
     const idEl = document.getElementById('adEditId'); if (idEl) idEl.value = '';
-    ['adTitle', 'adSubtitle', 'adWhatsapp', 'adWebsiteUrl'].forEach(function(k) {
+    ['adTitle', 'adSubtitle', 'adWhatsapp', 'adWebsiteUrl', 'adCustomCategory'].forEach(function(k) {
       const el = document.getElementById(k); if (el) el.value = '';
     });
+    const catEl = document.getElementById('adCategory'); if (catEl) catEl.value = '';
+    toggleCustomAdCategoryField();
     const stEl = document.getElementById('adStartDate'); if (stEl) stEl.value = getTodayIstYmdClient();
     const exEl = document.getElementById('adExpiryDate'); if (exEl) exEl.value = addDaysToYmd(getTodayIstYmdClient(), 30);
     clearAdImageSelection();
@@ -8321,6 +8426,13 @@ function stripParens(val) {
       showToast('❌ केवल Master Admin विज्ञापन जोड़ सकते हैं।');
       return;
     }
+    const adCatSel = gv('adCategory');
+    const adCatCustom = gv('adCustomCategory');
+    if (adCatSel === 'Other / अन्य' && !adCatCustom) {
+      const g = document.getElementById('customAdCategoryGroup'); if (g) g.classList.remove('hidden');
+      showToast('❌ कृपया अन्य विज्ञापन श्रेणी लिखें (अनिवार्य है)।');
+      return;
+    }
     const btn = document.getElementById('btnSaveAd');
     if (btn) btn.disabled = true;
     const res = await callBackend({
@@ -8329,7 +8441,7 @@ function stripParens(val) {
       adId: gv('adEditId'),
       title: gv('adTitle'),
       subtitle: gv('adSubtitle'),
-      category: gv('adCategory'),
+      category: formatOtherSelectVal(adCatSel, adCatCustom),
       whatsappNumber: digitsOnly(gv('adWhatsapp')),
       websiteUrl: gv('adWebsiteUrl'),
       imageData: pendingAdImageDataUrl,
@@ -9067,13 +9179,13 @@ function stripParens(val) {
       const hasReasonDom = Boolean(document.getElementById('appDialogReasonSelect') && document.getElementById('appDialogReasonOther') && document.getElementById('appDialogImpactBox'));
       rec('H. v56.6 Smart Popups & Sync', '48. Smart Dialog Impact Box + Mandatory Reason DOM', hasReasonDom, hasReasonDom ? 'DOM OK' : 'Missing');
       const phSvgOk = (typeof phoneSvg === 'function' && phoneSvg().indexOf('pr-phone-svg') !== -1);
-      rec('I. v56.10 UI Polish & Smart Flows', '49. Modern Inline Phone SVG Helper', phSvgOk, phSvgOk ? 'SVG OK' : 'Missing');
+      rec('I. v56.11 UI Polish & Smart Flows', '49. Modern Inline Phone SVG Helper', phSvgOk, phSvgOk ? 'SVG OK' : 'Missing');
       const scModalOk = Boolean(document.getElementById('staffCreatedModal') && typeof openStaffCreatedModal === 'function' && typeof syncNewStaffSubmitLabel === 'function');
-      rec('I. v56.10 UI Polish & Smart Flows', '50. Staff Access Created Modal + Role Sync', scModalOk, scModalOk ? 'Modal OK' : 'Missing');
+      rec('I. v56.11 UI Polish & Smart Flows', '50. Staff Access Created Modal + Role Sync', scModalOk, scModalOk ? 'Modal OK' : 'Missing');
       const accPersistOk = (typeof openAccordionKeys !== 'undefined' && typeof restorePrAccordionStates === 'function');
-      rec('I. v56.10 UI Polish & Smart Flows', '51. Persistent Open Accordion State Set', accPersistOk, accPersistOk ? 'Persist OK' : 'Missing');
+      rec('I. v56.11 UI Polish & Smart Flows', '51. Persistent Open Accordion State Set', accPersistOk, accPersistOk ? 'Persist OK' : 'Missing');
       const pipeOk = Boolean(document.querySelector('.pr-pipe-bar') || typeof AGWA_COMM_OFF_REASONS !== 'undefined');
-      rec('I. v56.10 UI Polish & Smart Flows', '52. Commission Off Reasons + Pipeline Bar', pipeOk, pipeOk ? 'Ready OK' : 'Missing');
+      rec('I. v56.11 UI Polish & Smart Flows', '52. Commission Off Reasons + Pipeline Bar', pipeOk, pipeOk ? 'Ready OK' : 'Missing');
 
       initSandboxDb();
     } catch (err) {
