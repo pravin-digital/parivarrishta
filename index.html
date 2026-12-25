@@ -102,7 +102,7 @@ input:focus, select:focus { outline: none; border-color: var(--primary); box-sha
 .staff-info { font-size: 12.5px; }
 .staff-info strong { color: #111827; display: block; }
 .staff-info span { color: #6b7280; font-size: 11px; }
-.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #1f1209; color: #fef3c7; border: 1px solid #f59e0b; padding: 10px 16px; border-radius: 999px; font-size: 12.5px; box-shadow: 0 8px 24px rgba(0,0,0,0.3); z-index: 100500; display: none; max-width: 92%; text-align: center; }
+.toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #1f1209; color: #fef3c7; border: 1.5px solid #f59e0b; padding: 12px 16px; border-radius: 14px; font-size: 12.5px; line-height: 1.5; box-shadow: 0 10px 28px rgba(0,0,0,0.34); z-index: 100500; display: none; width: min(92vw, 420px); max-width: 92vw; box-sizing: border-box; text-align: center; word-break: break-word; }
 .hidden { display: none !important; }
 .helper-note { font-size: 11.5px; color: var(--muted); line-height: 1.45; margin-top: 6px; }
 .sheet-table-wrap { overflow-x: auto; margin-top: 8px; }
@@ -894,7 +894,7 @@ textarea.field-error {
     .pr-hr-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
     .pr-hr-filter-btn { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; }
     .pr-hr-filter-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-    /* v56.12 Upgrades: Option A Royal Ribbon, Style A Avatars, Copy ID, Stacked Contact/Time, Sync Banner, Step Badges, Gender Cards */
+    /* v56.13 Upgrades: Option A Royal Ribbon, Style A Avatars, Copy ID, Stacked Contact/Time, Sync Banner, Step Badges, Gender Cards */
     .header-box-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; border-top: none !important; }
     .hdr-brand-part { white-space: nowrap; }
     .hdr-brand-sep { color: #fde68a; font-weight: 900; }
@@ -1202,10 +1202,11 @@ textarea.field-error {
                       </button>
                     </div>
                     <div id="regPhoto1CheckingNote" class="hidden" style="margin-top:6px; padding:5px 8px; border-radius:7px; background:#eff6ff; border:1px solid #93c5fd; color:#1e40af; font-size:10.5px; font-weight:700;">🔍 चेहरा व फोटो की जाँच हो रही है / Checking face &amp; photo...</div>
+                    <div id="regPhoto1ErrorNote" class="hidden" style="margin-top:6px; padding:7px 9px; border-radius:8px; background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b; font-size:11px; font-weight:600; line-height:1.45; text-align:left;"></div>
                     <div id="regPhoto1PreviewBox" class="hidden">
                       <img id="regPhoto1PreviewImg" src="" alt="Full Length Photo 1" class="photo-preview-full" />
                       <div id="regPhoto1MetaText" style="font-size:10px; font-weight:700; color:#15803d; margin-top:3px;"></div>
-                      <div id="regPhoto1GroupWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ इस फोटो में 1 से ज़्यादा चेहरे दिख रहे हैं। बेहतर मिलान के लिए केवल वर/वधू की अकेली (Solo) फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Multiple faces detected. For better matches, please upload a solo photo of the groom/bride (or continue as-is).</span></div>
+                      <div id="regPhoto1GroupWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ इस फोटो में 1 से ज़्यादा चेहरे दिख रहे हैं। बेहतर मिलान के लिए केवल वर/वधू की सिंगल (Solo) फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Multiple faces detected. For better matches, please upload a solo photo of the groom/bride (or continue as-is).</span></div>
                       <div id="regPhoto1RatioWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ फोटो थोड़ी संकरी या कटी हुई लग रही है। बेहतर मिलान के लिए चेहरा व पूरा शरीर साफ़ दिखने वाली फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Photo looks narrow/cropped. For better matches, use a clear full-frame photo (or continue as-is).</span></div>
                       <div style="font-size:10px; color:#475569; margin-top:3px; line-height:1.35;">👀 कृपया ऊपर फोटो देख लें — चेहरा साफ़ है और कटा नहीं है तो आगे बढ़ें / Please check above: if face is clear &amp; uncropped, proceed.</div>
                       <button type="button" class="btn btn-danger btn-sm" style="padding:4px 6px; font-size:10.5px; margin-top:4px;" onclick="clearSelectedPhoto(1)">
@@ -1224,10 +1225,11 @@ textarea.field-error {
                       </button>
                     </div>
                     <div id="regPhoto2CheckingNote" class="hidden" style="margin-top:6px; padding:5px 8px; border-radius:7px; background:#eff6ff; border:1px solid #93c5fd; color:#1e40af; font-size:10.5px; font-weight:700;">🔍 चेहरा व फोटो की जाँच हो रही है / Checking face &amp; photo...</div>
+                    <div id="regPhoto2ErrorNote" class="hidden" style="margin-top:6px; padding:7px 9px; border-radius:8px; background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b; font-size:11px; font-weight:600; line-height:1.45; text-align:left;"></div>
                     <div id="regPhoto2PreviewBox" class="hidden">
                       <img id="regPhoto2PreviewImg" src="" alt="Full Length Photo 2" class="photo-preview-full" />
                       <div id="regPhoto2MetaText" style="font-size:10px; font-weight:700; color:#15803d; margin-top:3px;"></div>
-                      <div id="regPhoto2GroupWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ इस फोटो में 1 से ज़्यादा चेहरे दिख रहे हैं। बेहतर मिलान के लिए केवल वर/वधू की अकेली (Solo) फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Multiple faces detected. For better matches, please upload a solo photo of the groom/bride (or continue as-is).</span></div>
+                      <div id="regPhoto2GroupWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ इस फोटो में 1 से ज़्यादा चेहरे दिख रहे हैं। बेहतर मिलान के लिए केवल वर/वधू की सिंगल (Solo) फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Multiple faces detected. For better matches, please upload a solo photo of the groom/bride (or continue as-is).</span></div>
                       <div id="regPhoto2RatioWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ फोटो थोड़ी संकरी या कटी हुई लग रही है। बेहतर मिलान के लिए चेहरा व पूरा शरीर साफ़ दिखने वाली फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Photo looks narrow/cropped. For better matches, use a clear full-frame photo (or continue as-is).</span></div>
                       <div style="font-size:10px; color:#475569; margin-top:3px; line-height:1.35;">👀 कृपया ऊपर फोटो देख लें — चेहरा साफ़ है और कटा नहीं है तो आगे बढ़ें / Please check above: if face is clear &amp; uncropped, proceed.</div>
                       <button type="button" class="btn btn-danger btn-sm" style="padding:4px 6px; font-size:10.5px; margin-top:4px;" onclick="clearSelectedPhoto(2)">
@@ -2284,6 +2286,36 @@ function showAppConfirm(title, message, okLabel, onOk, isDanger) {
     appDialogPromiseResolver = resolve;
   });
 }
+function showPhotoRejectModal(title, hiMsg, enMsg, okLabel) {
+  if (appDialogPromiseResolver) {
+    const prevRes = appDialogPromiseResolver;
+    appDialogPromiseResolver = null;
+    prevRes(false);
+  }
+  resetAppDialogExtras();
+  appDialogMode = 'confirm';
+  appDialogOkCallback = null;
+  document.getElementById('appDialogTitle').textContent = title || '📷 फोटो मान्य नहीं है / Photo Not Accepted';
+  const msgEl = document.getElementById('appDialogMsg');
+  if (msgEl) {
+    msgEl.style.whiteSpace = 'pre-line';
+    msgEl.textContent = String(hiMsg || '') + (enMsg ? (NL + NL + String(enMsg)) : '');
+  }
+  const inp = document.getElementById('appDialogInput');
+  if (inp) { inp.classList.add('hidden'); inp.value = ''; }
+  const okBtn = document.getElementById('appDialogOkBtn');
+  if (okBtn) {
+    okBtn.textContent = okLabel || 'ठीक है, दूसरी फोटो चुनें / OK, Try Another Photo';
+    okBtn.className = 'btn btn-primary btn-sm';
+    okBtn.style.margin = '0';
+  }
+  const cancelBtn = document.getElementById('appDialogCancelBtn');
+  if (cancelBtn) cancelBtn.classList.add('hidden');
+  document.getElementById('appDialogModal').classList.remove('hidden');
+  return new Promise(function(resolve) {
+    appDialogPromiseResolver = resolve;
+  });
+}
 function showAppInput(title, message, defaultVal, inputType, okLabel, onOk) {
   resetAppDialogExtras();
   appDialogMode = 'input';
@@ -2706,12 +2738,25 @@ function stripParens(val) {
       showToast('❌ ' + qRes.reason);
       return;
     }
+    const slotNum = activeWebcamSlot;
     if (stEl) stEl.textContent = '🔍 चेहरा सत्यापित किया जा रहा है / Verifying human face...';
     const faceRes = await verifyHumanFaceInCanvas(canvas);
     if (sessId !== activeWebcamSessionId) return;
     if (faceRes.status === 'no_face') {
-      if (stEl) stEl.textContent = PR_NO_FACE_ERR_MSG;
-      showToast(PR_NO_FACE_ERR_MSG);
+      if (stEl) stEl.textContent = '❌ ' + PR_NO_FACE_HI;
+      await showPhotoRejectModal(PR_NO_FACE_TITLE, PR_NO_FACE_HI, PR_NO_FACE_EN);
+      return;
+    }
+    if (slotNum === 1 && faceRes.status === 'multi_face') {
+      if (stEl) stEl.textContent = '❌ ' + PR_SOLO_P1_HI;
+      await showPhotoRejectModal(PR_SOLO_P1_TITLE, PR_SOLO_P1_HI, PR_SOLO_P1_EN);
+      return;
+    }
+    const fp = computePhotoFingerprint(canvas);
+    const otherIdx = slotNum === 1 ? 1 : 0;
+    if (arePhotoFingerprintsDuplicate(fp, pendingPhotoFingerprints[otherIdx])) {
+      if (stEl) stEl.textContent = '❌ ' + PR_DUP_PHOTO_HI;
+      await showPhotoRejectModal(PR_DUP_PHOTO_TITLE, PR_DUP_PHOTO_HI, PR_DUP_PHOTO_EN);
       return;
     }
     if (qRes.tier === 'warn') {
@@ -2722,8 +2767,9 @@ function stripParens(val) {
       }
     }
     const compressed = canvas.toDataURL('image/jpeg', 0.78);
-    const slotNum = activeWebcamSlot;
     pendingCompressedPhotos[slotNum - 1] = compressed;
+    pendingPhotoFingerprints[slotNum - 1] = fp;
+    setPhotoSlotError(slotNum, '');
     const approxKb = Math.round((compressed.length * 3) / 4 / 1024);
     const box = document.getElementById('regPhoto' + slotNum + 'PreviewBox');
     const prevImg = document.getElementById('regPhoto' + slotNum + 'PreviewImg');
@@ -2748,10 +2794,51 @@ function stripParens(val) {
     }
   }
   let prFaceDetectorPromise = null;
-  const PR_NO_FACE_ERR_MSG = '❌ इस फोटो में इंसान का चेहरा नहीं मिला (पेड़, जानवर या अन्य वस्तु की फोटो मान्य नहीं है)। कृपया वर/वधू का साफ़ चेहरा दिखने वाला फोटो अपलोड करें। / No human face detected — please upload a clear photo of the groom/bride.';
+  let pendingPhotoFingerprints = [null, null];
+  const PR_NO_FACE_TITLE = '📷 साफ़ चेहरा नहीं मिला / Face Not Detected';
+  const PR_NO_FACE_HI = 'इस फोटो में वर/वधू का साफ़ चेहरा नहीं दिख रहा है (पेड़, जानवर या अन्य वस्तु की फोटो मान्य नहीं है)। कृपया साफ़ रोशनी में खींची हुई इंसान की फोटो चुनें।';
+  const PR_NO_FACE_EN = 'No clear human face detected (photos of trees, animals, or objects are not accepted). Please choose a clear photo showing the groom/bride.';
+  const PR_SOLO_P1_TITLE = '📸 कृपया सिंगल (Solo) फोटो लगाएँ / Solo Photo Required';
+  const PR_SOLO_P1_HI = 'फोटो 1 में 1 से ज़्यादा लोग दिख रहे हैं। बेहतर पहचान के लिए फोटो 1 में केवल वर या वधू की सिंगल (Solo) फोटो लगाएँ (परिवार की फोटो आप फोटो 2 में डाल सकते हैं)।';
+  const PR_SOLO_P1_EN = 'Multiple faces detected in Photo 1. Please upload a solo photo of the groom/bride for Photo 1 (you may use a family photo in optional Photo 2).';
+  const PR_DUP_PHOTO_TITLE = '🔁 यह फोटो पहले से लगी है / Duplicate Photo';
+  const PR_DUP_PHOTO_HI = 'फोटो 1 और फोटो 2 एक जैसी हैं। कृपया दूसरी अलग फोटो चुनें।';
+  const PR_DUP_PHOTO_EN = 'Photo 1 and Photo 2 appear identical. Please select a different photo.';
   function setPhotoCheckingIndicator(slotNum, isChecking) {
     const el = document.getElementById('regPhoto' + slotNum + 'CheckingNote');
     if (el) el.classList.toggle('hidden', !isChecking);
+  }
+  function setPhotoSlotError(slotNum, msg) {
+    const el = document.getElementById('regPhoto' + slotNum + 'ErrorNote');
+    if (!el) return;
+    if (msg) {
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    } else {
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+  }
+  function computePhotoFingerprint(canvas) {
+    try {
+      const fc = document.createElement('canvas');
+      fc.width = 16; fc.height = 16;
+      const fctx = fc.getContext('2d');
+      fctx.drawImage(canvas, 0, 0, 16, 16);
+      const d = fctx.getImageData(0, 0, 16, 16).data;
+      const fp = new Uint8Array(256);
+      for (let i = 0; i < 256; i++) {
+        const j = i * 4;
+        fp[i] = Math.round(0.299 * d[j] + 0.587 * d[j + 1] + 0.114 * d[j + 2]);
+      }
+      return fp;
+    } catch (e) { return null; }
+  }
+  function arePhotoFingerprintsDuplicate(fpA, fpB) {
+    if (!fpA || !fpB || fpA.length !== fpB.length) return false;
+    let diff = 0;
+    for (let i = 0; i < fpA.length; i++) diff += Math.abs(fpA[i] - fpB[i]);
+    return (diff / fpA.length) < 6;
   }
   async function loadHumanFaceDetector() {
     if (typeof window !== 'undefined' && window.__PR_MOCK_FACE_DETECTOR) {
@@ -2770,13 +2857,18 @@ function stripParens(val) {
               delegate: 'CPU'
             },
             runningMode: 'IMAGE',
-            minDetectionConfidence: 0.45
+            minDetectionConfidence: 0.55
           });
           return {
             engine: 'mediapipe',
             detect: async function(cnv) {
               const r = det.detect(cnv);
-              return (r && Array.isArray(r.detections)) ? r.detections.length : 0;
+              if (!r || !Array.isArray(r.detections)) return 0;
+              const minW = Math.max(20, Math.round(cnv.width * 0.035));
+              return r.detections.filter(function(item) {
+                const bb = item && item.boundingBox;
+                return !bb || (Number(bb.width || 0) >= minW && Number(bb.height || 0) >= minW);
+              }).length;
             }
           };
         })();
@@ -2791,7 +2883,12 @@ function stripParens(val) {
             engine: 'native',
             detect: async function(cnv) {
               const faces = await nativeDet.detect(cnv);
-              return Array.isArray(faces) ? faces.length : 0;
+              if (!Array.isArray(faces)) return 0;
+              const minW = Math.max(20, Math.round(cnv.width * 0.035));
+              return faces.filter(function(f) {
+                const bb = f && f.boundingBox;
+                return !bb || (Number(bb.width || 0) >= minW && Number(bb.height || 0) >= minW);
+              }).length;
             }
           };
         }
@@ -2844,6 +2941,8 @@ function stripParens(val) {
     const slotsToClear = slotNum ? [slotNum] : [1, 2];
     slotsToClear.forEach(num => {
       pendingCompressedPhotos[num - 1] = "";
+      pendingPhotoFingerprints[num - 1] = null;
+      setPhotoSlotError(num, '');
       ['Gallery', 'Camera'].forEach(kind => {
         const inp = document.getElementById(('regPhoto' + (num) + (kind) + 'Input'));
         if (inp) inp.value = '';
@@ -2890,10 +2989,12 @@ function stripParens(val) {
         canvas.height = h;
         const ctx = canvas.getContext('2d');
         ctx.drawImage(img, 0, 0, w, h);
+        setPhotoSlotError(slotNum, '');
         const qRes = analyzePhotoQuality(canvas, img.width, img.height);
         if (qRes.tier === 'block') {
           clearSelectedPhoto(slotNum);
-          showToast('❌ ' + qRes.reason);
+          setPhotoSlotError(slotNum, '❌ ' + qRes.reason);
+          await showPhotoRejectModal('📷 फोटो साफ़ नहीं है / Photo Not Clear', qRes.reason, 'Please choose a brighter, clearer photo.');
           return;
         }
         setPhotoCheckingIndicator(slotNum, true);
@@ -2901,7 +3002,22 @@ function stripParens(val) {
         setPhotoCheckingIndicator(slotNum, false);
         if (faceRes.status === 'no_face') {
           clearSelectedPhoto(slotNum);
-          showToast(PR_NO_FACE_ERR_MSG);
+          setPhotoSlotError(slotNum, '❌ ' + PR_NO_FACE_HI);
+          await showPhotoRejectModal(PR_NO_FACE_TITLE, PR_NO_FACE_HI, PR_NO_FACE_EN);
+          return;
+        }
+        if (slotNum === 1 && faceRes.status === 'multi_face') {
+          clearSelectedPhoto(slotNum);
+          setPhotoSlotError(slotNum, '❌ ' + PR_SOLO_P1_HI);
+          await showPhotoRejectModal(PR_SOLO_P1_TITLE, PR_SOLO_P1_HI, PR_SOLO_P1_EN);
+          return;
+        }
+        const fp = computePhotoFingerprint(canvas);
+        const otherIdx = slotNum === 1 ? 1 : 0;
+        if (arePhotoFingerprintsDuplicate(fp, pendingPhotoFingerprints[otherIdx])) {
+          clearSelectedPhoto(slotNum);
+          setPhotoSlotError(slotNum, '❌ ' + PR_DUP_PHOTO_HI);
+          await showPhotoRejectModal(PR_DUP_PHOTO_TITLE, PR_DUP_PHOTO_HI, PR_DUP_PHOTO_EN);
           return;
         }
         if (qRes.tier === 'warn') {
@@ -2910,6 +3026,7 @@ function stripParens(val) {
         }
         const compressed = canvas.toDataURL('image/jpeg', 0.78);
         pendingCompressedPhotos[slotNum - 1] = compressed;
+        pendingPhotoFingerprints[slotNum - 1] = fp;
         const approxKb = Math.round((compressed.length * 3) / 4 / 1024);
         const box = document.getElementById(('regPhoto' + (slotNum) + 'PreviewBox'));
         const prevImg = document.getElementById(('regPhoto' + (slotNum) + 'PreviewImg'));
@@ -3586,8 +3703,8 @@ function stripParens(val) {
       img.src = src;
     });
   }
-  const APP_VERSION = 'v56.12';
-  // ==================== v56.12 SVG ICONS, COPY ID, IST UPPER, GENDER CARDS & SMART AUTO-REFRESH ====================
+  const APP_VERSION = 'v56.13';
+  // ==================== v56.13 SVG ICONS, COPY ID, IST UPPER, GENDER CARDS & SMART AUTO-REFRESH ====================
   function boySvg(cls) {
     const c = cls || 'pr-avatar-svg';
     return '<svg class="' + c + '" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
@@ -6658,38 +6775,54 @@ function stripParens(val) {
     if (btn) { btn.disabled = true; btn.textContent = '⏳ सेव हो रहा है...'; }
     const f1 = document.getElementById('uePhoto1'); const f2 = document.getElementById('uePhoto2');
     const photos = [];
-    async function validateAndReadEditPhoto(fileObj, label) {
+    let ueFp1 = null;
+    async function validateAndReadEditPhoto(fileObj, slotNum, label) {
       const dataUrl = await readFileAsDataUrl(fileObj);
       if (!dataUrl) return '';
       return await new Promise(function(resolve) {
         const im = new Image();
         im.onload = async function() {
           const c = document.createElement('canvas');
-          const mS = 720;
+          const mS = 1080;
           let pw = im.width, ph = im.height;
           if (pw > mS || ph > mS) { if (ph >= pw) { pw = Math.round((pw * mS) / ph); ph = mS; } else { ph = Math.round((ph * mS) / pw); pw = mS; } }
           c.width = pw; c.height = ph;
           c.getContext('2d').drawImage(im, 0, 0, pw, ph);
           const q = analyzePhotoQuality(c, im.width, im.height);
-          if (q.tier === 'block') { showToast('❌ ' + label + ': ' + q.reason); resolve('BLOCKED'); return; }
+          if (q.tier === 'block') { await showPhotoRejectModal('📷 ' + label + ' साफ़ नहीं है / Photo Not Clear', q.reason, 'Please select a clearer photo.'); resolve('BLOCKED'); return; }
+          const faceRes = await verifyHumanFaceInCanvas(c);
+          if (faceRes.status === 'no_face') {
+            await showPhotoRejectModal(PR_NO_FACE_TITLE + ' (' + label + ')', PR_NO_FACE_HI, PR_NO_FACE_EN);
+            resolve('BLOCKED'); return;
+          }
+          if (slotNum === 1 && faceRes.status === 'multi_face') {
+            await showPhotoRejectModal(PR_SOLO_P1_TITLE, PR_SOLO_P1_HI, PR_SOLO_P1_EN);
+            resolve('BLOCKED'); return;
+          }
+          const fp = computePhotoFingerprint(c);
+          if (slotNum === 1) ueFp1 = fp;
+          if (slotNum === 2 && arePhotoFingerprintsDuplicate(fp, ueFp1)) {
+            await showPhotoRejectModal(PR_DUP_PHOTO_TITLE, PR_DUP_PHOTO_HI, PR_DUP_PHOTO_EN);
+            resolve('BLOCKED'); return;
+          }
           if (q.tier === 'warn') {
             const keep = await showAppConfirm('⚠️ ' + label + ' गुणवत्ता सुझाव', q.reason + ' — Cancel दबाकर साफ़ फोटो चुनें या OK दबाकर आगे बढ़ें।');
             if (!keep) { resolve('BLOCKED'); return; }
           }
-          resolve(c.toDataURL('image/jpeg', 0.65));
+          resolve(c.toDataURL('image/jpeg', 0.78));
         };
         im.onerror = function() { resolve(dataUrl); };
         im.src = dataUrl;
       });
     }
     if (f1 && f1.files && f1.files[0]) {
-      const r1 = await validateAndReadEditPhoto(f1.files[0], 'Photo 1');
-      if (r1 === 'BLOCKED') { if (btn) { btn.disabled = false; btn.textContent = '✅ अपडेट कर पुनः जांच के लिए भेजें / Save & Resubmit'; } return; }
+      const r1 = await validateAndReadEditPhoto(f1.files[0], 1, 'Photo 1');
+      if (r1 === 'BLOCKED') { f1.value = ''; if (btn) { btn.disabled = false; btn.textContent = '✅ अपडेट कर पुनः जांच के लिए भेजें / Save & Resubmit'; } return; }
       if (r1) photos.push(r1);
     }
     if (f2 && f2.files && f2.files[0]) {
-      const r2 = await validateAndReadEditPhoto(f2.files[0], 'Photo 2');
-      if (r2 === 'BLOCKED') { if (btn) { btn.disabled = false; btn.textContent = '✅ अपडेट कर पुनः जांच के लिए भेजें / Save & Resubmit'; } return; }
+      const r2 = await validateAndReadEditPhoto(f2.files[0], 2, 'Photo 2');
+      if (r2 === 'BLOCKED') { f2.value = ''; if (btn) { btn.disabled = false; btn.textContent = '✅ अपडेट कर पुनः जांच के लिए भेजें / Save & Resubmit'; } return; }
       if (r2) photos.push(r2);
     }
     const payload = { action: 'userUpdateNeedsInfoProfile', profileId: currentUserSession.profileId, pin: currentUserSession.credential,
@@ -9287,13 +9420,13 @@ function stripParens(val) {
       const hasReasonDom = Boolean(document.getElementById('appDialogReasonSelect') && document.getElementById('appDialogReasonOther') && document.getElementById('appDialogImpactBox'));
       rec('H. v56.6 Smart Popups & Sync', '48. Smart Dialog Impact Box + Mandatory Reason DOM', hasReasonDom, hasReasonDom ? 'DOM OK' : 'Missing');
       const phSvgOk = (typeof phoneSvg === 'function' && phoneSvg().indexOf('pr-phone-svg') !== -1);
-      rec('I. v56.12 UI Polish & Smart Flows', '49. Modern Inline Phone SVG Helper', phSvgOk, phSvgOk ? 'SVG OK' : 'Missing');
+      rec('I. v56.13 UI Polish & Smart Flows', '49. Modern Inline Phone SVG Helper', phSvgOk, phSvgOk ? 'SVG OK' : 'Missing');
       const scModalOk = Boolean(document.getElementById('staffCreatedModal') && typeof openStaffCreatedModal === 'function' && typeof syncNewStaffSubmitLabel === 'function');
-      rec('I. v56.12 UI Polish & Smart Flows', '50. Staff Access Created Modal + Role Sync', scModalOk, scModalOk ? 'Modal OK' : 'Missing');
+      rec('I. v56.13 UI Polish & Smart Flows', '50. Staff Access Created Modal + Role Sync', scModalOk, scModalOk ? 'Modal OK' : 'Missing');
       const accPersistOk = (typeof openAccordionKeys !== 'undefined' && typeof restorePrAccordionStates === 'function');
-      rec('I. v56.12 UI Polish & Smart Flows', '51. Persistent Open Accordion State Set', accPersistOk, accPersistOk ? 'Persist OK' : 'Missing');
+      rec('I. v56.13 UI Polish & Smart Flows', '51. Persistent Open Accordion State Set', accPersistOk, accPersistOk ? 'Persist OK' : 'Missing');
       const pipeOk = Boolean(document.querySelector('.pr-pipe-bar') || typeof AGWA_COMM_OFF_REASONS !== 'undefined');
-      rec('I. v56.12 UI Polish & Smart Flows', '52. Commission Off Reasons + Pipeline Bar', pipeOk, pipeOk ? 'Ready OK' : 'Missing');
+      rec('I. v56.13 UI Polish & Smart Flows', '52. Commission Off Reasons + Pipeline Bar', pipeOk, pipeOk ? 'Ready OK' : 'Missing');
 
       initSandboxDb();
     } catch (err) {
