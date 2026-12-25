@@ -190,7 +190,7 @@ radial-gradient(circle at 50% 48%, rgba(245, 197, 24, 0.92) 0%, rgba(217, 158, 1
 .photo-slots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
 .photo-slot-card { background: #fff; border: 1px solid #eadcd0; border-radius: 10px; padding: 8px; text-align: center; }
 .photo-slot-label { font-size: 11px; font-weight: 800; color: #7f1d1d; margin-bottom: 5px; }
-.photo-preview-full { width: 100%; height: 190px; border-radius: 8px; object-fit: contain; background: #fff8ee; border: 1.5px solid #d97706; margin-top: 6px; }
+.photo-preview-full { width: auto; max-width: 100%; max-height: 260px; min-height: 120px; display: block; margin: 8px auto 0; border-radius: 10px; object-fit: contain; background: #fff8ee; border: 1.5px solid #d97706; cursor: pointer; }
 .unlocked-photos-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: 8px; width: 100%; }
 .photo-real-full { width: 100%; max-height: 240px; border-radius: 10px; object-fit: contain; background: #fff8ee; border: 2px solid #15803d; display: block; }
 .biodata-sheet { background:
@@ -894,7 +894,7 @@ textarea.field-error {
     .pr-hr-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
     .pr-hr-filter-btn { padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #334155; cursor: pointer; }
     .pr-hr-filter-btn.active { background: #1e3a8a; color: #fff; border-color: #1e3a8a; }
-    /* v56.13 Upgrades: Option A Royal Ribbon, Style A Avatars, Copy ID, Stacked Contact/Time, Sync Banner, Step Badges, Gender Cards */
+    /* v56.14 Upgrades: Option A Royal Ribbon, Style A Avatars, Copy ID, Stacked Contact/Time, Sync Banner, Step Badges, Gender Cards */
     .header-box-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 5px; border-top: none !important; }
     .hdr-brand-part { white-space: nowrap; }
     .hdr-brand-sep { color: #fde68a; font-weight: 900; }
@@ -1204,14 +1204,15 @@ textarea.field-error {
                     <div id="regPhoto1CheckingNote" class="hidden" style="margin-top:6px; padding:5px 8px; border-radius:7px; background:#eff6ff; border:1px solid #93c5fd; color:#1e40af; font-size:10.5px; font-weight:700;">🔍 चेहरा व फोटो की जाँच हो रही है / Checking face &amp; photo...</div>
                     <div id="regPhoto1ErrorNote" class="hidden" style="margin-top:6px; padding:7px 9px; border-radius:8px; background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b; font-size:11px; font-weight:600; line-height:1.45; text-align:left;"></div>
                     <div id="regPhoto1PreviewBox" class="hidden">
-                      <img id="regPhoto1PreviewImg" src="" alt="Full Length Photo 1" class="photo-preview-full" />
+                      <img id="regPhoto1PreviewImg" src="" alt="Full Length Photo 1" class="photo-preview-full" onclick="previewSelectedRegPhoto(1)" title="पूरी फोटो देखने के लिए टैप करें / Tap to view full photo" />
                       <div id="regPhoto1MetaText" style="font-size:10px; font-weight:700; color:#15803d; margin-top:3px;"></div>
                       <div id="regPhoto1GroupWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ इस फोटो में 1 से ज़्यादा चेहरे दिख रहे हैं। बेहतर मिलान के लिए केवल वर/वधू की सिंगल (Solo) फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Multiple faces detected. For better matches, please upload a solo photo of the groom/bride (or continue as-is).</span></div>
                       <div id="regPhoto1RatioWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ फोटो थोड़ी संकरी या कटी हुई लग रही है। बेहतर मिलान के लिए चेहरा व पूरा शरीर साफ़ दिखने वाली फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Photo looks narrow/cropped. For better matches, use a clear full-frame photo (or continue as-is).</span></div>
                       <div style="font-size:10px; color:#475569; margin-top:3px; line-height:1.35;">👀 कृपया ऊपर फोटो देख लें — चेहरा साफ़ है और कटा नहीं है तो आगे बढ़ें / Please check above: if face is clear &amp; uncropped, proceed.</div>
-                      <button type="button" class="btn btn-danger btn-sm" style="padding:4px 6px; font-size:10.5px; margin-top:4px;" onclick="clearSelectedPhoto(1)">
-                        ✕ Remove 1
-                      </button>
+                      <div class="btn-row" style="gap:6px; margin-top:6px;">
+                        <button type="button" class="btn btn-outline btn-sm" style="margin:0; padding:5px 6px; font-size:10.5px;" onclick="previewSelectedRegPhoto(1)">🔍 पूरी फोटो देखें / Preview</button>
+                        <button type="button" class="btn btn-danger btn-sm" style="margin:0; padding:5px 6px; font-size:10.5px;" onclick="clearSelectedPhoto(1)">✕ Remove 1</button>
+                      </div>
                     </div>
                   </div>
                   <div class="photo-slot-card">
@@ -1227,14 +1228,15 @@ textarea.field-error {
                     <div id="regPhoto2CheckingNote" class="hidden" style="margin-top:6px; padding:5px 8px; border-radius:7px; background:#eff6ff; border:1px solid #93c5fd; color:#1e40af; font-size:10.5px; font-weight:700;">🔍 चेहरा व फोटो की जाँच हो रही है / Checking face &amp; photo...</div>
                     <div id="regPhoto2ErrorNote" class="hidden" style="margin-top:6px; padding:7px 9px; border-radius:8px; background:#fef2f2; border:1.5px solid #ef4444; color:#991b1b; font-size:11px; font-weight:600; line-height:1.45; text-align:left;"></div>
                     <div id="regPhoto2PreviewBox" class="hidden">
-                      <img id="regPhoto2PreviewImg" src="" alt="Full Length Photo 2" class="photo-preview-full" />
+                      <img id="regPhoto2PreviewImg" src="" alt="Full Length Photo 2" class="photo-preview-full" onclick="previewSelectedRegPhoto(2)" title="पूरी फोटो देखने के लिए टैप करें / Tap to view full photo" />
                       <div id="regPhoto2MetaText" style="font-size:10px; font-weight:700; color:#15803d; margin-top:3px;"></div>
                       <div id="regPhoto2GroupWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ इस फोटो में 1 से ज़्यादा चेहरे दिख रहे हैं। बेहतर मिलान के लिए केवल वर/वधू की सिंगल (Solo) फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Multiple faces detected. For better matches, please upload a solo photo of the groom/bride (or continue as-is).</span></div>
                       <div id="regPhoto2RatioWarn" class="hidden" style="margin-top:4px; padding:5px 7px; border-radius:7px; background:#fffbeb; border:1px solid #f59e0b; color:#92400e; font-size:10.5px; line-height:1.4; text-align:left;">⚠️ फोटो थोड़ी संकरी या कटी हुई लग रही है। बेहतर मिलान के लिए चेहरा व पूरा शरीर साफ़ दिखने वाली फोटो चुनें (या यही जारी रखें)।<br/><span style="color:#78350f; font-size:10px;">Photo looks narrow/cropped. For better matches, use a clear full-frame photo (or continue as-is).</span></div>
                       <div style="font-size:10px; color:#475569; margin-top:3px; line-height:1.35;">👀 कृपया ऊपर फोटो देख लें — चेहरा साफ़ है और कटा नहीं है तो आगे बढ़ें / Please check above: if face is clear &amp; uncropped, proceed.</div>
-                      <button type="button" class="btn btn-danger btn-sm" style="padding:4px 6px; font-size:10.5px; margin-top:4px;" onclick="clearSelectedPhoto(2)">
-                        ✕ Remove 2
-                      </button>
+                      <div class="btn-row" style="gap:6px; margin-top:6px;">
+                        <button type="button" class="btn btn-outline btn-sm" style="margin:0; padding:5px 6px; font-size:10.5px;" onclick="previewSelectedRegPhoto(2)">🔍 पूरी फोटो देखें / Preview</button>
+                        <button type="button" class="btn btn-danger btn-sm" style="margin:0; padding:5px 6px; font-size:10.5px;" onclick="clearSelectedPhoto(2)">✕ Remove 2</button>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -2857,22 +2859,28 @@ function stripParens(val) {
               delegate: 'CPU'
             },
             runningMode: 'IMAGE',
-            minDetectionConfidence: 0.55
+            minDetectionConfidence: 0.35
           });
           return {
             engine: 'mediapipe',
             detect: async function(cnv) {
               const r = det.detect(cnv);
               if (!r || !Array.isArray(r.detections)) return 0;
-              const minW = Math.max(20, Math.round(cnv.width * 0.035));
-              return r.detections.filter(function(item) {
+              const minW = Math.max(16, Math.round(cnv.width * 0.028));
+              const valid = r.detections.filter(function(item) {
                 const bb = item && item.boundingBox;
                 return !bb || (Number(bb.width || 0) >= minW && Number(bb.height || 0) >= minW);
-              }).length;
+              });
+              const scores = valid.map(function(item) {
+                return (item && item.categories && item.categories[0] && typeof item.categories[0].score === 'number') ? item.categories[0].score : 0.6;
+              });
+              const primaryCount = scores.filter(function(sc) { return sc >= 0.52; }).length;
+              if (primaryCount === 0) return 0;
+              return scores.filter(function(sc) { return sc >= 0.36; }).length;
             }
           };
         })();
-        const timer = new Promise(function(resolve) { setTimeout(function() { resolve(null); }, 5500); });
+        const timer = new Promise(function(resolve) { setTimeout(function() { resolve(null); }, 9000); });
         const mpDet = await Promise.race([loadMp, timer]);
         if (mpDet) return mpDet;
       } catch (err) {}
@@ -2922,6 +2930,17 @@ function stripParens(val) {
       return { status: 'unavailable', faceCount: -1, engine: 'none' };
     }
   }
+  function previewSelectedRegPhoto(slotNum) {
+    const src = pendingCompressedPhotos[slotNum - 1] || '';
+    if (!src) { showToast('अभी कोई फोटो अपलोड नहीं है / No photo uploaded yet.'); return; }
+    const m = document.getElementById('adminPhotoModal');
+    const b = document.getElementById('apModalBody');
+    const t = document.getElementById('apModalTitle');
+    if (!m || !b) return;
+    if (t) t.textContent = '🔍 फोटो ' + slotNum + ' — पूरी फोटो / Full Photo Preview';
+    b.innerHTML = '<img src="' + src + '" alt="Photo ' + slotNum + '" style="width:auto;max-width:100%;max-height:74vh;margin:0 auto;display:block;border-radius:10px;border:1.5px solid #d97706;object-fit:contain;background:#fff8ee;" />';
+    m.classList.remove('hidden');
+  }
   function updateRegPhotoPreviewStatus(slotNum, w, h, approxKb, faceRes) {
     const meta = document.getElementById('regPhoto' + slotNum + 'MetaText');
     const warn = document.getElementById('regPhoto' + slotNum + 'RatioWarn');
@@ -2929,7 +2948,7 @@ function stripParens(val) {
     const isFaceOk = faceRes && faceRes.status === 'ok';
     const isMulti = faceRes && faceRes.status === 'multi_face';
     if (meta) {
-      meta.textContent = (isFaceOk ? '✅ चेहरा सत्यापित • साफ़ फोटो / Face Verified (' : '✅ साफ़ फोटो / Clear Photo (') + w + '×' + h + 'px • ~' + approxKb + ' KB)';
+      meta.textContent = isFaceOk ? '✅ फोटो तैयार व सत्यापित है / Photo Verified & Ready' : '✅ साफ़ फोटो तैयार है / Clear Photo Ready';
     }
     if (gWarn) gWarn.classList.toggle('hidden', !isMulti);
     if (warn) {
@@ -3308,8 +3327,9 @@ function stripParens(val) {
     ['home', 'register', 'portal'].forEach(id => {
       document.getElementById('user' + id.charAt(0).toUpperCase() + id.slice(1)).classList.toggle('hidden', id !== tab);
     });
-    if (tab === 'register' && !isAgwaRegModalOpen && typeof syncAgwaFilledByOption === 'function') {
-      syncAgwaFilledByOption(false);
+    if (tab === 'register') {
+      if (!isAgwaRegModalOpen && typeof syncAgwaFilledByOption === 'function') syncAgwaFilledByOption(false);
+      if (typeof loadHumanFaceDetector === 'function') loadHumanFaceDetector().catch(function(){});
     }
     document.getElementById('uTabHome').classList.toggle('active', tab === 'home');
     document.getElementById('uTabReg').classList.toggle('active', tab === 'register');
@@ -3703,8 +3723,8 @@ function stripParens(val) {
       img.src = src;
     });
   }
-  const APP_VERSION = 'v56.13';
-  // ==================== v56.13 SVG ICONS, COPY ID, IST UPPER, GENDER CARDS & SMART AUTO-REFRESH ====================
+  const APP_VERSION = 'v56.14';
+  // ==================== v56.14 SVG ICONS, COPY ID, IST UPPER, GENDER CARDS & SMART AUTO-REFRESH ====================
   function boySvg(cls) {
     const c = cls || 'pr-avatar-svg';
     return '<svg class="' + c + '" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
@@ -9420,13 +9440,13 @@ function stripParens(val) {
       const hasReasonDom = Boolean(document.getElementById('appDialogReasonSelect') && document.getElementById('appDialogReasonOther') && document.getElementById('appDialogImpactBox'));
       rec('H. v56.6 Smart Popups & Sync', '48. Smart Dialog Impact Box + Mandatory Reason DOM', hasReasonDom, hasReasonDom ? 'DOM OK' : 'Missing');
       const phSvgOk = (typeof phoneSvg === 'function' && phoneSvg().indexOf('pr-phone-svg') !== -1);
-      rec('I. v56.13 UI Polish & Smart Flows', '49. Modern Inline Phone SVG Helper', phSvgOk, phSvgOk ? 'SVG OK' : 'Missing');
+      rec('I. v56.14 UI Polish & Smart Flows', '49. Modern Inline Phone SVG Helper', phSvgOk, phSvgOk ? 'SVG OK' : 'Missing');
       const scModalOk = Boolean(document.getElementById('staffCreatedModal') && typeof openStaffCreatedModal === 'function' && typeof syncNewStaffSubmitLabel === 'function');
-      rec('I. v56.13 UI Polish & Smart Flows', '50. Staff Access Created Modal + Role Sync', scModalOk, scModalOk ? 'Modal OK' : 'Missing');
+      rec('I. v56.14 UI Polish & Smart Flows', '50. Staff Access Created Modal + Role Sync', scModalOk, scModalOk ? 'Modal OK' : 'Missing');
       const accPersistOk = (typeof openAccordionKeys !== 'undefined' && typeof restorePrAccordionStates === 'function');
-      rec('I. v56.13 UI Polish & Smart Flows', '51. Persistent Open Accordion State Set', accPersistOk, accPersistOk ? 'Persist OK' : 'Missing');
+      rec('I. v56.14 UI Polish & Smart Flows', '51. Persistent Open Accordion State Set', accPersistOk, accPersistOk ? 'Persist OK' : 'Missing');
       const pipeOk = Boolean(document.querySelector('.pr-pipe-bar') || typeof AGWA_COMM_OFF_REASONS !== 'undefined');
-      rec('I. v56.13 UI Polish & Smart Flows', '52. Commission Off Reasons + Pipeline Bar', pipeOk, pipeOk ? 'Ready OK' : 'Missing');
+      rec('I. v56.14 UI Polish & Smart Flows', '52. Commission Off Reasons + Pipeline Bar', pipeOk, pipeOk ? 'Ready OK' : 'Missing');
 
       initSandboxDb();
     } catch (err) {
